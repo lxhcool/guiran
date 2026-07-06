@@ -1,0 +1,2 @@
+env_guiran_building_v2_01.png: 54,174,737,580
+env_guiran_building_v2_02.png: 851,300,623,485

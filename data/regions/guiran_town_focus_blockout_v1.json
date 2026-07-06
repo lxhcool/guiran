@@ -1,0 +1,461 @@
+{
+  "region_id": "guiran_town_focus",
+  "focus_area_id": "home_shop_riverside_slice",
+  "map_size": [1536, 1024],
+  "tile_size": 160,
+  "map_origin": [32, 24],
+  "spawn_exit": {
+    "player_start": [706, 760],
+    "north_exit": {
+      "id": "north_exit",
+      "center": [704, 120]
+    },
+    "south_exit": {
+      "id": "south_town",
+      "center": [716, 964]
+    }
+  },
+  "landmarks": {
+    "home_front": [332, 626],
+    "shop_front": [958, 620],
+    "bridge_center": [1088, 590],
+    "board_front": [916, 752]
+  },
+  "ground": {
+    "layers": [
+      {
+        "id": "north_main_road",
+        "surface": "stone",
+        "areas": [
+          { "start": [3, 0], "size": [3, 4], "circle_cell": [4, 2] }
+        ],
+        "tiles": [
+          { "cell": [3, 4], "atlas": [3, 0] },
+          { "cell": [5, 0], "atlas": [3, 0] }
+        ]
+      },
+      {
+        "id": "home_frontage",
+        "surface": "stone",
+        "areas": [
+          { "start": [0, 3], "size": [4, 3], "circle_cell": [1, 4] }
+        ],
+        "tiles": [
+          { "cell": [2, 2], "atlas": [1, 0] },
+          { "cell": [3, 2], "atlas": [0, 0] }
+        ]
+      },
+      {
+        "id": "shop_frontage",
+        "surface": "stone",
+        "areas": [
+          { "start": [5, 3], "size": [3, 3], "circle_cell": [6, 4] }
+        ],
+        "tiles": [
+          { "cell": [5, 2], "atlas": [1, 0] },
+          { "cell": [6, 2], "atlas": [0, 0] }
+        ]
+      },
+      {
+        "id": "river_join",
+        "surface": "stone",
+        "areas": [
+          { "start": [4, 4], "size": [3, 2], "circle_cell": [5, 5] }
+        ],
+        "tiles": [
+          { "cell": [6, 3], "atlas": [0, 0] },
+          { "cell": [7, 4], "atlas": [1, 0] }
+        ]
+      },
+      {
+        "id": "board_pause_patch",
+        "surface": "stone",
+        "areas": [
+          { "start": [6, 5], "size": [2, 1], "circle_cell": [6, 5] }
+        ]
+      },
+      {
+        "id": "south_town_interface",
+        "surface": "stone",
+        "areas": [
+          { "start": [2, 5], "size": [4, 1], "circle_cell": [4, 5] }
+        ]
+      },
+      {
+        "id": "west_yard_dirt",
+        "surface": "dirt",
+        "areas": [
+          { "start": [2, 5], "size": [2, 1] }
+        ]
+      },
+      {
+        "id": "east_riverbank_dirt",
+        "surface": "dirt",
+        "areas": [
+          { "start": [7, 3], "size": [1, 3] }
+        ]
+      }
+    ]
+  },
+  "water": {
+    "channels": [
+      {
+        "id": "east_river",
+        "columns": [
+          { "column": 6, "start_row": 1, "height": 5, "use_bank": true },
+          { "column": 7, "start_row": 0, "height": 6, "use_bank": false }
+        ],
+        "tiles": [
+          { "cell": [7, 0], "atlas": [4, 0] },
+          { "cell": [7, 2], "atlas": [5, 0] },
+          { "cell": [7, 4], "atlas": [3, 0] },
+          { "cell": [6, 5], "atlas": [2, 0] }
+        ]
+      }
+    ]
+  },
+  "structures": {
+    "placements": [
+      { "cell": [5, 2], "atlas": [1, 0] },
+      { "cell": [5, 3], "atlas": [0, 0] },
+      { "cell": [5, 4], "atlas": [2, 0] }
+    ]
+  },
+  "decoration_groups": [
+    {
+      "id": "home_yard_detail",
+      "instances": [
+        { "id": "shrub_pink", "position": [412, 786] },
+        { "id": "shrub_green", "position": [376, 820] },
+        { "id": "planter_box", "position": [218, 742] },
+        { "id": "flower_pot", "position": [486, 706] }
+      ]
+    },
+    {
+      "id": "shop_front_detail",
+      "instances": [
+        { "id": "stone_planter", "position": [826, 712] },
+        { "id": "potted_plant", "position": [1006, 702] }
+      ]
+    },
+    {
+      "id": "riverbank_detail",
+      "instances": [
+        { "id": "shrub_green", "position": [1238, 826] },
+        { "id": "shrub_pink", "position": [1338, 798] },
+        { "id": "flower_pot", "position": [1376, 718] }
+      ]
+    },
+    {
+      "id": "south_interface_detail",
+      "instances": [
+        { "id": "planter_box", "position": [566, 884] },
+        { "id": "potted_plant", "position": [882, 900] }
+      ]
+    }
+  ],
+  "object_groups": [
+    {
+      "id": "home_axis",
+      "instances": [
+        {
+          "id": "home",
+          "position": [122, 292],
+          "scale": [0.56, 0.56],
+          "blockers": [
+            { "position": [184, 472], "size": [290, 136], "scale_with_prop": false }
+          ]
+        },
+        {
+          "id": "tree",
+          "position": [522, 246],
+          "blockers": [
+            { "position": [530, 444], "size": [84, 126], "scale_with_prop": false }
+          ]
+        },
+        {
+          "id": "lantern",
+          "position": [528, 456],
+          "scale": [0.82, 0.82],
+          "blockers": [
+            { "position": [548, 548], "size": [28, 66], "scale_with_prop": false }
+          ]
+        },
+        {
+          "id": "fence",
+          "position": [298, 632],
+          "scale": [0.82, 0.82],
+          "blockers": [
+            { "position": [300, 706], "size": [52, 34], "scale_with_prop": false }
+          ]
+        },
+        {
+          "id": "fence",
+          "position": [336, 654],
+          "scale": [0.82, 0.82],
+          "blockers": [
+            { "position": [338, 726], "size": [52, 34], "scale_with_prop": false }
+          ]
+        },
+        {
+          "id": "barrel",
+          "position": [170, 784],
+          "blockers": [
+            { "position": [188, 848], "size": [70, 56], "scale_with_prop": false }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shop_axis",
+      "instances": [
+        {
+          "id": "shop",
+          "position": [770, 286],
+          "scale": [0.56, 0.56],
+          "blockers": [
+            { "position": [820, 470], "size": [276, 132], "scale_with_prop": false }
+          ]
+        },
+        {
+          "id": "clothesline",
+          "position": [1052, 380],
+          "blockers": [
+            { "position": [1074, 518], "size": [170, 28], "scale_with_prop": false }
+          ]
+        },
+        {
+          "id": "lantern",
+          "position": [1018, 724],
+          "scale": [0.82, 0.82],
+          "blockers": [
+            { "position": [1034, 812], "size": [28, 68], "scale_with_prop": false }
+          ]
+        },
+        {
+          "id": "barrel",
+          "position": [720, 768],
+          "blockers": [
+            { "position": [736, 834], "size": [70, 56], "scale_with_prop": false }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "board_pause_axis",
+      "instances": [
+        {
+          "id": "board",
+          "position": [866, 650],
+          "blockers": [
+            { "position": [878, 744], "size": [74, 88], "scale_with_prop": false }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "riverside_axis",
+      "instances": [
+        { "id": "bridge", "position": [904, 520] },
+        {
+          "id": "post_rope",
+          "position": [1176, 600],
+          "blockers": [
+            { "position": [1182, 656], "size": [88, 24], "scale_with_prop": false }
+          ]
+        },
+        {
+          "id": "post_single",
+          "position": [1124, 610],
+          "blockers": [
+            { "position": [1130, 662], "size": [24, 30], "scale_with_prop": false }
+          ]
+        },
+        {
+          "id": "stall",
+          "position": [1226, 548],
+          "blockers": [
+            { "position": [1232, 674], "size": [118, 122], "scale_with_prop": false }
+          ]
+        },
+        {
+          "id": "stall_blue",
+          "position": [1362, 574],
+          "blockers": [
+            { "position": [1368, 694], "size": [122, 118], "scale_with_prop": false }
+          ]
+        },
+        {
+          "id": "log_stack",
+          "position": [1456, 814],
+          "blockers": [
+            { "position": [1464, 870], "size": [92, 42], "scale_with_prop": false }
+          ]
+        },
+        {
+          "id": "post_rope",
+          "position": [1328, 620],
+          "blockers": [
+            { "position": [1334, 676], "size": [86, 24], "scale_with_prop": false }
+          ]
+        },
+        {
+          "id": "post_single",
+          "position": [1474, 638],
+          "blockers": [
+            { "position": [1480, 690], "size": [22, 28], "scale_with_prop": false }
+          ]
+        }
+      ]
+    }
+  ],
+  "collision": {
+    "walkable_polygons": [
+      [
+        [646, 0],
+        [776, 0],
+        [830, 214],
+        [806, 438],
+        [736, 526],
+        [620, 510],
+        [594, 342],
+        [612, 110]
+      ],
+      [
+        [178, 538],
+        [930, 542],
+        [980, 670],
+        [968, 906],
+        [460, 934],
+        [176, 846],
+        [134, 652]
+      ],
+      [
+        [1016, 568],
+        [1506, 568],
+        [1536, 772],
+        [1536, 1024],
+        [1118, 1024],
+        [1010, 866]
+      ],
+      [
+        [530, 474],
+        [934, 474],
+        [972, 642],
+        [664, 716],
+        [500, 620]
+      ],
+      [
+        [468, 846],
+        [1006, 846],
+        [1044, 1024],
+        [432, 1024]
+      ],
+      [
+        [1028, 676],
+        [1456, 676],
+        [1520, 828],
+        [1264, 930],
+        [1032, 820]
+      ]
+    ],
+    "walkable_rects": [
+      { "position": [240, 560], "size": [278, 126] },
+      { "position": [772, 590], "size": [188, 128] },
+      { "position": [824, 710], "size": [130, 112] },
+      { "position": [1186, 694], "size": [226, 96] }
+    ],
+    "blocked_rects": [
+      { "position": [1518, 0], "size": [18, 1024] }
+    ]
+  },
+  "interaction": {
+    "points": [
+      {
+        "id": "home_door",
+        "position_ref": "landmark:home_front",
+        "radius": 72,
+        "prompt": "主角家门前。按 E 查看。",
+        "action": "open_panel",
+        "panel": {
+          "title": "主角家",
+          "body": "这里是兄妹现在住的地方。\n\n当前阶段先接入休息功能，后续会在这里展开妹妹剧情、回家演出与据点整理。",
+          "actions": [
+            { "id": "rest_here", "label": "休息一下", "kind": "rest_at_home" },
+            { "id": "leave_home_panel", "label": "先出去", "kind": "close_panel" }
+          ]
+        }
+      },
+      {
+        "id": "shop_door",
+        "position_ref": "landmark:shop_front",
+        "radius": 72,
+        "prompt": "素材商店门前。按 E 查看。",
+        "action": "open_panel",
+        "panel": {
+          "title": "素材商店",
+          "body": "这里会承担图纸购买、服装合成与店主对话。\n\n本轮先把入口立住，正式商店与合成流程下一步接进来。",
+          "actions": [
+            {
+              "id": "shop_blueprint_preview",
+              "label": "看看图纸柜台",
+              "kind": "show_message",
+              "message": "图纸柜台还在制作中。后续会在这里接入基础图纸购买与服装合成。"
+            },
+            { "id": "leave_shop_panel", "label": "稍后再来", "kind": "close_panel" }
+          ]
+        }
+      },
+      {
+        "id": "board",
+        "position_ref": "landmark:board_front",
+        "radius": 70,
+        "prompt": "公告板前。按 E 查看。",
+        "action": "open_panel",
+        "panel": {
+          "title": "归岚镇公告板",
+          "body": "今日张贴的委托：\n1. 河岸木桶搬运，报酬 20 金。\n2. 小桥边杂草清理，报酬 12 金。\n\n当前先做公告板界面入口，正式委托接受与完成流程后续接入。",
+          "actions": [
+            {
+              "id": "accept_riverbarrels_request",
+              "label": "接取：河岸木桶搬运",
+              "kind": "accept_board_commission",
+              "commission_id": "riverbarrels",
+              "success_label": "河岸木桶搬运"
+            },
+            {
+              "id": "accept_bridgeweeds_request",
+              "label": "接取：小桥边杂草清理",
+              "kind": "accept_board_commission",
+              "commission_id": "bridgeweeds",
+              "success_label": "小桥边杂草清理"
+            },
+            {
+              "id": "board_notice_info",
+              "label": "看看说明",
+              "kind": "show_message",
+              "message": "委托板现在已经能记录“已接取”状态，下一步会继续接入完成条件与奖励结算。"
+            },
+            { "id": "leave_board_panel", "label": "收起公告板", "kind": "close_panel" }
+          ]
+        }
+      },
+      {
+        "id": "north_exit",
+        "position_ref": "spawn_exit:north_exit",
+        "radius": 80,
+        "prompt": "村口方向。按 E 前往初始之森。",
+        "action": "go_to_battle",
+        "message": "沿着北侧主路可以离开归岚镇，进入初始之森。"
+      },
+      {
+        "id": "south_exit",
+        "position_ref": "spawn_exit:south_exit",
+        "radius": 84,
+        "prompt": "镇内方向。按 E 查看。",
+        "action": "show_message",
+        "message": "这里通向归岚镇更深处。后续会从这个接口继续扩图。"
+      }
+    ]
+  }
+}

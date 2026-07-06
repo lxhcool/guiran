@@ -1,0 +1,105 @@
+[gd_scene load_steps=4 format=3 uid="uid://guiran_town_pixel"]
+
+[ext_resource type="Script" path="res://scripts/exploration/town/guiran_town_pixel.gd" id="1_town_pixel_script"]
+[ext_resource type="Texture2D" path="res://art/characters/player/brother/explorer/char_brother_explorer_idle_down.png" id="2_player_texture"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hud"]
+bg_color = Color(0.05, 0.065, 0.07, 0.82)
+border_color = Color(0.52, 0.62, 0.56, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="GuiranTownPixel" type="Node2D"]
+script = ExtResource("1_town_pixel_script")
+
+[node name="GroundLayer" type="Node2D" parent="."]
+unique_name_in_owner = true
+
+[node name="StructureLayer" type="Node2D" parent="."]
+unique_name_in_owner = true
+
+[node name="PropLayer" type="Node2D" parent="."]
+unique_name_in_owner = true
+
+[node name="Player" type="Node2D" parent="."]
+unique_name_in_owner = true
+
+[node name="PlayerSprite" type="Sprite2D" parent="Player"]
+unique_name_in_owner = true
+position = Vector2(-24, -64)
+centered = false
+scale = Vector2(2, 2)
+texture = ExtResource("2_player_texture")
+
+[node name="TownCamera" type="Camera2D" parent="Player"]
+unique_name_in_owner = true
+position = Vector2(0, -80)
+zoom = Vector2(0.92, 0.92)
+limit_left = 0
+limit_top = 0
+current = true
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="TownInfo" type="PanelContainer" parent="HUD"]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 200.0
+offset_bottom = 84.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_hud")
+
+[node name="Margin" type="MarginContainer" parent="HUD/TownInfo"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 10
+
+[node name="VBox" type="VBoxContainer" parent="HUD/TownInfo/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Title" type="Label" parent="HUD/TownInfo/Margin/VBox"]
+layout_mode = 2
+text = "归岚镇"
+
+[node name="OutfitXpLabel" type="Label" parent="HUD/TownInfo/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "哥哥·剑士熟练度：0"
+
+[node name="PromptPanel" type="PanelContainer" parent="HUD"]
+offset_left = 318.0
+offset_top = 656.0
+offset_right = 962.0
+offset_bottom = 704.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_hud")
+
+[node name="PromptMargin" type="MarginContainer" parent="HUD/PromptPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 8
+
+[node name="PromptLabel" type="Label" parent="HUD/PromptPanel/PromptMargin"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 1
+text = "村口在前方，归岚镇的日常从这里开始。"
+autowrap_mode = 3
+
+[node name="ReturnButton" type="Button" parent="HUD"]
+offset_left = 1140.0
+offset_top = 16.0
+offset_right = 1264.0
+offset_bottom = 52.0
+text = "返回标题"
+
+[connection signal="pressed" from="HUD/ReturnButton" to="." method="_on_return_button_pressed"]

@@ -1,0 +1,87 @@
+[gd_scene load_steps=4 format=3 uid="uid://guiran_town_tilemap_work"]
+
+[ext_resource type="Script" path="res://scripts/exploration/town/guiran_town_tilemap_work.gd" id="1_tilemap_work_script"]
+[ext_resource type="Texture2D" path="res://art/characters/player/brother/explorer/char_brother_explorer_idle_down.png" id="2_player_texture"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hud"]
+bg_color = Color(0.05, 0.065, 0.07, 0.82)
+border_color = Color(0.52, 0.62, 0.56, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="GuiranTownTilemapWork" type="Node2D"]
+script = ExtResource("1_tilemap_work_script")
+
+[node name="BackgroundLayer" type="Node2D" parent="."]
+unique_name_in_owner = true
+
+[node name="ForegroundLayer" type="Node2D" parent="."]
+unique_name_in_owner = true
+
+[node name="Player" type="Node2D" parent="."]
+unique_name_in_owner = true
+
+[node name="PlayerSprite" type="Sprite2D" parent="Player"]
+unique_name_in_owner = true
+position = Vector2(-30, -83.2)
+centered = false
+scale = Vector2(2.6, 2.6)
+texture = ExtResource("2_player_texture")
+
+[node name="TownCamera" type="Camera2D" parent="Player"]
+unique_name_in_owner = true
+position = Vector2(0, -96)
+zoom = Vector2(0.84, 0.84)
+current = true
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Panel" type="PanelContainer" parent="HUD"]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 164.0
+offset_bottom = 68.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_hud")
+
+[node name="Margin" type="MarginContainer" parent="HUD/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 10
+
+[node name="VBox" type="VBoxContainer" parent="HUD/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="ReturnButton" type="Button" parent="HUD/Panel/Margin/VBox"]
+layout_mode = 2
+text = "返回标题"
+
+[node name="HintPanel" type="PanelContainer" parent="HUD"]
+offset_left = 18.0
+offset_top = 634.0
+offset_right = 488.0
+offset_bottom = 712.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_hud")
+
+[node name="HintMargin" type="MarginContainer" parent="HUD/HintPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 10
+
+[node name="Hint" type="Label" parent="HUD/HintPanel/HintMargin"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "归岚镇聚焦区预览"
+autowrap_mode = 3
+
+[connection signal="pressed" from="HUD/Panel/Margin/VBox/ReturnButton" to="." method="_on_return_button_pressed"]

@@ -1,0 +1,15 @@
+.DS_Store
+
+# Godot local/editor cache
+.godot/
+
+# Python virtual environments and caches
+.venv/
+__pycache__/
+*.py[cod]
+
+# Local Codex working artifacts
+.codex/
+
+# Addon manager backups
+addons/gut/.upstream_addons_backup/

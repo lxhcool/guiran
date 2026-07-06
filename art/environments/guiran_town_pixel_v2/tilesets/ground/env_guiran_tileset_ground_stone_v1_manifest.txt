@@ -1,0 +1,4 @@
+0: stone_base_a -> art/environments/guiran_town_pixel_v2/tilesets/ground/variants/env_guiran_tile_ground_stone_base_a_v1.png
+1: stone_base_b -> art/environments/guiran_town_pixel_v2/tilesets/ground/variants/env_guiran_tile_ground_stone_base_b_v1.png
+2: stone_circle -> art/environments/guiran_town_pixel_v2/tilesets/ground/variants/env_guiran_tile_ground_stone_circle_v1.png
+3: stone_edge -> art/environments/guiran_town_pixel_v2/tilesets/ground/variants/env_guiran_tile_ground_stone_edge_v1.png
