@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/guiran/opening_reach.gd" id="Reach"]
+
+[node name="OpeningReach" type="Node2D"]
+visible = false
+z_index = 2
+script = ExtResource("Reach")
+
+[node name="Sleeve" type="Line2D" parent="."]
+points = PackedVector2Array(0, 0, 0, 0)
+width = 4.2
+
+[node name="Hand" type="Sprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(0.42, 0.42)

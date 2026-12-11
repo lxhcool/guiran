@@ -1,0 +1,108 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://art/guiran/winter/sacred_grove.png" id="Ground"]
+
+[ext_resource type="PackedScene" path="res://world/guiran/winter_weather.tscn" id="Weather"]
+
+[ext_resource type="Script" path="res://world/guiran/lantern_procession.gd" id="Procession"]
+
+[ext_resource type="PackedScene" path="res://world/guiran/winter_walker.tscn" id="Walker"]
+
+[ext_resource type="Script" path="res://world/field_point.gd" id="Point"]
+
+[ext_resource type="Texture2D" path="res://world/guiran/window_glow.tres" id="Glow"]
+
+[ext_resource type="Texture2D" path="res://art/guiran/winter/chief_walk.png" id="Mayor"]
+
+[ext_resource type="Texture2D" path="res://art/guiran/winter/smith.png" id="Smith"]
+
+[ext_resource type="Texture2D" path="res://art/guiran/winter/ayu.png" id="Ayu"]
+
+[ext_resource type="Texture2D" path="res://art/guiran/winter/mei.png" id="Mei"]
+
+[ext_resource type="PackedScene" path="res://world/guiran/grove_blessing.tscn" id="Blessing"]
+
+[sub_resource type="Curve2D" id="Route"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 448, 1021, 2.0, 19.1, -2.0, -19.1, 443, 958, 2.7, 21.3, -2.7, -21.3, 433, 874, 1.2, 21.6, -1.2, -21.6, 422, 794, -0.5, 20.7, 0.5, -20.7, 424, 708, 0.5, 16.8, -0.5, -16.8, 426, 635, 4.4, 12.5, -4.4, -12.5, 420, 579, 8.5, 10.9, -8.5, -10.9, 392, 539, 3.4, 9.8, -3.4, -9.8, 355, 495, 0, 0, 0, 0, 366, 464)
+}
+point_count = 10
+
+[node name="SacredGrove" type="Node2D"]
+y_sort_enabled = true
+
+[node name="Ground" type="Sprite2D" parent="."]
+z_index = -12
+centered = false
+texture = ExtResource("Ground")
+
+[node name="Weather" parent="." instance=ExtResource("Weather")]
+
+[node name="Terrain" type="StaticBody2D" parent="."]
+
+[node name="WalkBoundary" type="CollisionPolygon2D" parent="Terrain"]
+build_mode = 1
+polygon = PackedVector2Array(193, 1065, 200, 931, 206, 837, 232, 758, 263, 703, 276, 648, 288, 614, 269, 599, 223, 563, 186, 542, 151, 509, 153, 473, 184, 439, 246, 427, 318, 417, 425, 416, 529, 417, 637, 426, 699, 456, 708, 496, 679, 550, 631, 577, 579, 602, 565, 637, 579, 688, 622, 744, 655, 801, 676, 904, 684, 1065)
+
+[node name="Arrivals" type="Node2D" parent="."]
+
+[node name="Points" type="Node2D" parent="."]
+
+[node name="Blessing" parent="." instance=ExtResource("Blessing")]
+
+[node name="Procession" type="Node2D" parent="."]
+y_sort_enabled = true
+script = ExtResource("Procession")
+route = SubResource("Route")
+
+[node name="home" type="Marker2D" parent="Arrivals"]
+position = Vector2(430, 1033)
+
+[node name="clearing" type="Marker2D" parent="Arrivals"]
+position = Vector2(427, 510)
+
+[node name="AncientTree" type="StaticBody2D" parent="Points"]
+position = Vector2(430, 437)
+script = ExtResource("Point")
+interaction_id = &"sacred_tree"
+caption = "参加祈福"
+reach = 47
+
+[node name="Sprite" type="Sprite2D" parent="Points/AncientTree"]
+position = Vector2(0, -12)
+
+[node name="Shen" type="StaticBody2D" parent="Points"]
+position = Vector2(530, 473)
+script = ExtResource("Point")
+interaction_id = &"speak_with_shen"
+caption = "和沈曜说话"
+reach = 40.0
+
+[node name="Sprite" type="Sprite2D" parent="Points/Shen"]
+position = Vector2(0, -52)
+
+[node name="Pool1" type="PointLight2D" parent="."]
+position = Vector2(104, 846)
+texture = ExtResource("Glow")
+color = Color(1, 0.69, 0.44, 1)
+energy = 0.42
+texture_scale = 1.26
+
+[node name="Pool2" type="PointLight2D" parent="."]
+position = Vector2(760, 856)
+texture = ExtResource("Glow")
+color = Color(1, 0.69, 0.44, 1)
+energy = 0.42
+texture_scale = 1.26
+
+[node name="Mayor" parent="Procession" instance=ExtResource("Walker")]
+outfit = ExtResource("Mayor")
+
+[node name="Smith" parent="Procession" instance=ExtResource("Walker")]
+outfit = ExtResource("Smith")
+
+[node name="Ayu" parent="Procession" instance=ExtResource("Walker")]
+outfit = ExtResource("Ayu")
+
+[node name="Mei" parent="Procession" instance=ExtResource("Walker")]
+outfit = ExtResource("Mei")

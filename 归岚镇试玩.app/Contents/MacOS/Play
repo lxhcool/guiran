@@ -1,0 +1,15 @@
+#!/bin/zsh
+set -eu
+
+bundle_contents=${0:A:h:h}
+project_dir=${bundle_contents:h:h}
+godot_bin=/Applications/Godot.app/Contents/MacOS/Godot
+
+if [[ ! -x "$godot_bin" || ! -f "$project_dir/project.godot" ]]; then
+    /usr/bin/osascript -e 'display alert "无法启动归岚镇试玩" message "请把「归岚镇试玩」放在项目文件夹里，并确认 Godot 已安装在「应用程序」中。" as warning'
+    exit 1
+fi
+
+log_file="${TMPDIR:-/tmp}/guiran-opening-preview.log"
+exec "$godot_bin" --path "$project_dir" --resolution 1280x720 \
+    --script "$bundle_contents/Resources/play.gd" >"$log_file" 2>&1

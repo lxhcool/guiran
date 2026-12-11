@@ -1,6 +1,0 @@
-0: water_base -> art/environments/guiran_town_pixel_v2/tilesets/water/variants/env_guiran_tile_water_water_base_v1.png
-1: water_bank_straight -> art/environments/guiran_town_pixel_v2/tilesets/water/variants/env_guiran_tile_water_water_bank_straight_v1.png
-2: water_bank_cove -> art/environments/guiran_town_pixel_v2/tilesets/water/variants/env_guiran_tile_water_water_bank_cove_v1.png
-3: river_rock -> art/environments/guiran_town_pixel_v2/tilesets/water/variants/env_guiran_tile_water_river_rock_v1.png
-4: river_rock_cluster -> art/environments/guiran_town_pixel_v2/tilesets/water/variants/env_guiran_tile_water_river_rock_cluster_v1.png
-5: lily_pad -> art/environments/guiran_town_pixel_v2/tilesets/water/variants/env_guiran_tile_water_lily_pad_v1.png

@@ -1,0 +1,90 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://art/guiran/opening/hearth_flames.png" id="Fire"]
+
+[sub_resource type="AtlasTexture" id="Flame0"]
+atlas = ExtResource("Fire")
+region = Rect2(0, 0, 32, 30)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Flame1"]
+atlas = ExtResource("Fire")
+region = Rect2(32, 0, 32, 30)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Flame2"]
+atlas = ExtResource("Fire")
+region = Rect2(64, 0, 32, 30)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Flame3"]
+atlas = ExtResource("Fire")
+region = Rect2(96, 0, 32, 30)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Flame4"]
+atlas = ExtResource("Fire")
+region = Rect2(128, 0, 32, 30)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Flame5"]
+atlas = ExtResource("Fire")
+region = Rect2(160, 0, 32, 30)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Flame6"]
+atlas = ExtResource("Fire")
+region = Rect2(192, 0, 32, 30)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Flame7"]
+atlas = ExtResource("Fire")
+region = Rect2(224, 0, 32, 30)
+filter_clip = true
+
+[sub_resource type="SpriteFrames" id="FireLoop"]
+animations = [{
+"frames": [{"duration": 1.2, "texture": SubResource("Flame0")},
+{"duration": 1.0, "texture": SubResource("Flame1")},
+{"duration": 0.9, "texture": SubResource("Flame2")},
+{"duration": 0.85, "texture": SubResource("Flame3")},
+{"duration": 0.9, "texture": SubResource("Flame4")},
+{"duration": 1.0, "texture": SubResource("Flame5")},
+{"duration": 1.1, "texture": SubResource("Flame6")},
+{"duration": 1.15, "texture": SubResource("Flame7")}],
+"loop": true,
+"name": &"burn",
+"speed": 9.0
+}]
+
+[sub_resource type="Gradient" id="SparkFade"]
+offsets = PackedFloat32Array(0, 0.14, 0.58, 1)
+colors = PackedColorArray(1, 0.7, 0.29, 0, 1, 0.81, 0.38, 0.84, 1, 0.45, 0.14, 0.51, 0.84, 0.26, 0.09, 0)
+
+[sub_resource type="GradientTexture1D" id="Spark"]
+width = 1
+
+[node name="HearthFlame" type="AnimatedSprite2D"]
+z_index = -9
+texture_filter = 1
+sprite_frames = SubResource("FireLoop")
+animation = &"burn"
+autoplay = "burn"
+
+[node name="Sparks" type="CPUParticles2D" parent="."]
+position = Vector2(0, 8)
+amount = 4
+lifetime = 0.72
+preprocess = 0.7
+randomness = 0.78
+texture = SubResource("Spark")
+emission_shape = 3
+emission_rect_extents = Vector2(5, 2)
+direction = Vector2(0, -1)
+spread = 21.0
+gravity = Vector2(0, -9)
+initial_velocity_min = 8.0
+initial_velocity_max = 20.0
+scale_amount_min = 0.65
+scale_amount_max = 1.05
+color_ramp = SubResource("SparkFade")

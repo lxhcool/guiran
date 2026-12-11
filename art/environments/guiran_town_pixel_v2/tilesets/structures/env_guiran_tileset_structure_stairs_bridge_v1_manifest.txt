@@ -1,4 +1,0 @@
-0: stairs_center -> art/environments/guiran_town_pixel_v2/tilesets/structures/variants/env_guiran_tile_structure_stairs_center_v1.png
-1: stairs_top -> art/environments/guiran_town_pixel_v2/tilesets/structures/variants/env_guiran_tile_structure_stairs_top_v1.png
-2: stairs_bottom -> art/environments/guiran_town_pixel_v2/tilesets/structures/variants/env_guiran_tile_structure_stairs_bottom_v1.png
-3: bridge_planks -> art/environments/guiran_town_pixel_v2/tilesets/structures/variants/env_guiran_tile_structure_bridge_planks_v1.png

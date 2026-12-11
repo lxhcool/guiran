@@ -1,0 +1,1471 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://art/village/tailor.png" id="Tex_tailor"]
+[ext_resource type="Texture2D" path="res://art/village/mill.png" id="Tex_mill"]
+[ext_resource type="Texture2D" path="res://art/village/cottage.png" id="Tex_cottage"]
+[ext_resource type="Texture2D" path="res://art/village/inn.png" id="Tex_inn"]
+[ext_resource type="Texture2D" path="res://art/village/oak.png" id="Tex_oak"]
+[ext_resource type="Texture2D" path="res://art/village/willow.png" id="Tex_willow"]
+[ext_resource type="Texture2D" path="res://art/village/amber.png" id="Tex_amber"]
+[ext_resource type="Texture2D" path="res://art/village/bush.png" id="Tex_bush"]
+[ext_resource type="Texture2D" path="res://art/village/rock.png" id="Tex_rock"]
+[ext_resource type="Texture2D" path="res://art/village/flowers.png" id="Tex_flowers"]
+[ext_resource type="Texture2D" path="res://art/village/well.png" id="Tex_well"]
+[ext_resource type="Texture2D" path="res://art/village/boat.png" id="Tex_boat"]
+[ext_resource type="Texture2D" path="res://art/village/crates.png" id="Tex_crates"]
+[ext_resource type="Texture2D" path="res://art/village/lantern.png" id="Tex_lantern"]
+[ext_resource type="Texture2D" path="res://art/village/fence.png" id="Tex_fence"]
+[ext_resource type="Texture2D" path="res://art/village/sign.png" id="Tex_sign"]
+[ext_resource type="Texture2D" path="res://art/village/terrain.png" id="Tex_terrain"]
+[ext_resource type="Texture2D" path="res://art/village/bridge.png" id="Tex_bridge"]
+[ext_resource type="Texture2D" path="res://art/village/railing.png" id="Tex_railing"]
+
+[ext_resource type="Script" path="res://world/field_point.gd" id="ChapterPoint"]
+[ext_resource type="Texture2D" path="res://art/chapter/miller.png" id="Chapter_miller"]
+[ext_resource type="Texture2D" path="res://art/chapter/healer.png" id="Chapter_healer"]
+[ext_resource type="Texture2D" path="res://art/chapter/keeper.png" id="Chapter_keeper"]
+[ext_resource type="Texture2D" path="res://art/chapter/kid.png" id="Chapter_kid"]
+[ext_resource type="Texture2D" path="res://art/village/sign.png" id="Chapter_sign"]
+[ext_resource type="Texture2D" path="res://art/chapter/villager.png" id="Chapter_villager"]
+[ext_resource type="Texture2D" path="res://art/chapter/stall.png" id="Chapter_stall"]
+
+[ext_resource type="Texture2D" path="res://art/chapter/tailor_bench.png" id="Chapter_bench"]
+
+[sub_resource type="RectangleShape2D" id="TailorBenchFoot"]
+size = Vector2(32, 9)
+
+[sub_resource type="RectangleShape2D" id="ChapterFoot"]
+size = Vector2(11, 8)
+
+[sub_resource type="RectangleShape2D" id="Rect_5_7"]
+size = Vector2(5, 7)
+
+[sub_resource type="RectangleShape2D" id="Rect_7_8"]
+size = Vector2(7, 8)
+
+[sub_resource type="RectangleShape2D" id="Rect_10_12"]
+size = Vector2(10, 12)
+
+[sub_resource type="RectangleShape2D" id="Rect_12_12"]
+size = Vector2(12, 12)
+
+[sub_resource type="RectangleShape2D" id="Rect_13_8"]
+size = Vector2(13, 8)
+
+[sub_resource type="RectangleShape2D" id="Rect_13_12"]
+size = Vector2(13, 12)
+
+[sub_resource type="RectangleShape2D" id="Rect_14_12"]
+size = Vector2(14, 12)
+
+[sub_resource type="RectangleShape2D" id="Rect_15_12"]
+size = Vector2(15, 12)
+
+[sub_resource type="RectangleShape2D" id="Rect_16_9"]
+size = Vector2(16, 9)
+
+[sub_resource type="RectangleShape2D" id="Rect_16_12"]
+size = Vector2(16, 12)
+
+[sub_resource type="RectangleShape2D" id="Rect_17_10"]
+size = Vector2(17, 10)
+
+[sub_resource type="RectangleShape2D" id="Rect_17_12"]
+size = Vector2(17, 12)
+
+[sub_resource type="RectangleShape2D" id="Rect_20_11"]
+size = Vector2(20, 11)
+
+[sub_resource type="RectangleShape2D" id="Rect_20_12"]
+size = Vector2(20, 12)
+
+[sub_resource type="RectangleShape2D" id="Rect_22_11"]
+size = Vector2(22, 11)
+
+[sub_resource type="RectangleShape2D" id="Rect_24_6"]
+size = Vector2(24, 6)
+
+[sub_resource type="RectangleShape2D" id="Rect_32_18"]
+size = Vector2(32, 18)
+
+[sub_resource type="RectangleShape2D" id="Rect_47_27"]
+size = Vector2(47, 27)
+
+[sub_resource type="RectangleShape2D" id="Rect_52_29"]
+size = Vector2(52, 29)
+
+[sub_resource type="RectangleShape2D" id="Rect_86_30"]
+size = Vector2(86, 30)
+
+[sub_resource type="RectangleShape2D" id="Rect_94_28"]
+size = Vector2(94, 28)
+
+[sub_resource type="RectangleShape2D" id="Rect_100_33"]
+size = Vector2(100, 33)
+
+[sub_resource type="RectangleShape2D" id="Rect_111_33"]
+size = Vector2(111, 33)
+
+[node name="RiverHamlet" type="Node2D"]
+y_sort_enabled = true
+
+[node name="PaintedTerrain" type="Sprite2D" parent="."]
+z_index = -12
+centered = false
+texture = ExtResource("Tex_terrain")
+
+[node name="BridgeDeck" type="Sprite2D" parent="."]
+z_index = -11
+centered = false
+position = Vector2(632, 337)
+texture = ExtResource("Tex_bridge")
+
+[node name="BridgeRail0" type="StaticBody2D" parent="."]
+position = Vector2(632, 348)
+
+[node name="Sprite" type="Sprite2D" parent="BridgeRail0"]
+centered = false
+position = Vector2(0, -10)
+texture = ExtResource("Tex_railing")
+
+[node name="Collision" type="CollisionPolygon2D" parent="BridgeRail0"]
+polygon = PackedVector2Array(6, -1, 121, -1, 121, 2, 6, 2)
+
+[node name="BridgeRail1" type="StaticBody2D" parent="."]
+position = Vector2(632, 376)
+
+[node name="Sprite" type="Sprite2D" parent="BridgeRail1"]
+centered = false
+position = Vector2(0, -10)
+texture = ExtResource("Tex_railing")
+
+[node name="Collision" type="CollisionPolygon2D" parent="BridgeRail1"]
+polygon = PackedVector2Array(6, -1, 121, -1, 121, 2, 6, 2)
+
+[node name="Tailor" type="StaticBody2D" parent="."]
+position = Vector2(288, 242)
+
+[node name="Tailor" type="Sprite2D" parent="Tailor"]
+centered = false
+position = Vector2(-64, -128)
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("Tex_tailor")
+
+[node name="Footprint" type="CollisionShape2D" parent="Tailor"]
+position = Vector2(0, -21)
+shape = SubResource("Rect_86_30")
+
+[node name="Mill" type="StaticBody2D" parent="."]
+position = Vector2(556, 295)
+
+[node name="Mill" type="Sprite2D" parent="Mill"]
+centered = false
+position = Vector2(-82, -104)
+scale = Vector2(0.92, 0.92)
+texture = ExtResource("Tex_mill")
+
+[node name="Footprint" type="CollisionShape2D" parent="Mill"]
+position = Vector2(0, -20)
+shape = SubResource("Rect_111_33")
+
+[node name="WestCottage" type="StaticBody2D" parent="."]
+position = Vector2(155, 306)
+
+[node name="Cottage" type="Sprite2D" parent="WestCottage"]
+centered = false
+position = Vector2(-33, -93)
+scale = Vector2(0.89, 0.89)
+texture = ExtResource("Tex_cottage")
+
+[node name="Footprint" type="CollisionShape2D" parent="WestCottage"]
+position = Vector2(0, -17)
+shape = SubResource("Rect_52_29")
+
+[node name="Inn" type="StaticBody2D" parent="."]
+position = Vector2(431, 227)
+
+[node name="Inn" type="Sprite2D" parent="Inn"]
+centered = false
+position = Vector2(-80, -122)
+scale = Vector2(1.04, 1.04)
+texture = ExtResource("Tex_inn")
+
+[node name="Footprint" type="CollisionShape2D" parent="Inn"]
+position = Vector2(0, -19)
+shape = SubResource("Rect_100_33")
+
+[node name="GardenCottage" type="StaticBody2D" parent="."]
+position = Vector2(202, 483)
+
+[node name="Cottage" type="Sprite2D" parent="GardenCottage"]
+centered = false
+position = Vector2(-32, -90)
+scale = Vector2(0.86, 0.86)
+texture = ExtResource("Tex_cottage")
+
+[node name="Footprint" type="CollisionShape2D" parent="GardenCottage"]
+position = Vector2(0, -16)
+shape = SubResource("Rect_47_27")
+
+[node name="SouthWorkshop" type="StaticBody2D" parent="."]
+position = Vector2(469, 510)
+
+[node name="Mill" type="Sprite2D" parent="SouthWorkshop"]
+centered = false
+position = Vector2(-72, -92)
+scale = Vector2(0.81, 0.81)
+texture = ExtResource("Tex_mill")
+
+[node name="Footprint" type="CollisionShape2D" parent="SouthWorkshop"]
+position = Vector2(0, -17)
+shape = SubResource("Rect_94_28")
+
+[node name="Well" type="StaticBody2D" parent="."]
+position = Vector2(355, 324)
+
+[node name="Well" type="Sprite2D" parent="Well"]
+centered = false
+position = Vector2(-20, -53)
+scale = Vector2(0.93, 0.93)
+texture = ExtResource("Tex_well")
+
+[node name="Footprint" type="CollisionShape2D" parent="Well"]
+position = Vector2(0, -9)
+shape = SubResource("Rect_32_18")
+
+[node name="TailorCrates" type="StaticBody2D" parent="."]
+position = Vector2(341, 247)
+
+[node name="Crates" type="Sprite2D" parent="TailorCrates"]
+centered = false
+position = Vector2(-12, -22)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("Tex_crates")
+
+[node name="Footprint" type="CollisionShape2D" parent="TailorCrates"]
+position = Vector2(0, -5)
+shape = SubResource("Rect_20_11")
+
+[node name="MillCrates" type="StaticBody2D" parent="."]
+position = Vector2(592, 298)
+
+[node name="Crates" type="Sprite2D" parent="MillCrates"]
+centered = false
+position = Vector2(-13, -24)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("Tex_crates")
+
+[node name="Footprint" type="CollisionShape2D" parent="MillCrates"]
+position = Vector2(0, -5)
+shape = SubResource("Rect_22_11")
+
+[node name="WestLantern" type="StaticBody2D" parent="."]
+position = Vector2(218, 348)
+
+[node name="Lantern" type="Sprite2D" parent="WestLantern"]
+centered = false
+position = Vector2(-8, -34)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("Tex_lantern")
+
+[node name="Footprint" type="CollisionShape2D" parent="WestLantern"]
+position = Vector2(0, -3)
+shape = SubResource("Rect_5_7")
+
+[node name="EastLantern" type="StaticBody2D" parent="."]
+position = Vector2(609, 346)
+
+[node name="Lantern" type="Sprite2D" parent="EastLantern"]
+centered = false
+position = Vector2(-8, -34)
+scale = Vector2(0.76, 0.76)
+texture = ExtResource("Tex_lantern")
+
+[node name="Footprint" type="CollisionShape2D" parent="EastLantern"]
+position = Vector2(0, -3)
+shape = SubResource("Rect_5_7")
+
+[node name="LandingLantern" type="StaticBody2D" parent="."]
+position = Vector2(753, 347)
+
+[node name="Lantern" type="Sprite2D" parent="LandingLantern"]
+centered = false
+position = Vector2(-7, -33)
+scale = Vector2(0.73, 0.73)
+texture = ExtResource("Tex_lantern")
+
+[node name="Footprint" type="CollisionShape2D" parent="LandingLantern"]
+position = Vector2(0, -3)
+shape = SubResource("Rect_5_7")
+
+[node name="Signpost" type="StaticBody2D" parent="."]
+position = Vector2(536, 361)
+
+[node name="Sign" type="Sprite2D" parent="Signpost"]
+centered = false
+position = Vector2(-8, -27)
+scale = Vector2(0.78, 0.78)
+texture = ExtResource("Tex_sign")
+
+[node name="Footprint" type="CollisionShape2D" parent="Signpost"]
+position = Vector2(0, -5)
+shape = SubResource("Rect_7_8")
+
+[node name="MooredBoat" type="Node2D" parent="."]
+position = Vector2(662, 440)
+
+[node name="Boat" type="Sprite2D" parent="MooredBoat"]
+centered = false
+position = Vector2(-18, -41)
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("Tex_boat")
+
+[node name="Tree00" type="StaticBody2D" parent="."]
+position = Vector2(42, 449)
+
+[node name="Oak" type="Sprite2D" parent="Tree00"]
+centered = false
+position = Vector2(-51, -99)
+scale = Vector2(1.22, 1.22)
+texture = ExtResource("Tex_oak")
+
+[node name="Footprint" type="CollisionShape2D" parent="Tree00"]
+position = Vector2(0, -6)
+shape = SubResource("Rect_17_12")
+
+[node name="Tree01" type="StaticBody2D" parent="."]
+position = Vector2(92, 403)
+
+[node name="Amber" type="Sprite2D" parent="Tree01"]
+centered = false
+position = Vector2(-35, -73)
+scale = Vector2(0.95, 0.95)
+texture = ExtResource("Tex_amber")
+
+[node name="Footprint" type="CollisionShape2D" parent="Tree01"]
+position = Vector2(0, -6)
+shape = SubResource("Rect_13_12")
+
+[node name="Tree02" type="StaticBody2D" parent="."]
+position = Vector2(49, 186)
+
+[node name="Willow" type="Sprite2D" parent="Tree02"]
+centered = false
+position = Vector2(-33, -88)
+scale = Vector2(1.05, 1.05)
+texture = ExtResource("Tex_willow")
+
+[node name="Footprint" type="CollisionShape2D" parent="Tree02"]
+position = Vector2(0, -6)
+shape = SubResource("Rect_15_12")
+
+[node name="Tree03" type="StaticBody2D" parent="."]
+position = Vector2(141, 201)
+
+[node name="Oak" type="Sprite2D" parent="Tree03"]
+centered = false
+position = Vector2(-46, -89)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("Tex_oak")
+
+[node name="Footprint" type="CollisionShape2D" parent="Tree03"]
+position = Vector2(0, -6)
+shape = SubResource("Rect_15_12")
+
+[node name="Tree04" type="StaticBody2D" parent="."]
+position = Vector2(189, 203)
+
+[node name="Amber" type="Sprite2D" parent="Tree04"]
+centered = false
+position = Vector2(-34, -70)
+scale = Vector2(0.91, 0.91)
+texture = ExtResource("Tex_amber")
+
+[node name="Footprint" type="CollisionShape2D" parent="Tree04"]
+position = Vector2(0, -6)
+shape = SubResource("Rect_13_12")
+
+[node name="Tree05" type="StaticBody2D" parent="."]
+position = Vector2(372, 164)
+
+[node name="Oak" type="Sprite2D" parent="Tree05"]
+centered = false
+position = Vector2(-38, -73)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("Tex_oak")
+
+[node name="Footprint" type="CollisionShape2D" parent="Tree05"]
+position = Vector2(0, -6)
+shape = SubResource("Rect_13_12")
+
+[node name="Tree06" type="StaticBody2D" parent="."]
+position = Vector2(392, 185)
+
+[node name="Willow" type="Sprite2D" parent="Tree06"]
+centered = false
+position = Vector2(-27, -73)
+scale = Vector2(0.87, 0.87)
+texture = ExtResource("Tex_willow")
+
+[node name="Footprint" type="CollisionShape2D" parent="Tree06"]
+position = Vector2(0, -6)
+shape = SubResource("Rect_12_12")
+
+[node name="Tree07" type="StaticBody2D" parent="."]
+position = Vector2(468, 170)
+
+[node name="Amber" type="Sprite2D" parent="Tree07"]
+centered = false
+position = Vector2(-36, -74)
+scale = Vector2(0.96, 0.96)
+texture = ExtResource("Tex_amber")
+
+[node name="Footprint" type="CollisionShape2D" parent="Tree07"]
+position = Vector2(0, -6)
+shape = SubResource("Rect_13_12")
+
+[node name="Tree08" type="StaticBody2D" parent="."]
+position = Vector2(575, 164)
+
+[node name="Willow" type="Sprite2D" parent="Tree08"]
+centered = false
+position = Vector2(-34, -92)
+scale = Vector2(1.09, 1.09)
+texture = ExtResource("Tex_willow")
+
+[node name="Footprint" type="CollisionShape2D" parent="Tree08"]
+position = Vector2(0, -6)
+shape = SubResource("Rect_15_12")
+
+[node name="Tree09" type="StaticBody2D" parent="."]
+position = Vector2(629, 231)
+
+[node name="Oak" type="Sprite2D" parent="Tree09"]
+centered = false
+position = Vector2(-40, -77)
+scale = Vector2(0.95, 0.95)
+texture = ExtResource("Tex_oak")
+
+[node name="Footprint" type="CollisionShape2D" parent="Tree09"]
+position = Vector2(0, -6)
+shape = SubResource("Rect_13_12")
+
+[node name="Tree10" type="StaticBody2D" parent="."]
+position = Vector2(614, 297)
+
+[node name="Willow" type="Sprite2D" parent="Tree10"]
+centered = false
+position = Vector2(-24, -63)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("Tex_willow")
+
+[node name="Footprint" type="CollisionShape2D" parent="Tree10"]
+position = Vector2(0, -6)
+shape = SubResource("Rect_10_12")
+
+[node name="Tree11" type="StaticBody2D" parent="."]
+position = Vector2(114, 498)
+
+[node name="Oak" type="Sprite2D" parent="Tree11"]
+centered = false
+position = Vector2(-49, -95)
+scale = Vector2(1.17, 1.17)
+texture = ExtResource("Tex_oak")
+
+[node name="Footprint" type="CollisionShape2D" parent="Tree11"]
+position = Vector2(0, -6)
+shape = SubResource("Rect_16_12")
+
+[node name="Tree12" type="StaticBody2D" parent="."]
+position = Vector2(162, 571)
+
+[node name="Oak" type="Sprite2D" parent="Tree12"]
+centered = false
+position = Vector2(-46, -89)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("Tex_oak")
+
+[node name="Footprint" type="CollisionShape2D" parent="Tree12"]
+position = Vector2(0, -6)
+shape = SubResource("Rect_15_12")
+
+[node name="Tree13" type="StaticBody2D" parent="."]
+position = Vector2(223, 564)
+
+[node name="Amber" type="Sprite2D" parent="Tree13"]
+centered = false
+position = Vector2(-34, -70)
+scale = Vector2(0.91, 0.91)
+texture = ExtResource("Tex_amber")
+
+[node name="Footprint" type="CollisionShape2D" parent="Tree13"]
+position = Vector2(0, -6)
+shape = SubResource("Rect_13_12")
+
+[node name="Tree14" type="StaticBody2D" parent="."]
+position = Vector2(279, 549)
+
+[node name="Willow" type="Sprite2D" parent="Tree14"]
+centered = false
+position = Vector2(-28, -76)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("Tex_willow")
+
+[node name="Footprint" type="CollisionShape2D" parent="Tree14"]
+position = Vector2(0, -6)
+shape = SubResource("Rect_13_12")
+
+[node name="Tree15" type="StaticBody2D" parent="."]
+position = Vector2(332, 599)
+
+[node name="Oak" type="Sprite2D" parent="Tree15"]
+centered = false
+position = Vector2(-51, -98)
+scale = Vector2(1.21, 1.21)
+texture = ExtResource("Tex_oak")
+
+[node name="Footprint" type="CollisionShape2D" parent="Tree15"]
+position = Vector2(0, -6)
+shape = SubResource("Rect_17_12")
+
+[node name="Tree16" type="StaticBody2D" parent="."]
+position = Vector2(571, 558)
+
+[node name="Willow" type="Sprite2D" parent="Tree16"]
+centered = false
+position = Vector2(-36, -97)
+scale = Vector2(1.15, 1.15)
+texture = ExtResource("Tex_willow")
+
+[node name="Footprint" type="CollisionShape2D" parent="Tree16"]
+position = Vector2(0, -6)
+shape = SubResource("Rect_16_12")
+
+[node name="Tree17" type="StaticBody2D" parent="."]
+position = Vector2(563, 470)
+
+[node name="Amber" type="Sprite2D" parent="Tree17"]
+centered = false
+position = Vector2(-36, -75)
+scale = Vector2(0.97, 0.97)
+texture = ExtResource("Tex_amber")
+
+[node name="Footprint" type="CollisionShape2D" parent="Tree17"]
+position = Vector2(0, -6)
+shape = SubResource("Rect_14_12")
+
+[node name="Tree18" type="StaticBody2D" parent="."]
+position = Vector2(799, 209)
+
+[node name="Willow" type="Sprite2D" parent="Tree18"]
+centered = false
+position = Vector2(-29, -78)
+scale = Vector2(0.93, 0.93)
+texture = ExtResource("Tex_willow")
+
+[node name="Footprint" type="CollisionShape2D" parent="Tree18"]
+position = Vector2(0, -6)
+shape = SubResource("Rect_13_12")
+
+[node name="Tree19" type="StaticBody2D" parent="."]
+position = Vector2(861, 245)
+
+[node name="Oak" type="Sprite2D" parent="Tree19"]
+centered = false
+position = Vector2(-49, -95)
+scale = Vector2(1.17, 1.17)
+texture = ExtResource("Tex_oak")
+
+[node name="Footprint" type="CollisionShape2D" parent="Tree19"]
+position = Vector2(0, -6)
+shape = SubResource("Rect_16_12")
+
+[node name="Tree20" type="StaticBody2D" parent="."]
+position = Vector2(835, 315)
+
+[node name="Amber" type="Sprite2D" parent="Tree20"]
+centered = false
+position = Vector2(-35, -72)
+scale = Vector2(0.94, 0.94)
+texture = ExtResource("Tex_amber")
+
+[node name="Footprint" type="CollisionShape2D" parent="Tree20"]
+position = Vector2(0, -6)
+shape = SubResource("Rect_13_12")
+
+[node name="Tree21" type="StaticBody2D" parent="."]
+position = Vector2(806, 458)
+
+[node name="Willow" type="Sprite2D" parent="Tree21"]
+centered = false
+position = Vector2(-38, -102)
+scale = Vector2(1.21, 1.21)
+texture = ExtResource("Tex_willow")
+
+[node name="Footprint" type="CollisionShape2D" parent="Tree21"]
+position = Vector2(0, -6)
+shape = SubResource("Rect_17_12")
+
+[node name="Tree22" type="StaticBody2D" parent="."]
+position = Vector2(756, 515)
+
+[node name="Oak" type="Sprite2D" parent="Tree22"]
+centered = false
+position = Vector2(-50, -96)
+scale = Vector2(1.19, 1.19)
+texture = ExtResource("Tex_oak")
+
+[node name="Footprint" type="CollisionShape2D" parent="Tree22"]
+position = Vector2(0, -6)
+shape = SubResource("Rect_17_12")
+
+[node name="Tree23" type="StaticBody2D" parent="."]
+position = Vector2(865, 491)
+
+[node name="Oak" type="Sprite2D" parent="Tree23"]
+centered = false
+position = Vector2(-47, -91)
+scale = Vector2(1.12, 1.12)
+texture = ExtResource("Tex_oak")
+
+[node name="Footprint" type="CollisionShape2D" parent="Tree23"]
+position = Vector2(0, -6)
+shape = SubResource("Rect_16_12")
+
+[node name="Tree24" type="StaticBody2D" parent="."]
+position = Vector2(-8, 94)
+
+[node name="Amber" type="Sprite2D" parent="Tree24"]
+centered = false
+position = Vector2(-38, -79)
+scale = Vector2(1.024821326269555, 1.024821326269555)
+texture = ExtResource("Tex_amber")
+
+[node name="Footprint" type="CollisionShape2D" parent="Tree24"]
+position = Vector2(0, -6)
+shape = SubResource("Rect_14_12")
+
+[node name="Tree25" type="StaticBody2D" parent="."]
+position = Vector2(44, 68)
+
+[node name="Amber" type="Sprite2D" parent="Tree25"]
+centered = false
+position = Vector2(-35, -74)
+scale = Vector2(0.9593181845393915, 0.9593181845393915)
+texture = ExtResource("Tex_amber")
+
+[node name="Footprint" type="CollisionShape2D" parent="Tree25"]
+position = Vector2(0, -6)
+shape = SubResource("Rect_13_12")
+
+[node name="Tree26" type="StaticBody2D" parent="."]
+position = Vector2(96, 52)
+
+[node name="Oak" type="Sprite2D" parent="Tree26"]
+centered = false
+position = Vector2(-41, -80)
+scale = Vector2(0.9839121973793103, 0.9839121973793103)
+texture = ExtResource("Tex_oak")
+
+[node name="Footprint" type="CollisionShape2D" parent="Tree26"]
+position = Vector2(0, -6)
+shape = SubResource("Rect_14_12")
+
+[node name="Tree27" type="StaticBody2D" parent="."]
+position = Vector2(148, 42)
+
+[node name="Oak" type="Sprite2D" parent="Tree27"]
+centered = false
+position = Vector2(-46, -90)
+scale = Vector2(1.1052882231986239, 1.1052882231986239)
+texture = ExtResource("Tex_oak")
+
+[node name="Footprint" type="CollisionShape2D" parent="Tree27"]
+position = Vector2(0, -6)
+shape = SubResource("Rect_15_12")
+
+[node name="Tree28" type="StaticBody2D" parent="."]
+position = Vector2(200, 67)
+
+[node name="Amber" type="Sprite2D" parent="Tree28"]
+centered = false
+position = Vector2(-43, -90)
+scale = Vector2(1.1743892608415316, 1.1743892608415316)
+texture = ExtResource("Tex_amber")
+
+[node name="Footprint" type="CollisionShape2D" parent="Tree28"]
+position = Vector2(0, -6)
+shape = SubResource("Rect_16_12")
+
+[node name="Tree29" type="StaticBody2D" parent="."]
+position = Vector2(252, 90)
+
+[node name="Oak" type="Sprite2D" parent="Tree29"]
+centered = false
+position = Vector2(-46, -88)
+scale = Vector2(1.087364623385249, 1.087364623385249)
+texture = ExtResource("Tex_oak")
+
+[node name="Footprint" type="CollisionShape2D" parent="Tree29"]
+position = Vector2(0, -6)
+shape = SubResource("Rect_15_12")
+
+[node name="Tree30" type="StaticBody2D" parent="."]
+position = Vector2(304, 65)
+
+[node name="Willow" type="Sprite2D" parent="Tree30"]
+centered = false
+position = Vector2(-38, -102)
+scale = Vector2(1.2198795223909886, 1.2198795223909886)
+texture = ExtResource("Tex_willow")
+
+[node name="Footprint" type="CollisionShape2D" parent="Tree30"]
+position = Vector2(0, -6)
+shape = SubResource("Rect_17_12")
+
+[node name="Tree31" type="StaticBody2D" parent="."]
+position = Vector2(356, 72)
+
+[node name="Amber" type="Sprite2D" parent="Tree31"]
+centered = false
+position = Vector2(-35, -73)
+scale = Vector2(0.9478109285591505, 0.9478109285591505)
+texture = ExtResource("Tex_amber")
+
+[node name="Footprint" type="CollisionShape2D" parent="Tree31"]
+position = Vector2(0, -6)
+shape = SubResource("Rect_13_12")
+
+[node name="Tree32" type="StaticBody2D" parent="."]
+position = Vector2(408, 47)
+
+[node name="Oak" type="Sprite2D" parent="Tree32"]
+centered = false
+position = Vector2(-51, -98)
+scale = Vector2(1.2079810930789727, 1.2079810930789727)
+texture = ExtResource("Tex_oak")
+
+[node name="Footprint" type="CollisionShape2D" parent="Tree32"]
+position = Vector2(0, -6)
+shape = SubResource("Rect_17_12")
+
+[node name="Tree33" type="StaticBody2D" parent="."]
+position = Vector2(460, 68)
+
+[node name="Amber" type="Sprite2D" parent="Tree33"]
+centered = false
+position = Vector2(-36, -75)
+scale = Vector2(0.9702554430355123, 0.9702554430355123)
+texture = ExtResource("Tex_amber")
+
+[node name="Footprint" type="CollisionShape2D" parent="Tree33"]
+position = Vector2(0, -6)
+shape = SubResource("Rect_14_12")
+
+[node name="Tree34" type="StaticBody2D" parent="."]
+position = Vector2(512, 63)
+
+[node name="Amber" type="Sprite2D" parent="Tree34"]
+centered = false
+position = Vector2(-43, -90)
+scale = Vector2(1.170863746868986, 1.170863746868986)
+texture = ExtResource("Tex_amber")
+
+[node name="Footprint" type="CollisionShape2D" parent="Tree34"]
+position = Vector2(0, -6)
+shape = SubResource("Rect_16_12")
+
+[node name="Tree35" type="StaticBody2D" parent="."]
+position = Vector2(564, 76)
+
+[node name="Oak" type="Sprite2D" parent="Tree35"]
+centered = false
+position = Vector2(-43, -82)
+scale = Vector2(1.0141645275273894, 1.0141645275273894)
+texture = ExtResource("Tex_oak")
+
+[node name="Footprint" type="CollisionShape2D" parent="Tree35"]
+position = Vector2(0, -6)
+shape = SubResource("Rect_14_12")
+
+[node name="Tree36" type="StaticBody2D" parent="."]
+position = Vector2(616, 74)
+
+[node name="Oak" type="Sprite2D" parent="Tree36"]
+centered = false
+position = Vector2(-47, -91)
+scale = Vector2(1.1254609900491261, 1.1254609900491261)
+texture = ExtResource("Tex_oak")
+
+[node name="Footprint" type="CollisionShape2D" parent="Tree36"]
+position = Vector2(0, -6)
+shape = SubResource("Rect_16_12")
+
+[node name="Tree37" type="StaticBody2D" parent="."]
+position = Vector2(824, 82)
+
+[node name="Amber" type="Sprite2D" parent="Tree37"]
+centered = false
+position = Vector2(-38, -80)
+scale = Vector2(1.0390287718254416, 1.0390287718254416)
+texture = ExtResource("Tex_amber")
+
+[node name="Footprint" type="CollisionShape2D" parent="Tree37"]
+position = Vector2(0, -6)
+shape = SubResource("Rect_15_12")
+
+[node name="Tree38" type="StaticBody2D" parent="."]
+position = Vector2(876, 52)
+
+[node name="Willow" type="Sprite2D" parent="Tree38"]
+centered = false
+position = Vector2(-30, -81)
+scale = Vector2(0.9624058519053494, 0.9624058519053494)
+texture = ExtResource("Tex_willow")
+
+[node name="Footprint" type="CollisionShape2D" parent="Tree38"]
+position = Vector2(0, -6)
+shape = SubResource("Rect_13_12")
+
+[node name="Fence00" type="StaticBody2D" parent="."]
+position = Vector2(104, 319)
+
+[node name="Fence" type="Sprite2D" parent="Fence00"]
+centered = false
+position = Vector2(-17, -18)
+scale = Vector2(0.68, 0.68)
+texture = ExtResource("Tex_fence")
+
+[node name="Footprint" type="CollisionShape2D" parent="Fence00"]
+position = Vector2(0, -3)
+shape = SubResource("Rect_24_6")
+
+[node name="Fence01" type="StaticBody2D" parent="."]
+position = Vector2(168, 406)
+
+[node name="Fence" type="Sprite2D" parent="Fence01"]
+centered = false
+position = Vector2(-17, -18)
+scale = Vector2(0.68, 0.68)
+texture = ExtResource("Tex_fence")
+
+[node name="Footprint" type="CollisionShape2D" parent="Fence01"]
+position = Vector2(0, -3)
+shape = SubResource("Rect_24_6")
+
+[node name="Fence02" type="StaticBody2D" parent="."]
+position = Vector2(194, 406)
+
+[node name="Fence" type="Sprite2D" parent="Fence02"]
+centered = false
+position = Vector2(-17, -18)
+scale = Vector2(0.68, 0.68)
+texture = ExtResource("Tex_fence")
+
+[node name="Footprint" type="CollisionShape2D" parent="Fence02"]
+position = Vector2(0, -3)
+shape = SubResource("Rect_24_6")
+
+[node name="Fence03" type="StaticBody2D" parent="."]
+position = Vector2(220, 406)
+
+[node name="Fence" type="Sprite2D" parent="Fence03"]
+centered = false
+position = Vector2(-17, -18)
+scale = Vector2(0.68, 0.68)
+texture = ExtResource("Tex_fence")
+
+[node name="Footprint" type="CollisionShape2D" parent="Fence03"]
+position = Vector2(0, -3)
+shape = SubResource("Rect_24_6")
+
+[node name="Fence04" type="StaticBody2D" parent="."]
+position = Vector2(246, 406)
+
+[node name="Fence" type="Sprite2D" parent="Fence04"]
+centered = false
+position = Vector2(-17, -18)
+scale = Vector2(0.68, 0.68)
+texture = ExtResource("Tex_fence")
+
+[node name="Footprint" type="CollisionShape2D" parent="Fence04"]
+position = Vector2(0, -3)
+shape = SubResource("Rect_24_6")
+
+[node name="Fence05" type="StaticBody2D" parent="."]
+position = Vector2(271, 406)
+
+[node name="Fence" type="Sprite2D" parent="Fence05"]
+centered = false
+position = Vector2(-17, -18)
+scale = Vector2(0.68, 0.68)
+texture = ExtResource("Tex_fence")
+
+[node name="Footprint" type="CollisionShape2D" parent="Fence05"]
+position = Vector2(0, -3)
+shape = SubResource("Rect_24_6")
+
+[node name="Fence06" type="StaticBody2D" parent="."]
+position = Vector2(510, 243)
+
+[node name="Fence" type="Sprite2D" parent="Fence06"]
+centered = false
+position = Vector2(-17, -18)
+scale = Vector2(0.68, 0.68)
+texture = ExtResource("Tex_fence")
+
+[node name="Footprint" type="CollisionShape2D" parent="Fence06"]
+position = Vector2(0, -3)
+shape = SubResource("Rect_24_6")
+
+[node name="Fence07" type="StaticBody2D" parent="."]
+position = Vector2(536, 243)
+
+[node name="Fence" type="Sprite2D" parent="Fence07"]
+centered = false
+position = Vector2(-17, -18)
+scale = Vector2(0.68, 0.68)
+texture = ExtResource("Tex_fence")
+
+[node name="Footprint" type="CollisionShape2D" parent="Fence07"]
+position = Vector2(0, -3)
+shape = SubResource("Rect_24_6")
+
+[node name="Fence08" type="StaticBody2D" parent="."]
+position = Vector2(562, 243)
+
+[node name="Fence" type="Sprite2D" parent="Fence08"]
+centered = false
+position = Vector2(-17, -18)
+scale = Vector2(0.68, 0.68)
+texture = ExtResource("Tex_fence")
+
+[node name="Footprint" type="CollisionShape2D" parent="Fence08"]
+position = Vector2(0, -3)
+shape = SubResource("Rect_24_6")
+
+[node name="Fence09" type="StaticBody2D" parent="."]
+position = Vector2(488, 442)
+
+[node name="Fence" type="Sprite2D" parent="Fence09"]
+centered = false
+position = Vector2(-17, -18)
+scale = Vector2(0.68, 0.68)
+texture = ExtResource("Tex_fence")
+
+[node name="Footprint" type="CollisionShape2D" parent="Fence09"]
+position = Vector2(0, -3)
+shape = SubResource("Rect_24_6")
+
+[node name="Fence10" type="StaticBody2D" parent="."]
+position = Vector2(514, 442)
+
+[node name="Fence" type="Sprite2D" parent="Fence10"]
+centered = false
+position = Vector2(-17, -18)
+scale = Vector2(0.68, 0.68)
+texture = ExtResource("Tex_fence")
+
+[node name="Footprint" type="CollisionShape2D" parent="Fence10"]
+position = Vector2(0, -3)
+shape = SubResource("Rect_24_6")
+
+[node name="Fence11" type="StaticBody2D" parent="."]
+position = Vector2(540, 442)
+
+[node name="Fence" type="Sprite2D" parent="Fence11"]
+centered = false
+position = Vector2(-17, -18)
+scale = Vector2(0.68, 0.68)
+texture = ExtResource("Tex_fence")
+
+[node name="Footprint" type="CollisionShape2D" parent="Fence11"]
+position = Vector2(0, -3)
+shape = SubResource("Rect_24_6")
+
+[node name="GroundDetail00" type="Node2D" parent="."]
+position = Vector2(230, 254)
+
+[node name="Flowers" type="Sprite2D" parent="GroundDetail00"]
+centered = false
+position = Vector2(-12, -14)
+scale = Vector2(0.88, 0.88)
+texture = ExtResource("Tex_flowers")
+
+[node name="GroundDetail01" type="Node2D" parent="."]
+position = Vector2(243, 255)
+
+[node name="Bush" type="Sprite2D" parent="GroundDetail01"]
+centered = false
+position = Vector2(-16, -22)
+scale = Vector2(0.84, 0.84)
+texture = ExtResource("Tex_bush")
+
+[node name="GroundDetail02" type="Node2D" parent="."]
+position = Vector2(311, 258)
+
+[node name="Flowers" type="Sprite2D" parent="GroundDetail02"]
+centered = false
+position = Vector2(-11, -12)
+scale = Vector2(0.78, 0.78)
+texture = ExtResource("Tex_flowers")
+
+[node name="GroundDetail03" type="Node2D" parent="."]
+position = Vector2(399, 235)
+
+[node name="Flowers" type="Sprite2D" parent="GroundDetail03"]
+centered = false
+position = Vector2(-10, -12)
+scale = Vector2(0.74, 0.74)
+texture = ExtResource("Tex_flowers")
+
+[node name="GroundDetail04" type="Node2D" parent="."]
+position = Vector2(469, 237)
+
+[node name="Bush" type="Sprite2D" parent="GroundDetail04"]
+centered = false
+position = Vector2(-18, -23)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("Tex_bush")
+
+[node name="GroundDetail05" type="Node2D" parent="."]
+position = Vector2(498, 264)
+
+[node name="Bush" type="Sprite2D" parent="GroundDetail05"]
+centered = false
+position = Vector2(-18, -24)
+scale = Vector2(0.91, 0.91)
+texture = ExtResource("Tex_bush")
+
+[node name="GroundDetail06" type="Node2D" parent="."]
+position = Vector2(138, 311)
+
+[node name="Flowers" type="Sprite2D" parent="GroundDetail06"]
+centered = false
+position = Vector2(-10, -11)
+scale = Vector2(0.71, 0.71)
+texture = ExtResource("Tex_flowers")
+
+[node name="GroundDetail07" type="Node2D" parent="."]
+position = Vector2(171, 311)
+
+[node name="Flowers" type="Sprite2D" parent="GroundDetail07"]
+centered = false
+position = Vector2(-9, -11)
+scale = Vector2(0.66, 0.66)
+texture = ExtResource("Tex_flowers")
+
+[node name="GroundDetail08" type="StaticBody2D" parent="."]
+position = Vector2(111, 278)
+
+[node name="Rock" type="Sprite2D" parent="GroundDetail08"]
+centered = false
+position = Vector2(-16, -18)
+scale = Vector2(0.69, 0.69)
+texture = ExtResource("Tex_rock")
+
+[node name="Footprint" type="CollisionShape2D" parent="GroundDetail08"]
+position = Vector2(0, -5)
+shape = SubResource("Rect_13_8")
+
+[node name="GroundDetail09" type="Node2D" parent="."]
+position = Vector2(192, 324)
+
+[node name="Flowers" type="Sprite2D" parent="GroundDetail09"]
+centered = false
+position = Vector2(-10, -12)
+scale = Vector2(0.74, 0.74)
+texture = ExtResource("Tex_flowers")
+
+[node name="GroundDetail10" type="Node2D" parent="."]
+position = Vector2(281, 378)
+
+[node name="Flowers" type="Sprite2D" parent="GroundDetail10"]
+centered = false
+position = Vector2(-11, -12)
+scale = Vector2(0.78, 0.78)
+texture = ExtResource("Tex_flowers")
+
+[node name="GroundDetail11" type="Node2D" parent="."]
+position = Vector2(310, 388)
+
+[node name="Bush" type="Sprite2D" parent="GroundDetail11"]
+centered = false
+position = Vector2(-13, -17)
+scale = Vector2(0.65, 0.65)
+texture = ExtResource("Tex_bush")
+
+[node name="GroundDetail12" type="Node2D" parent="."]
+position = Vector2(405, 379)
+
+[node name="Flowers" type="Sprite2D" parent="GroundDetail12"]
+centered = false
+position = Vector2(-10, -12)
+scale = Vector2(0.72, 0.72)
+texture = ExtResource("Tex_flowers")
+
+[node name="GroundDetail13" type="Node2D" parent="."]
+position = Vector2(446, 374)
+
+[node name="Bush" type="Sprite2D" parent="GroundDetail13"]
+centered = false
+position = Vector2(-18, -24)
+scale = Vector2(0.94, 0.94)
+texture = ExtResource("Tex_bush")
+
+[node name="GroundDetail14" type="StaticBody2D" parent="."]
+position = Vector2(467, 409)
+
+[node name="Rock" type="Sprite2D" parent="GroundDetail14"]
+centered = false
+position = Vector2(-19, -21)
+scale = Vector2(0.82, 0.82)
+texture = ExtResource("Tex_rock")
+
+[node name="Footprint" type="CollisionShape2D" parent="GroundDetail14"]
+position = Vector2(0, -5)
+shape = SubResource("Rect_16_9")
+
+[node name="GroundDetail15" type="Node2D" parent="."]
+position = Vector2(580, 313)
+
+[node name="Flowers" type="Sprite2D" parent="GroundDetail15"]
+centered = false
+position = Vector2(-9, -10)
+scale = Vector2(0.62, 0.62)
+texture = ExtResource("Tex_flowers")
+
+[node name="GroundDetail16" type="Node2D" parent="."]
+position = Vector2(619, 321)
+
+[node name="Flowers" type="Sprite2D" parent="GroundDetail16"]
+centered = false
+position = Vector2(-10, -11)
+scale = Vector2(0.68, 0.68)
+texture = ExtResource("Tex_flowers")
+
+[node name="GroundDetail17" type="StaticBody2D" parent="."]
+position = Vector2(600, 423)
+
+[node name="Rock" type="Sprite2D" parent="GroundDetail17"]
+centered = false
+position = Vector2(-24, -27)
+scale = Vector2(1.05, 1.05)
+texture = ExtResource("Tex_rock")
+
+[node name="Footprint" type="CollisionShape2D" parent="GroundDetail17"]
+position = Vector2(0, -5)
+shape = SubResource("Rect_20_12")
+
+[node name="GroundDetail18" type="Node2D" parent="."]
+position = Vector2(588, 429)
+
+[node name="Bush" type="Sprite2D" parent="GroundDetail18"]
+centered = false
+position = Vector2(-18, -23)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("Tex_bush")
+
+[node name="GroundDetail19" type="Node2D" parent="."]
+position = Vector2(596, 413)
+
+[node name="Flowers" type="Sprite2D" parent="GroundDetail19"]
+centered = false
+position = Vector2(-10, -12)
+scale = Vector2(0.72, 0.72)
+texture = ExtResource("Tex_flowers")
+
+[node name="GroundDetail20" type="Node2D" parent="."]
+position = Vector2(533, 466)
+
+[node name="Flowers" type="Sprite2D" parent="GroundDetail20"]
+centered = false
+position = Vector2(-11, -13)
+scale = Vector2(0.81, 0.81)
+texture = ExtResource("Tex_flowers")
+
+[node name="GroundDetail21" type="StaticBody2D" parent="."]
+position = Vector2(272, 463)
+
+[node name="Rock" type="Sprite2D" parent="GroundDetail21"]
+centered = false
+position = Vector2(-16, -18)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("Tex_rock")
+
+[node name="Footprint" type="CollisionShape2D" parent="GroundDetail21"]
+position = Vector2(0, -5)
+shape = SubResource("Rect_13_8")
+
+[node name="GroundDetail22" type="Node2D" parent="."]
+position = Vector2(310, 480)
+
+[node name="Bush" type="Sprite2D" parent="GroundDetail22"]
+centered = false
+position = Vector2(-18, -24)
+scale = Vector2(0.91, 0.91)
+texture = ExtResource("Tex_bush")
+
+[node name="GroundDetail23" type="Node2D" parent="."]
+position = Vector2(249, 497)
+
+[node name="Flowers" type="Sprite2D" parent="GroundDetail23"]
+centered = false
+position = Vector2(-10, -11)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("Tex_flowers")
+
+[node name="GroundDetail24" type="StaticBody2D" parent="."]
+position = Vector2(924, 388)
+
+[node name="Rock" type="Sprite2D" parent="GroundDetail24"]
+centered = false
+position = Vector2(-20, -23)
+scale = Vector2(0.88, 0.88)
+texture = ExtResource("Tex_rock")
+
+[node name="Footprint" type="CollisionShape2D" parent="GroundDetail24"]
+position = Vector2(0, -5)
+shape = SubResource("Rect_17_10")
+
+[node name="GroundDetail25" type="Node2D" parent="."]
+position = Vector2(765, 407)
+
+[node name="Flowers" type="Sprite2D" parent="GroundDetail25"]
+centered = false
+position = Vector2(-10, -11)
+scale = Vector2(0.71, 0.71)
+texture = ExtResource("Tex_flowers")
+
+[node name="GroundDetail26" type="Node2D" parent="."]
+position = Vector2(821, 402)
+
+[node name="Bush" type="Sprite2D" parent="GroundDetail26"]
+centered = false
+position = Vector2(-18, -24)
+scale = Vector2(0.93, 0.93)
+texture = ExtResource("Tex_bush")
+
+[node name="GroundDetail27" type="StaticBody2D" parent="."]
+position = Vector2(763, 296)
+
+[node name="Rock" type="Sprite2D" parent="GroundDetail27"]
+centered = false
+position = Vector2(-19, -22)
+scale = Vector2(0.84, 0.84)
+texture = ExtResource("Tex_rock")
+
+[node name="Footprint" type="CollisionShape2D" parent="GroundDetail27"]
+position = Vector2(0, -5)
+shape = SubResource("Rect_16_9")
+
+[node name="GroundDetail28" type="Node2D" parent="."]
+position = Vector2(846, 368)
+
+[node name="Flowers" type="Sprite2D" parent="GroundDetail28"]
+centered = false
+position = Vector2(-12, -14)
+scale = Vector2(0.86, 0.86)
+texture = ExtResource("Tex_flowers")
+
+[node name="GroundDetail29" type="Node2D" parent="."]
+position = Vector2(874, 390)
+
+[node name="Bush" type="Sprite2D" parent="GroundDetail29"]
+centered = false
+position = Vector2(-19, -26)
+scale = Vector2(0.99, 0.99)
+texture = ExtResource("Tex_bush")
+
+[node name="BanksAndMapEdges" type="StaticBody2D" parent="."]
+
+[node name="WaterUpstream" type="CollisionPolygon2D" parent="BanksAndMapEdges"]
+polygon = PackedVector2Array(673, -8, 675, -4, 677, 0, 679, 4, 680, 8, 682, 12, 683, 16, 684, 20, 685, 24, 686, 28, 687, 32, 688, 36, 688, 40, 689, 44, 689, 48, 689, 52, 690, 56, 690, 60, 690, 64, 690, 68, 690, 72, 690, 76, 690, 80, 690, 84, 690, 88, 690, 92, 690, 96, 691, 100, 691, 104, 691, 108, 691, 112, 691, 116, 691, 120, 692, 124, 692, 128, 693, 132, 693, 136, 694, 140, 694, 144, 695, 148, 695, 152, 696, 156, 697, 160, 698, 164, 698, 168, 699, 172, 700, 176, 701, 180, 701, 184, 702, 188, 703, 192, 703, 196, 704, 200, 705, 204, 705, 208, 705, 212, 706, 216, 706, 220, 706, 224, 706, 228, 706, 232, 705, 236, 705, 240, 704, 244, 703, 248, 702, 252, 701, 256, 700, 260, 699, 264, 697, 268, 695, 272, 694, 276, 692, 280, 689, 284, 687, 288, 685, 292, 682, 296, 680, 300, 677, 304, 674, 308, 672, 312, 669, 316, 666, 320, 663, 324, 660, 328, 657, 332, 654, 336, 651, 340, 648, 344, 646, 348, 729, 348, 731, 344, 734, 340, 736, 336, 738, 332, 741, 328, 743, 324, 746, 320, 748, 316, 750, 312, 753, 308, 755, 304, 757, 300, 760, 296, 762, 292, 764, 288, 766, 284, 768, 280, 769, 276, 771, 272, 772, 268, 774, 264, 775, 260, 776, 256, 777, 252, 778, 248, 779, 244, 780, 240, 780, 236, 781, 232, 781, 228, 781, 224, 782, 220, 782, 216, 782, 212, 782, 208, 781, 204, 781, 200, 781, 196, 781, 192, 780, 188, 780, 184, 780, 180, 780, 176, 779, 172, 779, 168, 779, 164, 779, 160, 778, 156, 778, 152, 778, 148, 778, 144, 778, 140, 778, 136, 778, 132, 778, 128, 779, 124, 779, 120, 779, 116, 780, 112, 780, 108, 781, 104, 781, 100, 782, 96, 782, 92, 783, 88, 783, 84, 784, 80, 784, 76, 785, 72, 785, 68, 785, 64, 786, 60, 786, 56, 786, 52, 786, 48, 786, 44, 786, 40, 785, 36, 785, 32, 784, 28, 784, 24, 783, 20, 782, 16, 780, 12, 779, 8, 778, 4, 776, 0, 774, -4, 772, -8)
+
+[node name="WaterDownstream" type="CollisionPolygon2D" parent="BanksAndMapEdges"]
+polygon = PackedVector2Array(629, 376, 627, 380, 625, 384, 624, 388, 622, 392, 621, 396, 620, 400, 619, 404, 618, 408, 617, 412, 617, 416, 617, 420, 616, 424, 616, 428, 617, 432, 617, 436, 617, 440, 618, 444, 618, 448, 619, 452, 620, 456, 621, 460, 622, 464, 623, 468, 624, 472, 625, 476, 626, 480, 628, 484, 629, 488, 630, 492, 631, 496, 632, 500, 634, 504, 635, 508, 636, 512, 637, 516, 638, 520, 639, 524, 640, 528, 640, 532, 641, 536, 642, 540, 642, 544, 643, 548, 644, 552, 644, 556, 644, 560, 645, 564, 645, 568, 645, 572, 646, 576, 646, 580, 646, 584, 647, 588, 647, 592, 647, 596, 648, 600, 648, 604, 648, 608, 649, 612, 650, 616, 737, 616, 737, 612, 737, 608, 738, 604, 738, 600, 738, 596, 738, 592, 738, 588, 739, 584, 739, 580, 739, 576, 739, 572, 740, 568, 740, 564, 740, 560, 740, 556, 740, 552, 740, 548, 739, 544, 739, 540, 739, 536, 738, 532, 738, 528, 737, 524, 736, 520, 735, 516, 735, 512, 734, 508, 733, 504, 731, 500, 730, 496, 729, 492, 728, 488, 727, 484, 725, 480, 724, 476, 723, 472, 721, 468, 720, 464, 719, 460, 718, 456, 716, 452, 715, 448, 714, 444, 713, 440, 712, 436, 712, 432, 711, 428, 711, 424, 710, 420, 710, 416, 710, 412, 710, 408, 710, 404, 711, 400, 711, 396, 712, 392, 713, 388, 714, 384, 715, 380, 716, 376)
+
+[node name="WestEdge" type="CollisionPolygon2D" parent="BanksAndMapEdges"]
+polygon = PackedVector2Array(-100, -100, 29, -100, 29, 700, -100, 700)
+
+[node name="EastEdge" type="CollisionPolygon2D" parent="BanksAndMapEdges"]
+polygon = PackedVector2Array(874, -100, 1000, -100, 1000, 700, 874, 700)
+
+[node name="NorthEdge" type="CollisionPolygon2D" parent="BanksAndMapEdges"]
+polygon = PackedVector2Array(-100, -100, 1000, -100, 1000, 46, -100, 46)
+
+[node name="SouthEdge" type="CollisionPolygon2D" parent="BanksAndMapEdges"]
+polygon = PackedVector2Array(-100, 565, 1000, 565, 1000, 700, -100, 700)
+
+[node name="Exit" type="Area2D" parent="."]
+position = Vector2(868, 339)
+collision_layer = 0
+
+[node name="Boundary" type="CollisionPolygon2D" parent="Exit"]
+polygon = PackedVector2Array(-5, -23, 6, -23, 6, 24, -5, 24)
+
+[node name="TrailSign" type="StaticBody2D" parent="."]
+position = Vector2(612, 349)
+script = ExtResource("ChapterPoint")
+interaction_id = &"trail_notice"
+caption = "查看东桥路标"
+reach = 30.0
+
+[node name="Sprite" type="Sprite2D" parent="TrailSign"]
+position = Vector2(0, -12)
+texture = ExtResource("Chapter_sign")
+
+[node name="Slip" type="Polygon2D" parent="TrailSign"]
+position = Vector2(1, -16)
+color = Color(0.94, 0.82, 0.61, 1)
+polygon = PackedVector2Array(-7, -3, 6, -3, 6, 5, -6, 6)
+
+[node name="Seal" type="Polygon2D" parent="TrailSign"]
+position = Vector2(3, -15)
+color = Color(0.70, 0.29, 0.21, 1)
+polygon = PackedVector2Array(-2, -1, 1, -2, 2, 1, -1, 3)
+
+[node name="Collision" type="CollisionShape2D" parent="TrailSign"]
+shape = SubResource("ChapterFoot")
+
+[node name="TailorAunt" type="StaticBody2D" parent="."]
+position = Vector2(286, 254)
+script = ExtResource("ChapterPoint")
+interaction_id = &"tailor"
+caption = "和兰姨说话"
+reach = 38.0
+breathing = true
+
+[node name="Sprite" type="Sprite2D" parent="TailorAunt"]
+centered = false
+position = Vector2(-11, -35)
+texture = ExtResource("Chapter_miller")
+
+[node name="Collision" type="CollisionShape2D" parent="TailorAunt"]
+position = Vector2(0, -3)
+shape = SubResource("ChapterFoot")
+
+[node name="TailorBench" type="StaticBody2D" parent="."]
+position = Vector2(326, 262)
+script = ExtResource("ChapterPoint")
+interaction_id = &"workbench"
+caption = "使用裁缝台"
+reach = 29.0
+
+[node name="Sprite" type="Sprite2D" parent="TailorBench"]
+position = Vector2(0, -11)
+texture = ExtResource("Chapter_bench")
+
+[node name="Collision" type="CollisionShape2D" parent="TailorBench"]
+position = Vector2(0, -3)
+shape = SubResource("TailorBenchFoot")
+
+[node name="Apothecary" type="StaticBody2D" parent="."]
+position = Vector2(238, 315)
+script = ExtResource("ChapterPoint")
+interaction_id = &"apothecary"
+caption = "和药师白芷说话"
+reach = 35.0
+breathing = true
+
+[node name="Sprite" type="Sprite2D" parent="Apothecary"]
+centered = false
+position = Vector2(-10, -36)
+texture = ExtResource("Chapter_healer")
+
+[node name="Collision" type="CollisionShape2D" parent="Apothecary"]
+position = Vector2(0, -3)
+shape = SubResource("ChapterFoot")
+
+[node name="RetiredGuard" type="StaticBody2D" parent="."]
+position = Vector2(365, 270)
+script = ExtResource("ChapterPoint")
+interaction_id = &"old_guard"
+caption = "向齐叔取旧护手"
+reach = 35.0
+breathing = true
+
+[node name="Sprite" type="Sprite2D" parent="RetiredGuard"]
+centered = false
+position = Vector2(-11, -36)
+texture = ExtResource("Chapter_keeper")
+
+[node name="Collision" type="CollisionShape2D" parent="RetiredGuard"]
+position = Vector2(0, -3)
+shape = SubResource("ChapterFoot")
+
+[node name="Kid" type="StaticBody2D" parent="."]
+position = Vector2(402, 344)
+script = ExtResource("ChapterPoint")
+interaction_id = &"kid"
+caption = "和小禾苗说话"
+reach = 34.0
+breathing = true
+
+[node name="Sprite" type="Sprite2D" parent="Kid"]
+centered = false
+position = Vector2(-6, -25)
+texture = ExtResource("Chapter_kid")
+
+[node name="Collision" type="CollisionShape2D" parent="Kid"]
+position = Vector2(0, -3)
+shape = SubResource("ChapterFoot")
+
+[node name="MillLookout" type="StaticBody2D" parent="."]
+position = Vector2(540, 305)
+script = ExtResource("ChapterPoint")
+interaction_id = &"mill_wheel"
+caption = "查看磨轮"
+reach = 25.0
+breathing = false
+
+[node name="Sprite" type="Sprite2D" parent="MillLookout"]
+centered = false
+position = Vector2(-11, -34)
+texture = ExtResource("Chapter_sign")
+
+[node name="Notice" type="StaticBody2D" parent="."]
+position = Vector2(385, 372)
+script = ExtResource("ChapterPoint")
+interaction_id = &"save"
+caption = "记录冒险"
+reach = 26.0
+breathing = false
+
+[node name="Sprite" type="Sprite2D" parent="Notice"]
+centered = false
+position = Vector2(-11, -34)
+texture = ExtResource("Chapter_sign")
+
+[node name="HerbalCart" type="StaticBody2D" parent="."]
+position = Vector2(211, 296)
+
+[node name="Sprite" type="Sprite2D" parent="HerbalCart"]
+centered = false
+position = Vector2(-30, -55)
+scale = Vector2(0.9, 0.9)
+z_index = 0
+texture = ExtResource("Chapter_stall")
+
+[node name="Collision" type="CollisionShape2D" parent="HerbalCart"]
+position = Vector2(0, -4)
+shape = SubResource("ChapterFoot")
+
+[node name="Villager" type="StaticBody2D" parent="."]
+position = Vector2(463, 333)
+script = ExtResource("ChapterPoint")
+interaction_id = &"villager"
+caption = "和井边的婆婆说话"
+reach = 34.0
+breathing = true
+
+[node name="Sprite" type="Sprite2D" parent="Villager"]
+centered = false
+position = Vector2(-10, -34)
+scale = Vector2(1.0, 1.0)
+z_index = 0
+texture = ExtResource("Chapter_villager")
+
+[node name="Collision" type="CollisionShape2D" parent="Villager"]
+position = Vector2(0, -4)
+shape = SubResource("ChapterFoot")

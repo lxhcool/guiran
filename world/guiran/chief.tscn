@@ -1,0 +1,1601 @@
+[gd_scene format=3]
+
+[ext_resource type="TileSet" path="res://world/guiran/ground.tres" id="Res0"]
+
+[ext_resource type="Texture2D" path="res://art/guiran/credited/medieval-interior.png" id="Res1"]
+
+[ext_resource type="Script" path="res://world/field_point.gd" id="Res2"]
+
+[ext_resource type="Texture2D" path="res://world/guiran/window_glow.tres" id="Res3"]
+
+[ext_resource type="Texture2D" path="res://art/guiran/furniture.png" id="Res4"]
+
+[ext_resource type="Texture2D" path="res://art/chapter/keeper.png" id="Res5"]
+
+[sub_resource type="RectangleShape2D" id="Foot0"]
+size = Vector2(384, 23)
+
+[sub_resource type="RectangleShape2D" id="Foot1"]
+size = Vector2(11, 8)
+
+[sub_resource type="RectangleShape2D" id="Foot2"]
+size = Vector2(44, 16)
+
+[sub_resource type="RectangleShape2D" id="Foot3"]
+size = Vector2(44, 13)
+
+[sub_resource type="RectangleShape2D" id="Foot4"]
+size = Vector2(43, 22)
+
+[sub_resource type="RectangleShape2D" id="Foot5"]
+size = Vector2(16, 12)
+
+[sub_resource type="RectangleShape2D" id="Foot6"]
+size = Vector2(17, 14)
+
+[sub_resource type="AtlasTexture" id="Crop0"]
+atlas = ExtResource("Res1")
+region = Rect2(4, 68, 24, 24)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Crop1"]
+atlas = ExtResource("Res1")
+region = Rect2(4, 66, 24, 24)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Crop2"]
+atlas = ExtResource("Res1")
+region = Rect2(1, 129, 45, 47)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Crop3"]
+atlas = ExtResource("Res1")
+region = Rect2(130, 133, 27, 23)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Crop4"]
+atlas = ExtResource("Res4")
+region = Rect2(192, 64, 64, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Crop5"]
+atlas = ExtResource("Res4")
+region = Rect2(128, 0, 64, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Crop6"]
+atlas = ExtResource("Res4")
+region = Rect2(128, 64, 64, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Crop7"]
+atlas = ExtResource("Res1")
+region = Rect2(96, 178, 47, 46)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Crop8"]
+atlas = ExtResource("Res1")
+region = Rect2(160, 177, 22, 47)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Crop9"]
+atlas = ExtResource("Res1")
+region = Rect2(162, 224, 29, 31)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Crop10"]
+atlas = ExtResource("Res1")
+region = Rect2(230, 283, 24, 24)
+filter_clip = true
+
+[node name="Chief" type="Node2D"]
+y_sort_enabled = true
+
+[node name="Fixtures" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Points" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Arrivals" type="Node2D" parent="."]
+
+[node name="Ground" type="TileMapLayer" parent="."]
+z_index = -10
+tile_map_data = PackedByteArray("AAAAAAAAAAAEAAEAAAAAAAEAAAAEAAEAAAAAAAIAAAAEAAEAAAAAAAMAAAAEAAEAAAAAAAQAAAAEAAEAAAAAAAUAAAAEAAEAAAAAAAYAAAAEAAEAAAAAAAcAAAAEAAEAAAAAAAgAAAAEAAEAAAAAAAkAAAAEAAEAAAAAAAoAAAAEAAEAAAAAAAsAAAAEAAEAAAABAAAAAAAEAAEAAAABAAEAAAAEAAEAAAABAAIAAAAEAAEAAAABAAMAAAAEAAEAAAABAAQAAAAEAAEAAAABAAUAAAAEAAEAAAABAAYAAAAEAAEAAAABAAcAAAAEAAEAAAABAAgAAAAEAAEAAAABAAkAAAAEAAEAAAABAAoAAAAEAAEAAAABAAsAAAAEAAEAAAACAAAAAAAEAAEAAAACAAEAAAAEAAEAAAACAAIAAAAEAAEAAAACAAMAAAAEAAEAAAACAAQAAAAEAAEAAAACAAUAAAAEAAEAAAACAAYAAAAEAAEAAAACAAcAAAAEAAEAAAACAAgAAAAEAAEAAAACAAkAAAAEAAEAAAACAAoAAAAEAAEAAAACAAsAAAAEAAEAAAADAAAAAAAEAAEAAAADAAEAAAAEAAEAAAADAAIAAAAEAAEAAAADAAMAAAAEAAEAAAADAAQAAAAEAAEAAAADAAUAAAAEAAEAAAADAAYAAAAEAAEAAAADAAcAAAAEAAEAAAADAAgAAAAEAAEAAAADAAkAAAAEAAEAAAADAAoAAAAEAAEAAAADAAsAAAAEAAEAAAAEAAAAAAAEAAEAAAAEAAEAAAAEAAEAAAAEAAIAAAAEAAEAAAAEAAMAAAABAAIAAAAEAAQAAAABAAIAAAAEAAUAAAABAAIAAAAEAAYAAAABAAIAAAAEAAcAAAABAAIAAAAEAAgAAAABAAIAAAAEAAkAAAAEAAEAAAAEAAoAAAAEAAEAAAAEAAsAAAAEAAEAAAAFAAAAAAAEAAEAAAAFAAEAAAAEAAEAAAAFAAIAAAAEAAEAAAAFAAMAAAABAAIAAAAFAAQAAAABAAIAAAAFAAUAAAABAAIAAAAFAAYAAAABAAIAAAAFAAcAAAABAAIAAAAFAAgAAAABAAIAAAAFAAkAAAAEAAEAAAAFAAoAAAAEAAEAAAAFAAsAAAAEAAEAAAAGAAAAAAAEAAEAAAAGAAEAAAAEAAEAAAAGAAIAAAAEAAEAAAAGAAMAAAABAAIAAAAGAAQAAAABAAIAAAAGAAUAAAABAAIAAAAGAAYAAAABAAIAAAAGAAcAAAABAAIAAAAGAAgAAAABAAIAAAAGAAkAAAAEAAEAAAAGAAoAAAAEAAEAAAAGAAsAAAAEAAEAAAAHAAAAAAAEAAEAAAAHAAEAAAAEAAEAAAAHAAIAAAAEAAEAAAAHAAMAAAABAAIAAAAHAAQAAAABAAIAAAAHAAUAAAABAAIAAAAHAAYAAAABAAIAAAAHAAcAAAABAAIAAAAHAAgAAAABAAIAAAAHAAkAAAAEAAEAAAAHAAoAAAAEAAEAAAAHAAsAAAAEAAEAAAAIAAAAAAAEAAEAAAAIAAEAAAAEAAEAAAAIAAIAAAAEAAEAAAAIAAMAAAABAAIAAAAIAAQAAAABAAIAAAAIAAUAAAABAAIAAAAIAAYAAAABAAIAAAAIAAcAAAABAAIAAAAIAAgAAAABAAIAAAAIAAkAAAAEAAEAAAAIAAoAAAAEAAEAAAAIAAsAAAAEAAEAAAAJAAAAAAAEAAEAAAAJAAEAAAAEAAEAAAAJAAIAAAAEAAEAAAAJAAMAAAABAAIAAAAJAAQAAAABAAIAAAAJAAUAAAABAAIAAAAJAAYAAAABAAIAAAAJAAcAAAABAAIAAAAJAAgAAAABAAIAAAAJAAkAAAAEAAEAAAAJAAoAAAAEAAEAAAAJAAsAAAAEAAEAAAAKAAAAAAAEAAEAAAAKAAEAAAAEAAEAAAAKAAIAAAAEAAEAAAAKAAMAAAABAAIAAAAKAAQAAAABAAIAAAAKAAUAAAABAAIAAAAKAAYAAAABAAIAAAAKAAcAAAABAAIAAAAKAAgAAAABAAIAAAAKAAkAAAAEAAEAAAAKAAoAAAAEAAEAAAAKAAsAAAAEAAEAAAALAAAAAAAEAAEAAAALAAEAAAAEAAEAAAALAAIAAAAEAAEAAAALAAMAAAABAAIAAAALAAQAAAABAAIAAAALAAUAAAABAAIAAAALAAYAAAABAAIAAAALAAcAAAABAAIAAAALAAgAAAABAAIAAAALAAkAAAAEAAEAAAALAAoAAAAEAAEAAAALAAsAAAAEAAEAAAAMAAAAAAAEAAEAAAAMAAEAAAAEAAEAAAAMAAIAAAAEAAEAAAAMAAMAAAABAAIAAAAMAAQAAAABAAIAAAAMAAUAAAABAAIAAAAMAAYAAAABAAIAAAAMAAcAAAABAAIAAAAMAAgAAAABAAIAAAAMAAkAAAAEAAEAAAAMAAoAAAAEAAEAAAAMAAsAAAAEAAEAAAANAAAAAAAEAAEAAAANAAEAAAAEAAEAAAANAAIAAAAEAAEAAAANAAMAAAABAAIAAAANAAQAAAABAAIAAAANAAUAAAABAAIAAAANAAYAAAABAAIAAAANAAcAAAABAAIAAAANAAgAAAABAAIAAAANAAkAAAAEAAEAAAANAAoAAAAEAAEAAAANAAsAAAAEAAEAAAAOAAAAAAAEAAEAAAAOAAEAAAAEAAEAAAAOAAIAAAAEAAEAAAAOAAMAAAABAAIAAAAOAAQAAAABAAIAAAAOAAUAAAABAAIAAAAOAAYAAAABAAIAAAAOAAcAAAABAAIAAAAOAAgAAAABAAIAAAAOAAkAAAAEAAEAAAAOAAoAAAAEAAEAAAAOAAsAAAAEAAEAAAAPAAAAAAAEAAEAAAAPAAEAAAAEAAEAAAAPAAIAAAAEAAEAAAAPAAMAAAABAAIAAAAPAAQAAAABAAIAAAAPAAUAAAABAAIAAAAPAAYAAAABAAIAAAAPAAcAAAABAAIAAAAPAAgAAAABAAIAAAAPAAkAAAAEAAEAAAAPAAoAAAAEAAEAAAAPAAsAAAAEAAEAAAAQAAAAAAAEAAEAAAAQAAEAAAAEAAEAAAAQAAIAAAAEAAEAAAAQAAMAAAAEAAEAAAAQAAQAAAAEAAEAAAAQAAUAAAAEAAEAAAAQAAYAAAAEAAEAAAAQAAcAAAAEAAEAAAAQAAgAAAAEAAEAAAAQAAkAAAAEAAEAAAAQAAoAAAAEAAEAAAAQAAsAAAAEAAEAAAARAAAAAAAEAAEAAAARAAEAAAAEAAEAAAARAAIAAAAEAAEAAAARAAMAAAAEAAEAAAARAAQAAAAEAAEAAAARAAUAAAAEAAEAAAARAAYAAAAEAAEAAAARAAcAAAAEAAEAAAARAAgAAAAEAAEAAAARAAkAAAAEAAEAAAARAAoAAAAEAAEAAAARAAsAAAAEAAEAAAASAAAAAAAEAAEAAAASAAEAAAAEAAEAAAASAAIAAAAEAAEAAAASAAMAAAAEAAEAAAASAAQAAAAEAAEAAAASAAUAAAAEAAEAAAASAAYAAAAEAAEAAAASAAcAAAAEAAEAAAASAAgAAAAEAAEAAAASAAkAAAAEAAEAAAASAAoAAAAEAAEAAAASAAsAAAAEAAEAAAATAAAAAAAEAAEAAAATAAEAAAAEAAEAAAATAAIAAAAEAAEAAAATAAMAAAAEAAEAAAATAAQAAAAEAAEAAAATAAUAAAAEAAEAAAATAAYAAAAEAAEAAAATAAcAAAAEAAEAAAATAAgAAAAEAAEAAAATAAkAAAAEAAEAAAATAAoAAAAEAAEAAAATAAsAAAAEAAEAAAA=")
+tile_set = ExtResource("Res0")
+
+[node name="RoomBackdrop" type="Polygon2D" parent="."]
+z_index = -12
+color = Color(0.188235, 0.160784, 0.172549, 1)
+polygon = PackedVector2Array(0, 0, 640, 0, 640, 360, 0, 360)
+
+[node name="BaseShadow" type="Polygon2D" parent="."]
+z_index = -9
+color = Color(0.129412, 0.109804, 0.125490, 1)
+polygon = PackedVector2Array(122, 69, 524, 69, 524, 309, 122, 309)
+
+[node name="FloorTone" type="Polygon2D" parent="."]
+z_index = -8
+color = Color(0.662745, 0.600000, 0.513725, 1)
+polygon = PackedVector2Array(128, 96, 512, 96, 512, 288, 128, 288)
+
+[node name="Stone0_0" type="Node2D" parent="Fixtures"]
+position = Vector2(140, 120)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone0_0"]
+texture = SubResource("Crop0")
+offset = Vector2(0, -12.0)
+modulate = Color(0.88, 0.87, 0.89, 1)
+
+[node name="Stone0_1" type="Node2D" parent="Fixtures"]
+position = Vector2(164, 120)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone0_1"]
+texture = SubResource("Crop1")
+offset = Vector2(0, -12.0)
+modulate = Color(0.88, 0.87, 0.89, 1)
+
+[node name="Stone0_2" type="Node2D" parent="Fixtures"]
+position = Vector2(188, 120)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone0_2"]
+texture = SubResource("Crop0")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone0_3" type="Node2D" parent="Fixtures"]
+position = Vector2(212, 120)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone0_3"]
+texture = SubResource("Crop1")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone0_4" type="Node2D" parent="Fixtures"]
+position = Vector2(236, 120)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone0_4"]
+texture = SubResource("Crop0")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone0_5" type="Node2D" parent="Fixtures"]
+position = Vector2(260, 120)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone0_5"]
+texture = SubResource("Crop1")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone0_6" type="Node2D" parent="Fixtures"]
+position = Vector2(284, 120)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone0_6"]
+texture = SubResource("Crop0")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone0_7" type="Node2D" parent="Fixtures"]
+position = Vector2(308, 120)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone0_7"]
+texture = SubResource("Crop1")
+offset = Vector2(0, -12.0)
+modulate = Color(0.88, 0.87, 0.89, 1)
+
+[node name="Stone0_8" type="Node2D" parent="Fixtures"]
+position = Vector2(332, 120)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone0_8"]
+texture = SubResource("Crop0")
+offset = Vector2(0, -12.0)
+modulate = Color(0.88, 0.87, 0.89, 1)
+
+[node name="Stone0_9" type="Node2D" parent="Fixtures"]
+position = Vector2(356, 120)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone0_9"]
+texture = SubResource("Crop1")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone0_10" type="Node2D" parent="Fixtures"]
+position = Vector2(380, 120)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone0_10"]
+texture = SubResource("Crop0")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone0_11" type="Node2D" parent="Fixtures"]
+position = Vector2(404, 120)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone0_11"]
+texture = SubResource("Crop1")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone0_12" type="Node2D" parent="Fixtures"]
+position = Vector2(428, 120)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone0_12"]
+texture = SubResource("Crop0")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone0_13" type="Node2D" parent="Fixtures"]
+position = Vector2(452, 120)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone0_13"]
+texture = SubResource("Crop1")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone0_14" type="Node2D" parent="Fixtures"]
+position = Vector2(476, 120)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone0_14"]
+texture = SubResource("Crop0")
+offset = Vector2(0, -12.0)
+modulate = Color(0.88, 0.87, 0.89, 1)
+
+[node name="Stone0_15" type="Node2D" parent="Fixtures"]
+position = Vector2(500, 120)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone0_15"]
+texture = SubResource("Crop1")
+offset = Vector2(0, -12.0)
+modulate = Color(0.88, 0.87, 0.89, 1)
+
+[node name="Stone1_0" type="Node2D" parent="Fixtures"]
+position = Vector2(140, 144)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone1_0"]
+texture = SubResource("Crop1")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone1_1" type="Node2D" parent="Fixtures"]
+position = Vector2(164, 144)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone1_1"]
+texture = SubResource("Crop0")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone1_2" type="Node2D" parent="Fixtures"]
+position = Vector2(188, 144)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone1_2"]
+texture = SubResource("Crop1")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone1_3" type="Node2D" parent="Fixtures"]
+position = Vector2(212, 144)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone1_3"]
+texture = SubResource("Crop0")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone1_4" type="Node2D" parent="Fixtures"]
+position = Vector2(236, 144)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone1_4"]
+texture = SubResource("Crop1")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone1_5" type="Node2D" parent="Fixtures"]
+position = Vector2(260, 144)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone1_5"]
+texture = SubResource("Crop0")
+offset = Vector2(0, -12.0)
+modulate = Color(0.88, 0.87, 0.89, 1)
+
+[node name="Stone1_6" type="Node2D" parent="Fixtures"]
+position = Vector2(284, 144)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone1_6"]
+texture = SubResource("Crop1")
+offset = Vector2(0, -12.0)
+modulate = Color(0.88, 0.87, 0.89, 1)
+
+[node name="Stone1_7" type="Node2D" parent="Fixtures"]
+position = Vector2(308, 144)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone1_7"]
+texture = SubResource("Crop0")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone1_8" type="Node2D" parent="Fixtures"]
+position = Vector2(332, 144)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone1_8"]
+texture = SubResource("Crop1")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone1_9" type="Node2D" parent="Fixtures"]
+position = Vector2(356, 144)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone1_9"]
+texture = SubResource("Crop0")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone1_10" type="Node2D" parent="Fixtures"]
+position = Vector2(380, 144)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone1_10"]
+texture = SubResource("Crop1")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone1_11" type="Node2D" parent="Fixtures"]
+position = Vector2(404, 144)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone1_11"]
+texture = SubResource("Crop0")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone1_12" type="Node2D" parent="Fixtures"]
+position = Vector2(428, 144)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone1_12"]
+texture = SubResource("Crop1")
+offset = Vector2(0, -12.0)
+modulate = Color(0.88, 0.87, 0.89, 1)
+
+[node name="Stone1_13" type="Node2D" parent="Fixtures"]
+position = Vector2(452, 144)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone1_13"]
+texture = SubResource("Crop0")
+offset = Vector2(0, -12.0)
+modulate = Color(0.88, 0.87, 0.89, 1)
+
+[node name="Stone1_14" type="Node2D" parent="Fixtures"]
+position = Vector2(476, 144)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone1_14"]
+texture = SubResource("Crop1")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone1_15" type="Node2D" parent="Fixtures"]
+position = Vector2(500, 144)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone1_15"]
+texture = SubResource("Crop0")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone2_0" type="Node2D" parent="Fixtures"]
+position = Vector2(140, 168)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone2_0"]
+texture = SubResource("Crop0")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone2_1" type="Node2D" parent="Fixtures"]
+position = Vector2(164, 168)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone2_1"]
+texture = SubResource("Crop1")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone2_2" type="Node2D" parent="Fixtures"]
+position = Vector2(188, 168)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone2_2"]
+texture = SubResource("Crop0")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone2_3" type="Node2D" parent="Fixtures"]
+position = Vector2(212, 168)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone2_3"]
+texture = SubResource("Crop1")
+offset = Vector2(0, -12.0)
+modulate = Color(0.88, 0.87, 0.89, 1)
+
+[node name="Stone2_4" type="Node2D" parent="Fixtures"]
+position = Vector2(236, 168)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone2_4"]
+texture = SubResource("Crop0")
+offset = Vector2(0, -12.0)
+modulate = Color(0.88, 0.87, 0.89, 1)
+
+[node name="Stone2_5" type="Node2D" parent="Fixtures"]
+position = Vector2(260, 168)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone2_5"]
+texture = SubResource("Crop1")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone2_6" type="Node2D" parent="Fixtures"]
+position = Vector2(284, 168)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone2_6"]
+texture = SubResource("Crop0")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone2_7" type="Node2D" parent="Fixtures"]
+position = Vector2(308, 168)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone2_7"]
+texture = SubResource("Crop1")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone2_8" type="Node2D" parent="Fixtures"]
+position = Vector2(332, 168)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone2_8"]
+texture = SubResource("Crop0")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone2_9" type="Node2D" parent="Fixtures"]
+position = Vector2(356, 168)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone2_9"]
+texture = SubResource("Crop1")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone2_10" type="Node2D" parent="Fixtures"]
+position = Vector2(380, 168)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone2_10"]
+texture = SubResource("Crop0")
+offset = Vector2(0, -12.0)
+modulate = Color(0.88, 0.87, 0.89, 1)
+
+[node name="Stone2_11" type="Node2D" parent="Fixtures"]
+position = Vector2(404, 168)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone2_11"]
+texture = SubResource("Crop1")
+offset = Vector2(0, -12.0)
+modulate = Color(0.88, 0.87, 0.89, 1)
+
+[node name="Stone2_12" type="Node2D" parent="Fixtures"]
+position = Vector2(428, 168)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone2_12"]
+texture = SubResource("Crop0")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone2_13" type="Node2D" parent="Fixtures"]
+position = Vector2(452, 168)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone2_13"]
+texture = SubResource("Crop1")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone2_14" type="Node2D" parent="Fixtures"]
+position = Vector2(476, 168)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone2_14"]
+texture = SubResource("Crop0")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone2_15" type="Node2D" parent="Fixtures"]
+position = Vector2(500, 168)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone2_15"]
+texture = SubResource("Crop1")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone3_0" type="Node2D" parent="Fixtures"]
+position = Vector2(140, 192)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone3_0"]
+texture = SubResource("Crop1")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone3_1" type="Node2D" parent="Fixtures"]
+position = Vector2(164, 192)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone3_1"]
+texture = SubResource("Crop0")
+offset = Vector2(0, -12.0)
+modulate = Color(0.88, 0.87, 0.89, 1)
+
+[node name="Stone3_2" type="Node2D" parent="Fixtures"]
+position = Vector2(188, 192)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone3_2"]
+texture = SubResource("Crop1")
+offset = Vector2(0, -12.0)
+modulate = Color(0.88, 0.87, 0.89, 1)
+
+[node name="Stone3_3" type="Node2D" parent="Fixtures"]
+position = Vector2(212, 192)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone3_3"]
+texture = SubResource("Crop0")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone3_4" type="Node2D" parent="Fixtures"]
+position = Vector2(236, 192)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone3_4"]
+texture = SubResource("Crop1")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone3_5" type="Node2D" parent="Fixtures"]
+position = Vector2(260, 192)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone3_5"]
+texture = SubResource("Crop0")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone3_6" type="Node2D" parent="Fixtures"]
+position = Vector2(284, 192)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone3_6"]
+texture = SubResource("Crop1")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone3_7" type="Node2D" parent="Fixtures"]
+position = Vector2(308, 192)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone3_7"]
+texture = SubResource("Crop0")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone3_8" type="Node2D" parent="Fixtures"]
+position = Vector2(332, 192)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone3_8"]
+texture = SubResource("Crop1")
+offset = Vector2(0, -12.0)
+modulate = Color(0.88, 0.87, 0.89, 1)
+
+[node name="Stone3_9" type="Node2D" parent="Fixtures"]
+position = Vector2(356, 192)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone3_9"]
+texture = SubResource("Crop0")
+offset = Vector2(0, -12.0)
+modulate = Color(0.88, 0.87, 0.89, 1)
+
+[node name="Stone3_10" type="Node2D" parent="Fixtures"]
+position = Vector2(380, 192)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone3_10"]
+texture = SubResource("Crop1")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone3_11" type="Node2D" parent="Fixtures"]
+position = Vector2(404, 192)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone3_11"]
+texture = SubResource("Crop0")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone3_12" type="Node2D" parent="Fixtures"]
+position = Vector2(428, 192)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone3_12"]
+texture = SubResource("Crop1")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone3_13" type="Node2D" parent="Fixtures"]
+position = Vector2(452, 192)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone3_13"]
+texture = SubResource("Crop0")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone3_14" type="Node2D" parent="Fixtures"]
+position = Vector2(476, 192)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone3_14"]
+texture = SubResource("Crop1")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone3_15" type="Node2D" parent="Fixtures"]
+position = Vector2(500, 192)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone3_15"]
+texture = SubResource("Crop0")
+offset = Vector2(0, -12.0)
+modulate = Color(0.88, 0.87, 0.89, 1)
+
+[node name="Stone4_0" type="Node2D" parent="Fixtures"]
+position = Vector2(140, 216)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone4_0"]
+texture = SubResource("Crop0")
+offset = Vector2(0, -12.0)
+modulate = Color(0.88, 0.87, 0.89, 1)
+
+[node name="Stone4_1" type="Node2D" parent="Fixtures"]
+position = Vector2(164, 216)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone4_1"]
+texture = SubResource("Crop1")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone4_2" type="Node2D" parent="Fixtures"]
+position = Vector2(188, 216)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone4_2"]
+texture = SubResource("Crop0")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone4_3" type="Node2D" parent="Fixtures"]
+position = Vector2(212, 216)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone4_3"]
+texture = SubResource("Crop1")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone4_4" type="Node2D" parent="Fixtures"]
+position = Vector2(236, 216)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone4_4"]
+texture = SubResource("Crop0")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone4_5" type="Node2D" parent="Fixtures"]
+position = Vector2(260, 216)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone4_5"]
+texture = SubResource("Crop1")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone4_6" type="Node2D" parent="Fixtures"]
+position = Vector2(284, 216)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone4_6"]
+texture = SubResource("Crop0")
+offset = Vector2(0, -12.0)
+modulate = Color(0.88, 0.87, 0.89, 1)
+
+[node name="Stone4_7" type="Node2D" parent="Fixtures"]
+position = Vector2(308, 216)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone4_7"]
+texture = SubResource("Crop1")
+offset = Vector2(0, -12.0)
+modulate = Color(0.88, 0.87, 0.89, 1)
+
+[node name="Stone4_8" type="Node2D" parent="Fixtures"]
+position = Vector2(332, 216)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone4_8"]
+texture = SubResource("Crop0")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone4_9" type="Node2D" parent="Fixtures"]
+position = Vector2(356, 216)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone4_9"]
+texture = SubResource("Crop1")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone4_10" type="Node2D" parent="Fixtures"]
+position = Vector2(380, 216)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone4_10"]
+texture = SubResource("Crop0")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone4_11" type="Node2D" parent="Fixtures"]
+position = Vector2(404, 216)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone4_11"]
+texture = SubResource("Crop1")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone4_12" type="Node2D" parent="Fixtures"]
+position = Vector2(428, 216)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone4_12"]
+texture = SubResource("Crop0")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone4_13" type="Node2D" parent="Fixtures"]
+position = Vector2(452, 216)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone4_13"]
+texture = SubResource("Crop1")
+offset = Vector2(0, -12.0)
+modulate = Color(0.88, 0.87, 0.89, 1)
+
+[node name="Stone4_14" type="Node2D" parent="Fixtures"]
+position = Vector2(476, 216)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone4_14"]
+texture = SubResource("Crop0")
+offset = Vector2(0, -12.0)
+modulate = Color(0.88, 0.87, 0.89, 1)
+
+[node name="Stone4_15" type="Node2D" parent="Fixtures"]
+position = Vector2(500, 216)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone4_15"]
+texture = SubResource("Crop1")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone5_0" type="Node2D" parent="Fixtures"]
+position = Vector2(140, 240)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone5_0"]
+texture = SubResource("Crop1")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone5_1" type="Node2D" parent="Fixtures"]
+position = Vector2(164, 240)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone5_1"]
+texture = SubResource("Crop0")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone5_2" type="Node2D" parent="Fixtures"]
+position = Vector2(188, 240)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone5_2"]
+texture = SubResource("Crop1")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone5_3" type="Node2D" parent="Fixtures"]
+position = Vector2(212, 240)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone5_3"]
+texture = SubResource("Crop0")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone5_4" type="Node2D" parent="Fixtures"]
+position = Vector2(236, 240)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone5_4"]
+texture = SubResource("Crop1")
+offset = Vector2(0, -12.0)
+modulate = Color(0.88, 0.87, 0.89, 1)
+
+[node name="Stone5_5" type="Node2D" parent="Fixtures"]
+position = Vector2(260, 240)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone5_5"]
+texture = SubResource("Crop0")
+offset = Vector2(0, -12.0)
+modulate = Color(0.88, 0.87, 0.89, 1)
+
+[node name="Stone5_6" type="Node2D" parent="Fixtures"]
+position = Vector2(284, 240)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone5_6"]
+texture = SubResource("Crop1")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone5_7" type="Node2D" parent="Fixtures"]
+position = Vector2(308, 240)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone5_7"]
+texture = SubResource("Crop0")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone5_8" type="Node2D" parent="Fixtures"]
+position = Vector2(332, 240)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone5_8"]
+texture = SubResource("Crop1")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone5_9" type="Node2D" parent="Fixtures"]
+position = Vector2(356, 240)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone5_9"]
+texture = SubResource("Crop0")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone5_10" type="Node2D" parent="Fixtures"]
+position = Vector2(380, 240)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone5_10"]
+texture = SubResource("Crop1")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone5_11" type="Node2D" parent="Fixtures"]
+position = Vector2(404, 240)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone5_11"]
+texture = SubResource("Crop0")
+offset = Vector2(0, -12.0)
+modulate = Color(0.88, 0.87, 0.89, 1)
+
+[node name="Stone5_12" type="Node2D" parent="Fixtures"]
+position = Vector2(428, 240)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone5_12"]
+texture = SubResource("Crop1")
+offset = Vector2(0, -12.0)
+modulate = Color(0.88, 0.87, 0.89, 1)
+
+[node name="Stone5_13" type="Node2D" parent="Fixtures"]
+position = Vector2(452, 240)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone5_13"]
+texture = SubResource("Crop0")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone5_14" type="Node2D" parent="Fixtures"]
+position = Vector2(476, 240)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone5_14"]
+texture = SubResource("Crop1")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone5_15" type="Node2D" parent="Fixtures"]
+position = Vector2(500, 240)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone5_15"]
+texture = SubResource("Crop0")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone6_0" type="Node2D" parent="Fixtures"]
+position = Vector2(140, 264)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone6_0"]
+texture = SubResource("Crop0")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone6_1" type="Node2D" parent="Fixtures"]
+position = Vector2(164, 264)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone6_1"]
+texture = SubResource("Crop1")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone6_2" type="Node2D" parent="Fixtures"]
+position = Vector2(188, 264)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone6_2"]
+texture = SubResource("Crop0")
+offset = Vector2(0, -12.0)
+modulate = Color(0.88, 0.87, 0.89, 1)
+
+[node name="Stone6_3" type="Node2D" parent="Fixtures"]
+position = Vector2(212, 264)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone6_3"]
+texture = SubResource("Crop1")
+offset = Vector2(0, -12.0)
+modulate = Color(0.88, 0.87, 0.89, 1)
+
+[node name="Stone6_4" type="Node2D" parent="Fixtures"]
+position = Vector2(236, 264)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone6_4"]
+texture = SubResource("Crop0")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone6_5" type="Node2D" parent="Fixtures"]
+position = Vector2(260, 264)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone6_5"]
+texture = SubResource("Crop1")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone6_6" type="Node2D" parent="Fixtures"]
+position = Vector2(284, 264)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone6_6"]
+texture = SubResource("Crop0")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone6_7" type="Node2D" parent="Fixtures"]
+position = Vector2(308, 264)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone6_7"]
+texture = SubResource("Crop1")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone6_8" type="Node2D" parent="Fixtures"]
+position = Vector2(332, 264)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone6_8"]
+texture = SubResource("Crop0")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone6_9" type="Node2D" parent="Fixtures"]
+position = Vector2(356, 264)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone6_9"]
+texture = SubResource("Crop1")
+offset = Vector2(0, -12.0)
+modulate = Color(0.88, 0.87, 0.89, 1)
+
+[node name="Stone6_10" type="Node2D" parent="Fixtures"]
+position = Vector2(380, 264)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone6_10"]
+texture = SubResource("Crop0")
+offset = Vector2(0, -12.0)
+modulate = Color(0.88, 0.87, 0.89, 1)
+
+[node name="Stone6_11" type="Node2D" parent="Fixtures"]
+position = Vector2(404, 264)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone6_11"]
+texture = SubResource("Crop1")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone6_12" type="Node2D" parent="Fixtures"]
+position = Vector2(428, 264)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone6_12"]
+texture = SubResource("Crop0")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone6_13" type="Node2D" parent="Fixtures"]
+position = Vector2(452, 264)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone6_13"]
+texture = SubResource("Crop1")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone6_14" type="Node2D" parent="Fixtures"]
+position = Vector2(476, 264)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone6_14"]
+texture = SubResource("Crop0")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone6_15" type="Node2D" parent="Fixtures"]
+position = Vector2(500, 264)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone6_15"]
+texture = SubResource("Crop1")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone7_0" type="Node2D" parent="Fixtures"]
+position = Vector2(140, 288)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone7_0"]
+texture = SubResource("Crop1")
+offset = Vector2(0, -12.0)
+modulate = Color(0.88, 0.87, 0.89, 1)
+
+[node name="Stone7_1" type="Node2D" parent="Fixtures"]
+position = Vector2(164, 288)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone7_1"]
+texture = SubResource("Crop0")
+offset = Vector2(0, -12.0)
+modulate = Color(0.88, 0.87, 0.89, 1)
+
+[node name="Stone7_2" type="Node2D" parent="Fixtures"]
+position = Vector2(188, 288)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone7_2"]
+texture = SubResource("Crop1")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone7_3" type="Node2D" parent="Fixtures"]
+position = Vector2(212, 288)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone7_3"]
+texture = SubResource("Crop0")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone7_4" type="Node2D" parent="Fixtures"]
+position = Vector2(236, 288)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone7_4"]
+texture = SubResource("Crop1")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone7_5" type="Node2D" parent="Fixtures"]
+position = Vector2(260, 288)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone7_5"]
+texture = SubResource("Crop0")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone7_6" type="Node2D" parent="Fixtures"]
+position = Vector2(284, 288)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone7_6"]
+texture = SubResource("Crop1")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone7_7" type="Node2D" parent="Fixtures"]
+position = Vector2(308, 288)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone7_7"]
+texture = SubResource("Crop0")
+offset = Vector2(0, -12.0)
+modulate = Color(0.88, 0.87, 0.89, 1)
+
+[node name="Stone7_8" type="Node2D" parent="Fixtures"]
+position = Vector2(332, 288)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone7_8"]
+texture = SubResource("Crop1")
+offset = Vector2(0, -12.0)
+modulate = Color(0.88, 0.87, 0.89, 1)
+
+[node name="Stone7_9" type="Node2D" parent="Fixtures"]
+position = Vector2(356, 288)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone7_9"]
+texture = SubResource("Crop0")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone7_10" type="Node2D" parent="Fixtures"]
+position = Vector2(380, 288)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone7_10"]
+texture = SubResource("Crop1")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone7_11" type="Node2D" parent="Fixtures"]
+position = Vector2(404, 288)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone7_11"]
+texture = SubResource("Crop0")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone7_12" type="Node2D" parent="Fixtures"]
+position = Vector2(428, 288)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone7_12"]
+texture = SubResource("Crop1")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone7_13" type="Node2D" parent="Fixtures"]
+position = Vector2(452, 288)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone7_13"]
+texture = SubResource("Crop0")
+offset = Vector2(0, -12.0)
+modulate = Color(0.86, 0.86, 0.88, 1)
+
+[node name="Stone7_14" type="Node2D" parent="Fixtures"]
+position = Vector2(476, 288)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone7_14"]
+texture = SubResource("Crop1")
+offset = Vector2(0, -12.0)
+modulate = Color(0.88, 0.87, 0.89, 1)
+
+[node name="Stone7_15" type="Node2D" parent="Fixtures"]
+position = Vector2(500, 288)
+z_index = -7
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Stone7_15"]
+texture = SubResource("Crop0")
+offset = Vector2(0, -12.0)
+modulate = Color(0.88, 0.87, 0.89, 1)
+
+[node name="WallPaint" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.662745, 0.600000, 0.513725, 1)
+polygon = PackedVector2Array(128, 60, 512, 60, 512, 120, 128, 120)
+
+[node name="Panel0" type="Node2D" parent="Fixtures"]
+position = Vector2(151, 112)
+z_index = -5
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Panel0"]
+texture = SubResource("Crop2")
+offset = Vector2(0, -23.5)
+modulate = Color(0.91, 0.88, 0.9, 1)
+
+[node name="Panel1" type="Node2D" parent="Fixtures"]
+position = Vector2(199, 112)
+z_index = -5
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Panel1"]
+texture = SubResource("Crop2")
+offset = Vector2(0, -23.5)
+modulate = Color(0.91, 0.88, 0.9, 1)
+
+[node name="Panel2" type="Node2D" parent="Fixtures"]
+position = Vector2(247, 112)
+z_index = -5
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Panel2"]
+texture = SubResource("Crop2")
+offset = Vector2(0, -23.5)
+modulate = Color(0.91, 0.88, 0.9, 1)
+
+[node name="Panel3" type="Node2D" parent="Fixtures"]
+position = Vector2(295, 112)
+z_index = -5
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Panel3"]
+texture = SubResource("Crop2")
+offset = Vector2(0, -23.5)
+modulate = Color(0.91, 0.88, 0.9, 1)
+
+[node name="Panel4" type="Node2D" parent="Fixtures"]
+position = Vector2(343, 112)
+z_index = -5
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Panel4"]
+texture = SubResource("Crop2")
+offset = Vector2(0, -23.5)
+modulate = Color(0.91, 0.88, 0.9, 1)
+
+[node name="Panel5" type="Node2D" parent="Fixtures"]
+position = Vector2(391, 112)
+z_index = -5
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Panel5"]
+texture = SubResource("Crop2")
+offset = Vector2(0, -23.5)
+modulate = Color(0.91, 0.88, 0.9, 1)
+
+[node name="Panel6" type="Node2D" parent="Fixtures"]
+position = Vector2(439, 112)
+z_index = -5
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Panel6"]
+texture = SubResource("Crop2")
+offset = Vector2(0, -23.5)
+modulate = Color(0.91, 0.88, 0.9, 1)
+
+[node name="Panel7" type="Node2D" parent="Fixtures"]
+position = Vector2(487, 112)
+z_index = -5
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Panel7"]
+texture = SubResource("Crop2")
+offset = Vector2(0, -23.5)
+modulate = Color(0.91, 0.88, 0.9, 1)
+
+[node name="WallTopVen" type="Polygon2D" parent="."]
+z_index = -4
+color = Color(0.388235, 0.321569, 0.294118, 1)
+polygon = PackedVector2Array(126, 58, 514, 58, 514, 63, 126, 63)
+
+[node name="WallTopLight" type="Polygon2D" parent="."]
+z_index = -3
+color = Color(0.721569, 0.643137, 0.549020, 1)
+polygon = PackedVector2Array(129, 61, 511, 61, 511, 62, 129, 62)
+
+[node name="WallBase" type="Polygon2D" parent="."]
+z_index = -4
+color = Color(0.388235, 0.321569, 0.294118, 1)
+polygon = PackedVector2Array(128, 111, 512, 111, 512, 118, 128, 118)
+
+[node name="WallShade" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.396078, 0.313725, 0.266667, 1)
+polygon = PackedVector2Array(128, 118, 512, 118, 512, 122, 128, 122)
+
+[node name="WallReturnLeft" type="Polygon2D" parent="."]
+z_index = -3
+color = Color(0.388235, 0.321569, 0.294118, 1)
+polygon = PackedVector2Array(120, 60, 128, 60, 128, 288, 120, 288)
+
+[node name="WallReturnRight" type="Polygon2D" parent="."]
+z_index = -3
+color = Color(0.388235, 0.321569, 0.294118, 1)
+polygon = PackedVector2Array(512, 60, 520, 60, 520, 288, 512, 288)
+
+[node name="WallReturnLight" type="Polygon2D" parent="."]
+z_index = -2
+color = Color(0.631373, 0.545098, 0.450980, 1)
+polygon = PackedVector2Array(124, 64, 126, 64, 126, 282, 124, 282)
+
+[node name="Window176" type="Node2D" parent="Fixtures"]
+position = Vector2(176, 102)
+z_index = -1
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Window176"]
+texture = SubResource("Crop3")
+offset = Vector2(0, -11.5)
+
+[node name="WindowLight176" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.662745, 0.549020, 0.419608, 1)
+polygon = PackedVector2Array(164, 123, 189, 123, 216, 164, 186, 164)
+
+[node name="Window444" type="Node2D" parent="Fixtures"]
+position = Vector2(444, 102)
+z_index = -1
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/Window444"]
+texture = SubResource("Crop3")
+offset = Vector2(0, -11.5)
+
+[node name="WindowLight444" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.662745, 0.549020, 0.419608, 1)
+polygon = PackedVector2Array(432, 123, 457, 123, 484, 164, 454, 164)
+
+[node name="Step" type="Polygon2D" parent="."]
+z_index = -2
+color = Color(0.678431, 0.580392, 0.470588, 1)
+polygon = PackedVector2Array(300, 284, 341, 284, 341, 291, 300, 291)
+
+[node name="DoorjambLeft" type="Polygon2D" parent="."]
+z_index = -1
+color = Color(0.388235, 0.321569, 0.294118, 1)
+polygon = PackedVector2Array(294, 274, 300, 274, 300, 290, 294, 290)
+
+[node name="DoorjambRight" type="Polygon2D" parent="."]
+z_index = -1
+color = Color(0.388235, 0.321569, 0.294118, 1)
+polygon = PackedVector2Array(341, 274, 347, 274, 347, 290, 341, 290)
+
+[node name="SillBottom" type="Polygon2D" parent="."]
+z_index = -2
+color = Color(0.388235, 0.321569, 0.294118, 1)
+polygon = PackedVector2Array(128, 285, 294, 285, 294, 290, 128, 290)
+
+[node name="SillBottom2" type="Polygon2D" parent="."]
+z_index = -2
+color = Color(0.388235, 0.321569, 0.294118, 1)
+polygon = PackedVector2Array(347, 285, 512, 285, 512, 290, 347, 290)
+
+[node name="BackWall" type="StaticBody2D" parent="Fixtures"]
+position = Vector2(320, 103)
+
+[node name="Footprint" type="CollisionShape2D" parent="Fixtures/BackWall"]
+position = Vector2(0, 0)
+shape = SubResource("Foot0")
+
+[node name="arrival" type="Marker2D" parent="Arrivals"]
+position = Vector2(320, 241)
+
+[node name="Leave" type="StaticBody2D" parent="Points"]
+position = Vector2(320, 280)
+script = ExtResource("Res2")
+interaction_id = &"leave"
+caption = "走出房间"
+reach = 28.0
+breathing = false
+
+[node name="Sprite" type="Sprite2D" parent="Points/Leave"]
+offset = Vector2(0, -13)
+
+[node name="Ambient" type="CanvasModulate" parent="."]
+color = Color(0.88, 0.84, 0.82, 1)
+
+[node name="WestWindowLight" type="PointLight2D" parent="."]
+position = Vector2(175, 128)
+color = Color(0.97, 0.96, 0.84, 1)
+texture = ExtResource("Res3")
+texture_scale = 1.24
+energy = 0.39
+
+[node name="EastWindowLight" type="PointLight2D" parent="."]
+position = Vector2(447, 130)
+color = Color(0.97, 0.94, 0.87, 1)
+texture = ExtResource("Res3")
+texture_scale = 1.24
+energy = 0.35
+
+[node name="RugWest" type="Node2D" parent="Fixtures"]
+position = Vector2(272, 218)
+z_index = -5
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/RugWest"]
+texture = SubResource("Crop4")
+offset = Vector2(0, -27)
+
+[node name="RugEast" type="Node2D" parent="Fixtures"]
+position = Vector2(336, 218)
+z_index = -5
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/RugEast"]
+texture = SubResource("Crop4")
+offset = Vector2(0, -27)
+
+[node name="Mayor" type="StaticBody2D" parent="Points"]
+position = Vector2(312, 155)
+script = ExtResource("Res2")
+interaction_id = &"mayor"
+caption = "和村长说话"
+reach = 35.0
+breathing = true
+
+[node name="Sprite" type="Sprite2D" parent="Points/Mayor"]
+offset = Vector2(0, -13)
+texture = ExtResource("Res5")
+
+[node name="Footprint" type="CollisionShape2D" parent="Points/Mayor"]
+position = Vector2(0, 0)
+shape = SubResource("Foot1")
+
+[node name="Record" type="StaticBody2D" parent="Points"]
+position = Vector2(438, 170)
+script = ExtResource("Res2")
+interaction_id = &"record"
+caption = "查看村务簿"
+reach = 34.0
+breathing = false
+
+[node name="Sprite" type="Sprite2D" parent="Points/Record"]
+texture = SubResource("Crop5")
+offset = Vector2(0, -27)
+
+[node name="Footprint" type="CollisionShape2D" parent="Points/Record"]
+position = Vector2(0, -6)
+shape = SubResource("Foot2")
+
+[node name="ArchiveWest" type="StaticBody2D" parent="Fixtures"]
+position = Vector2(214, 142)
+z_index = 0
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/ArchiveWest"]
+texture = SubResource("Crop6")
+offset = Vector2(0, -27)
+
+[node name="Footprint" type="CollisionShape2D" parent="Fixtures/ArchiveWest"]
+position = Vector2(0, -5)
+shape = SubResource("Foot3")
+
+[node name="ArchiveEast" type="StaticBody2D" parent="Fixtures"]
+position = Vector2(388, 140)
+z_index = 0
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/ArchiveEast"]
+texture = SubResource("Crop6")
+offset = Vector2(0, -27)
+
+[node name="Footprint" type="CollisionShape2D" parent="Fixtures/ArchiveEast"]
+position = Vector2(0, -5)
+shape = SubResource("Foot3")
+
+[node name="CouncilTable" type="StaticBody2D" parent="Fixtures"]
+position = Vector2(310, 193)
+z_index = 0
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/CouncilTable"]
+texture = SubResource("Crop7")
+offset = Vector2(0, -23.0)
+
+[node name="Footprint" type="CollisionShape2D" parent="Fixtures/CouncilTable"]
+position = Vector2(0, -8)
+shape = SubResource("Foot4")
+
+[node name="CouncilChairWest" type="StaticBody2D" parent="Fixtures"]
+position = Vector2(270, 200)
+z_index = 0
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/CouncilChairWest"]
+texture = SubResource("Crop8")
+offset = Vector2(0, -23.5)
+
+[node name="Footprint" type="CollisionShape2D" parent="Fixtures/CouncilChairWest"]
+position = Vector2(0, -4)
+shape = SubResource("Foot5")
+
+[node name="CouncilChairEast" type="StaticBody2D" parent="Fixtures"]
+position = Vector2(350, 200)
+z_index = 0
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/CouncilChairEast"]
+texture = SubResource("Crop8")
+offset = Vector2(0, -23.5)
+
+[node name="Footprint" type="CollisionShape2D" parent="Fixtures/CouncilChairEast"]
+position = Vector2(0, -4)
+shape = SubResource("Foot5")
+
+[node name="VillageMap" type="Node2D" parent="Fixtures"]
+position = Vector2(314, 185)
+z_index = 1
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/VillageMap"]
+texture = SubResource("Crop9")
+offset = Vector2(0, -15.5)
+
+[node name="DocumentCrate" type="StaticBody2D" parent="Fixtures"]
+position = Vector2(163, 138)
+z_index = 0
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/DocumentCrate"]
+texture = SubResource("Crop10")
+offset = Vector2(0, -12.0)
+
+[node name="Footprint" type="CollisionShape2D" parent="Fixtures/DocumentCrate"]
+position = Vector2(0, -4)
+shape = SubResource("Foot6")

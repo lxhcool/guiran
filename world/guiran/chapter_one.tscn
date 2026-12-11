@@ -1,0 +1,170 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://world/guiran/town.tscn" id="Town"]
+[ext_resource type="Script" path="res://world/guiran/chapter_one.gd" id="Chapter"]
+[ext_resource type="PackedScene" path="res://ui/opening_card.tscn" id="Card"]
+[ext_resource type="Texture2D" path="res://art/guiran/opening/basket.png" id="Basket"]
+[ext_resource type="Texture2D" path="res://art/guiran/opening/lantern.png" id="Lantern"]
+[ext_resource type="Texture2D" path="res://art/guiran/opening/scarf.png" id="Scarf"]
+[ext_resource type="AudioStream" path="res://art/guiran/opening/latch.wav" id="Latch"]
+[ext_resource type="PackedScene" path="res://ui/opening_dialogue.tscn" id="Talk"]
+[ext_resource type="PackedScene" path="res://ui/opening_hint.tscn" id="Hint"]
+[ext_resource type="Texture2D" path="res://art/guiran/opening/brother_winter_walk.png" id="WinterWalk"]
+[ext_resource type="Texture2D" path="res://art/guiran/opening/sister_coat_walk.png" id="WinterCoat"]
+[ext_resource type="FontFile" path="res://art/interface/fonts/NotoSansSC.ttf" id="Sans"]
+
+[ext_resource type="PackedScene" path="res://world/guiran/opening_reach.tscn" id="Reach"]
+[ext_resource type="Texture2D" path="res://art/guiran/opening/sister_reach_hand.png" id="SisterHand"]
+[ext_resource type="Texture2D" path="res://art/guiran/opening/brother_reach_hand.png" id="BrotherHand"]
+
+[sub_resource type="Gradient" id="LampGlow"]
+colors = PackedColorArray(1, 0.65, 0.27, 0.80, 1, 0.53, 0.20, 0)
+
+[sub_resource type="GradientTexture2D" id="LampGradient"]
+gradient = SubResource("LampGlow")
+width = 71
+height = 71
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.99, 0.5)
+
+[sub_resource type="Gradient" id="ContactShade"]
+offsets = PackedFloat32Array(0, 0.45, 0.72, 1)
+colors = PackedColorArray(0.10, 0.058, 0.062, 0.62, 0.10, 0.058, 0.062, 0.42, 0.10, 0.058, 0.062, 0.14, 0.10, 0.058, 0.062, 0)
+
+[sub_resource type="GradientTexture2D" id="ContactTexture"]
+gradient = SubResource("ContactShade")
+width = 28
+height = 14
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.99, 0.5)
+
+[node name="ChapterOne" instance=ExtResource("Town")]
+script = ExtResource("Chapter")
+
+[node name="Player" parent="." index="0"]
+walk_speed = 80.0
+walk_cycle_distance = 42.0
+
+[node name="Shadow" parent="Player" index="1"]
+visible = false
+
+[node name="Sprite" parent="Player" index="2"]
+position = Vector2(0, -33)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("WinterWalk")
+hframes = 11
+frame = 32
+
+[node name="ContactShadow" type="Sprite2D" parent="Player" index="4"]
+z_index = -1
+texture_filter = 2
+texture = SubResource("ContactTexture")
+position = Vector2(0, -1)
+scale = Vector2(1.16, 0.73)
+
+[node name="Sibling" parent="." index="1"]
+follow_gap = 36.0
+walk_cycle_distance = 42.0
+
+[node name="Shadow" parent="Sibling" index="1"]
+visible = false
+
+[node name="Sprite" parent="Sibling" index="2"]
+position = Vector2(0, -33)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("WinterCoat")
+hframes = 11
+frame = 32
+
+[node name="Scarf" type="Sprite2D" parent="Sibling" index="5"]
+visible = false
+rotation = 1.5708
+scale = Vector2(0.62, 0.70)
+texture = ExtResource("Scarf")
+
+[node name="ContactShadow" type="Sprite2D" parent="Sibling" index="6"]
+z_index = -1
+texture_filter = 2
+texture = SubResource("ContactTexture")
+position = Vector2(0, -1)
+scale = Vector2(1.16, 0.73)
+
+[node name="Interface" parent="." index="2"]
+layer = 3
+
+[node name="OpeningHint" parent="Interface" index="4" instance=ExtResource("Hint")]
+
+[node name="OpeningDialogue" parent="Interface" index="5" instance=ExtResource("Talk")]
+
+[node name="OpeningCard" parent="Interface" index="6" instance=ExtResource("Card")]
+visible = false
+
+[node name="WinterObjective" type="Label" parent="Interface" index="7"]
+visible = false
+offset_left = 17.0
+offset_top = 43.0
+offset_right = 364.0
+offset_bottom = 66.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("Sans")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.96, 0.91, 0.83, 1)
+theme_override_colors/font_outline_color = Color(0.055, 0.072, 0.12, 0.94)
+theme_override_constants/outline_size = 5
+
+[node name="Wrapping" type="Sprite2D" parent="." index="4"]
+visible = false
+z_index = 2
+scale = Vector2(0.8, 0.68)
+texture = ExtResource("Scarf")
+
+[node name="Ambience" type="AudioStreamPlayer" parent="." index="5"]
+volume_db = -16.0
+
+[node name="Footsteps" type="AudioStreamPlayer" parent="." index="6"]
+
+[node name="Door" type="AudioStreamPlayer" parent="." index="7"]
+stream = ExtResource("Latch")
+volume_db = -14.0
+
+[node name="Basket" type="Sprite2D" parent="." index="8"]
+visible = false
+z_index = 1
+scale = Vector2(0.95, 0.95)
+texture = ExtResource("Basket")
+
+[node name="Lantern" type="Sprite2D" parent="."]
+visible = false
+scale = Vector2(0.71, 0.71)
+offset = Vector2(0, 8)
+texture = ExtResource("Lantern")
+
+[node name="Glow" type="PointLight2D" parent="Lantern"]
+position = Vector2(0, 11)
+color = Color(1, 0.78, 0.62, 1)
+energy = 0.22
+texture = SubResource("LampGradient")
+texture_scale = 1.45
+
+[node name="SecondLamp" type="Sprite2D" parent="."]
+visible = false
+scale = Vector2(0.71, 0.71)
+offset = Vector2(0, 8)
+texture = ExtResource("Lantern")
+
+[node name="BrotherOtherReach" parent="." instance=ExtResource("Reach")]
+hand_texture = ExtResource("BrotherHand")
+cuff_color = Color(0.36, 0.44, 0.52, 1)
+
+[node name="BrotherReach" parent="." instance=ExtResource("Reach")]
+hand_texture = ExtResource("BrotherHand")
+cuff_color = Color(0.36, 0.44, 0.52, 1)
+
+[node name="SisterReach" parent="." instance=ExtResource("Reach")]
+hand_texture = ExtResource("SisterHand")
+cuff_color = Color(0.45, 0.40, 0.29, 1)
+
+[editable path="Player"]
+[editable path="Sibling"]

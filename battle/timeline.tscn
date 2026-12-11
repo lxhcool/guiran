@@ -1,0 +1,78 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://battle/timeline.gd" id="Timeline"]
+[ext_resource type="PackedScene" path="res://battle/turn_chip.tscn" id="TurnChip"]
+
+[node name="Timeline" type="Control"]
+mouse_filter = 2
+script = ExtResource("Timeline")
+
+[node name="RoundTitle" type="Label" parent="."]
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 66.0
+offset_bottom = 19.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.71, 0.82, 0.75, 1)
+text = "回合"
+
+[node name="RoundNumber" type="Label" parent="."]
+offset_left = 4.0
+offset_top = 17.0
+offset_right = 66.0
+offset_bottom = 53.0
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.98, 0.87, 0.66, 1)
+text = "1"
+
+[node name="CurrentTitle" type="Label" parent="."]
+offset_left = 67.0
+offset_top = 7.0
+offset_right = 104.0
+offset_bottom = 28.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.71, 0.82, 0.75, 1)
+text = "当前"
+
+[node name="NextTitle" type="Label" parent="."]
+offset_left = 67.0
+offset_top = 34.0
+offset_right = 104.0
+offset_bottom = 55.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.71, 0.82, 0.75, 1)
+text = "下轮"
+
+[node name="Current" type="HBoxContainer" parent="."]
+offset_left = 103.0
+offset_top = 6.0
+offset_right = 381.0
+offset_bottom = 29.0
+mouse_filter = 2
+theme_override_constants/separation = 5
+
+[node name="Chip1" parent="Current" instance=ExtResource("TurnChip")]
+layout_mode = 2
+
+[node name="Chip2" parent="Current" instance=ExtResource("TurnChip")]
+layout_mode = 2
+
+[node name="Chip3" parent="Current" instance=ExtResource("TurnChip")]
+layout_mode = 2
+
+[node name="Next" type="HBoxContainer" parent="."]
+offset_left = 103.0
+offset_top = 34.0
+offset_right = 381.0
+offset_bottom = 57.0
+mouse_filter = 2
+theme_override_constants/separation = 5
+
+[node name="Chip1" parent="Next" instance=ExtResource("TurnChip")]
+layout_mode = 2
+
+[node name="Chip2" parent="Next" instance=ExtResource("TurnChip")]
+layout_mode = 2
+
+[node name="Chip3" parent="Next" instance=ExtResource("TurnChip")]
+layout_mode = 2

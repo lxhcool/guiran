@@ -1,0 +1,133 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://art/guiran/winter/horizontal_street.png" id="Ground"]
+[ext_resource type="PackedScene" path="res://world/guiran/winter_weather.tscn" id="Weather"]
+[ext_resource type="PackedScene" path="res://world/guiran/winter_walker.tscn" id="Walker"]
+[ext_resource type="Script" path="res://world/guiran/lantern_procession.gd" id="Procession"]
+[ext_resource type="Script" path="res://world/field_point.gd" id="Point"]
+[ext_resource type="Texture2D" path="res://art/guiran/winter/chief_walk.png" id="Mayor"]
+[ext_resource type="Texture2D" path="res://art/guiran/winter/smith.png" id="Smith"]
+[ext_resource type="Texture2D" path="res://art/guiran/winter/ayu.png" id="Ayu"]
+[ext_resource type="Texture2D" path="res://art/guiran/winter/mei.png" id="Mei"]
+[ext_resource type="Texture2D" path="res://world/guiran/window_glow.tres" id="Glow"]
+
+[sub_resource type="Curve2D" id="Route"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 779, 262, -11.6, 3.0, 11.6, -3.0, 824, 249, -11.9, 1.0, 11.9, -1.0, 865, 240, -11.9, -1.0, 11.9, 1.0, 907, 242, -21.2, -1.2, 21.2, 1.2, 981, 250, -33.9, -0.5, 33.9, 0.5, 1100, 253, -47.0, -0.0, 47.0, 0.0, 1265, 254, -31.9, 0.7, 31.9, -0.7, 1430, 253, -24.0, 1.6, 24.0, -1.6, 1542, 248, -13.0, 4.0, 13.0, -4.0, 1626, 240, -5.3, 6.2, 5.3, -6.2, 1664, 211, 0, 0, 0, 0, 1674, 184)
+}
+point_count = 12
+
+[node name="WinterStreet" type="Node2D"]
+y_sort_enabled = true
+
+[node name="Ground" type="Sprite2D" parent="."]
+z_index = -12
+centered = false
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("Ground")
+
+[node name="Weather" parent="." instance=ExtResource("Weather")]
+
+[node name="Terrain" type="StaticBody2D" parent="."]
+
+[node name="WalkBoundary" type="CollisionPolygon2D" parent="Terrain"]
+build_mode = 1
+polygon = PackedVector2Array(16, 215, 100, 214, 157, 209, 179, 209, 216, 214, 580, 214, 815, 213, 842, 218, 945, 218, 984, 214, 1269, 214, 1581, 214, 1631, 209, 1647, 191, 1646, 163, 1710, 163, 1711, 188, 1736, 209, 1746, 212, 1746, 303, 1693, 305, 1633, 306, 1560, 298, 1410, 299, 1281, 303, 1150, 307, 1047, 312, 932, 317, 809, 314, 681, 310, 561, 306, 403, 306, 268, 309, 139, 302, 16, 303)
+
+[node name="Arrivals" type="Node2D" parent="."]
+
+[node name="home" type="Marker2D" parent="Arrivals"]
+position = Vector2(165, 222)
+
+[node name="assembly" type="Marker2D" parent="Arrivals"]
+position = Vector2(902, 264)
+
+[node name="Points" type="Node2D" parent="."]
+
+[node name="Gate" type="StaticBody2D" parent="Points"]
+position = Vector2(1684, 201)
+script = ExtResource("Point")
+interaction_id = &"winter_gate"
+caption = "往神树去"
+reach = 49.0
+
+[node name="Sprite" type="Sprite2D" parent="Points/Gate"]
+position = Vector2(0, -12)
+
+[node name="Procession" type="Node2D" parent="."]
+y_sort_enabled = true
+script = ExtResource("Procession")
+route = SubResource("Route")
+
+[node name="Mayor" parent="Procession" instance=ExtResource("Walker")]
+outfit = ExtResource("Mayor")
+interaction_id = &"mayor"
+caption = "和村长说话"
+reach = 40.0
+
+[node name="Smith" parent="Procession" instance=ExtResource("Walker")]
+outfit = ExtResource("Smith")
+interaction_id = &"smith"
+caption = "和铁叔说话"
+reach = 40.0
+
+[node name="Ayu" parent="Procession" instance=ExtResource("Walker")]
+outfit = ExtResource("Ayu")
+interaction_id = &"ayu"
+caption = "和阿榆说话"
+reach = 40.0
+
+[node name="Mei" parent="Procession" instance=ExtResource("Walker")]
+outfit = ExtResource("Mei")
+interaction_id = &"mei"
+caption = "和阿梅说话"
+reach = 40.0
+
+[node name="StreetLight1" type="PointLight2D" parent="."]
+position = Vector2(163, 219)
+texture = ExtResource("Glow")
+color = Color(1, 0.71, 0.51, 1)
+energy = 0.29
+texture_scale = 1.85
+
+[node name="StreetLight2" type="PointLight2D" parent="."]
+position = Vector2(528, 219)
+texture = ExtResource("Glow")
+color = Color(1, 0.71, 0.51, 1)
+energy = 0.23
+texture_scale = 1.85
+
+[node name="StreetLight3" type="PointLight2D" parent="."]
+position = Vector2(690, 219)
+texture = ExtResource("Glow")
+color = Color(1, 0.71, 0.51, 1)
+energy = 0.28
+texture_scale = 1.85
+
+[node name="StreetLight4" type="PointLight2D" parent="."]
+position = Vector2(1046, 219)
+texture = ExtResource("Glow")
+color = Color(1, 0.71, 0.51, 1)
+energy = 0.36
+texture_scale = 1.85
+
+[node name="StreetLight5" type="PointLight2D" parent="."]
+position = Vector2(1280, 219)
+texture = ExtResource("Glow")
+color = Color(1, 0.71, 0.51, 1)
+energy = 0.23
+texture_scale = 1.85
+
+[node name="StreetLight6" type="PointLight2D" parent="."]
+position = Vector2(1378, 219)
+texture = ExtResource("Glow")
+color = Color(1, 0.71, 0.51, 1)
+energy = 0.25
+texture_scale = 1.85
+
+[node name="StreetLight7" type="PointLight2D" parent="."]
+position = Vector2(1675, 219)
+texture = ExtResource("Glow")
+color = Color(1, 0.71, 0.51, 1)
+energy = 0.36
+texture_scale = 1.85

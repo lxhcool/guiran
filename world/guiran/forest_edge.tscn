@@ -1,0 +1,185 @@
+[gd_scene format=3]
+
+[ext_resource type="TileSet" path="res://world/guiran/ground.tres" id="Res0"]
+
+[ext_resource type="Texture2D" path="res://art/village/oak.png" id="Res1"]
+
+[ext_resource type="Texture2D" path="res://art/village/amber.png" id="Res2"]
+
+[ext_resource type="Texture2D" path="res://art/village/willow.png" id="Res3"]
+
+[ext_resource type="Script" path="res://world/field_point.gd" id="Res4"]
+
+[ext_resource type="Texture2D" path="res://art/village/sign.png" id="Res5"]
+
+[sub_resource type="RectangleShape2D" id="Foot0"]
+size = Vector2(15, 9)
+
+[sub_resource type="RectangleShape2D" id="Foot1"]
+size = Vector2(10, 7)
+
+[node name="ForestEdge" type="Node2D"]
+y_sort_enabled = true
+
+[node name="Fixtures" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Points" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Arrivals" type="Node2D" parent="."]
+
+[node name="Ground" type="TileMapLayer" parent="."]
+z_index = -10
+tile_map_data = PackedByteArray("AAAAAAAAAAABAAAAAAAAAAEAAAABAAAAAAAAAAIAAAABAAAAAAAAAAMAAAABAAAAAAAAAAQAAAABAAAAAAAAAAUAAAABAAAAAAAAAAYAAAABAAAAAAAAAAcAAAABAAAAAAAAAAgAAAABAAAAAAAAAAkAAAABAAAAAAAAAAoAAAABAAAAAAAAAAsAAAABAAAAAAABAAAAAAABAAAAAAABAAEAAAABAAAAAAABAAIAAAABAAAAAAABAAMAAAABAAAAAAABAAQAAAABAAAAAAABAAUAAAABAAAAAAABAAYAAAABAAAAAAABAAcAAAABAAAAAAABAAgAAAABAAAAAAABAAkAAAABAAAAAAABAAoAAAABAAAAAAABAAsAAAABAAAAAAACAAAAAAABAAAAAAACAAEAAAABAAAAAAACAAIAAAABAAAAAAACAAMAAAABAAAAAAACAAQAAAABAAAAAAACAAUAAAABAAAAAAACAAYAAAABAAAAAAACAAcAAAABAAAAAAACAAgAAAABAAAAAAACAAkAAAABAAAAAAACAAoAAAABAAAAAAACAAsAAAABAAAAAAADAAAAAAABAAAAAAADAAEAAAABAAAAAAADAAIAAAABAAAAAAADAAMAAAABAAAAAAADAAQAAAABAAAAAAADAAUAAAABAAAAAAADAAYAAAABAAAAAAADAAcAAAABAAAAAAADAAgAAAABAAAAAAADAAkAAAABAAAAAAADAAoAAAABAAAAAAADAAsAAAABAAAAAAAEAAAAAAABAAAAAAAEAAEAAAABAAAAAAAEAAIAAAABAAAAAAAEAAMAAAABAAAAAAAEAAQAAAABAAAAAAAEAAUAAAABAAAAAAAEAAYAAAABAAAAAAAEAAcAAAABAAAAAAAEAAgAAAABAAAAAAAEAAkAAAABAAAAAAAEAAoAAAABAAAAAAAEAAsAAAABAAAAAAAFAAAAAAABAAAAAAAFAAEAAAABAAAAAAAFAAIAAAABAAAAAAAFAAMAAAADAAIAAAAFAAQAAAADAAIAAAAFAAUAAAADAAIAAAAFAAYAAAADAAIAAAAFAAcAAAADAAIAAAAFAAgAAAADAAIAAAAFAAkAAAABAAAAAAAFAAoAAAABAAAAAAAFAAsAAAABAAAAAAAGAAAAAAABAAAAAAAGAAEAAAABAAAAAAAGAAIAAAABAAAAAAAGAAMAAAADAAIAAAAGAAQAAAADAAIAAAAGAAUAAAADAAIAAAAGAAYAAAADAAIAAAAGAAcAAAADAAIAAAAGAAgAAAADAAIAAAAGAAkAAAABAAAAAAAGAAoAAAABAAAAAAAGAAsAAAABAAAAAAAHAAAAAAABAAAAAAAHAAEAAAABAAAAAAAHAAIAAAABAAAAAAAHAAMAAAACAAAAAAAHAAQAAAACAAAAAAAHAAUAAAACAAAAAAAHAAYAAAACAAAAAAAHAAcAAAACAAAAAAAHAAgAAAADAAIAAAAHAAkAAAABAAAAAAAHAAoAAAABAAAAAAAHAAsAAAABAAAAAAAIAAAAAAABAAAAAAAIAAEAAAABAAAAAAAIAAIAAAABAAAAAAAIAAMAAAACAAAAAAAIAAQAAAACAAAAAAAIAAUAAAACAAAAAAAIAAYAAAACAAAAAAAIAAcAAAACAAAAAAAIAAgAAAADAAIAAAAIAAkAAAABAAAAAAAIAAoAAAABAAAAAAAIAAsAAAABAAAAAAAJAAAAAAABAAAAAAAJAAEAAAABAAAAAAAJAAIAAAABAAAAAAAJAAMAAAACAAAAAAAJAAQAAAACAAAAAAAJAAUAAAACAAAAAAAJAAYAAAACAAAAAAAJAAcAAAACAAAAAAAJAAgAAAACAAAAAAAJAAkAAAACAAAAAAAJAAoAAAABAAAAAAAJAAsAAAABAAAAAAAKAAAAAAABAAAAAAAKAAEAAAABAAAAAAAKAAIAAAABAAAAAAAKAAMAAAACAAAAAAAKAAQAAAACAAAAAAAKAAUAAAACAAAAAAAKAAYAAAACAAAAAAAKAAcAAAACAAAAAAAKAAgAAAACAAAAAAAKAAkAAAACAAAAAAAKAAoAAAABAAAAAAAKAAsAAAABAAAAAAALAAAAAAABAAAAAAALAAEAAAABAAAAAAALAAIAAAABAAAAAAALAAMAAAACAAAAAAALAAQAAAACAAAAAAALAAUAAAACAAAAAAALAAYAAAACAAAAAAALAAcAAAACAAAAAAALAAgAAAADAAIAAAALAAkAAAABAAAAAAALAAoAAAABAAAAAAALAAsAAAABAAAAAAAMAAAAAAABAAAAAAAMAAEAAAABAAAAAAAMAAIAAAABAAAAAAAMAAMAAAACAAAAAAAMAAQAAAACAAAAAAAMAAUAAAACAAAAAAAMAAYAAAACAAAAAAAMAAcAAAACAAAAAAAMAAgAAAADAAIAAAAMAAkAAAABAAAAAAAMAAoAAAABAAAAAAAMAAsAAAABAAAAAAANAAAAAAABAAAAAAANAAEAAAABAAAAAAANAAIAAAABAAAAAAANAAMAAAADAAIAAAANAAQAAAADAAIAAAANAAUAAAADAAIAAAANAAYAAAADAAIAAAANAAcAAAADAAIAAAANAAgAAAADAAIAAAANAAkAAAABAAAAAAANAAoAAAABAAAAAAANAAsAAAABAAAAAAAOAAAAAAABAAAAAAAOAAEAAAABAAAAAAAOAAIAAAABAAAAAAAOAAMAAAADAAIAAAAOAAQAAAADAAIAAAAOAAUAAAADAAIAAAAOAAYAAAADAAIAAAAOAAcAAAADAAIAAAAOAAgAAAADAAIAAAAOAAkAAAABAAAAAAAOAAoAAAABAAAAAAAOAAsAAAABAAAAAAAPAAAAAAABAAAAAAAPAAEAAAABAAAAAAAPAAIAAAABAAAAAAAPAAMAAAABAAAAAAAPAAQAAAABAAAAAAAPAAUAAAABAAAAAAAPAAYAAAABAAAAAAAPAAcAAAABAAAAAAAPAAgAAAABAAAAAAAPAAkAAAABAAAAAAAPAAoAAAABAAAAAAAPAAsAAAABAAAAAAAQAAAAAAABAAAAAAAQAAEAAAABAAAAAAAQAAIAAAABAAAAAAAQAAMAAAABAAAAAAAQAAQAAAABAAAAAAAQAAUAAAABAAAAAAAQAAYAAAABAAAAAAAQAAcAAAABAAAAAAAQAAgAAAABAAAAAAAQAAkAAAABAAAAAAAQAAoAAAABAAAAAAAQAAsAAAABAAAAAAARAAAAAAABAAAAAAARAAEAAAABAAAAAAARAAIAAAABAAAAAAARAAMAAAABAAAAAAARAAQAAAABAAAAAAARAAUAAAABAAAAAAARAAYAAAABAAAAAAARAAcAAAABAAAAAAARAAgAAAABAAAAAAARAAkAAAABAAAAAAARAAoAAAABAAAAAAARAAsAAAABAAAAAAASAAAAAAABAAAAAAASAAEAAAABAAAAAAASAAIAAAABAAAAAAASAAMAAAABAAAAAAASAAQAAAABAAAAAAASAAUAAAABAAAAAAASAAYAAAABAAAAAAASAAcAAAABAAAAAAASAAgAAAABAAAAAAASAAkAAAABAAAAAAASAAoAAAABAAAAAAASAAsAAAABAAAAAAATAAAAAAABAAAAAAATAAEAAAABAAAAAAATAAIAAAABAAAAAAATAAMAAAABAAAAAAATAAQAAAABAAAAAAATAAUAAAABAAAAAAATAAYAAAABAAAAAAATAAcAAAABAAAAAAATAAgAAAABAAAAAAATAAkAAAABAAAAAAATAAoAAAABAAAAAAATAAsAAAABAAAAAAA=")
+tile_set = ExtResource("Res0")
+
+[node name="ForestTree0" type="StaticBody2D" parent="Fixtures"]
+position = Vector2(102, 111)
+z_index = 0
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/ForestTree0"]
+texture = ExtResource("Res1")
+offset = Vector2(0, -38)
+
+[node name="Footprint" type="CollisionShape2D" parent="Fixtures/ForestTree0"]
+position = Vector2(0, 0)
+shape = SubResource("Foot0")
+
+[node name="ForestTree1" type="StaticBody2D" parent="Fixtures"]
+position = Vector2(137, 164)
+z_index = 0
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/ForestTree1"]
+texture = ExtResource("Res2")
+offset = Vector2(0, -38)
+
+[node name="Footprint" type="CollisionShape2D" parent="Fixtures/ForestTree1"]
+position = Vector2(0, 0)
+shape = SubResource("Foot0")
+
+[node name="ForestTree2" type="StaticBody2D" parent="Fixtures"]
+position = Vector2(493, 107)
+z_index = 0
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/ForestTree2"]
+texture = ExtResource("Res1")
+offset = Vector2(0, -38)
+
+[node name="Footprint" type="CollisionShape2D" parent="Fixtures/ForestTree2"]
+position = Vector2(0, 0)
+shape = SubResource("Foot0")
+
+[node name="ForestTree3" type="StaticBody2D" parent="Fixtures"]
+position = Vector2(502, 184)
+z_index = 0
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/ForestTree3"]
+texture = ExtResource("Res3")
+offset = Vector2(0, -38)
+
+[node name="Footprint" type="CollisionShape2D" parent="Fixtures/ForestTree3"]
+position = Vector2(0, 0)
+shape = SubResource("Foot0")
+
+[node name="ForestTree4" type="StaticBody2D" parent="Fixtures"]
+position = Vector2(494, 271)
+z_index = 0
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/ForestTree4"]
+texture = ExtResource("Res1")
+offset = Vector2(0, -38)
+
+[node name="Footprint" type="CollisionShape2D" parent="Fixtures/ForestTree4"]
+position = Vector2(0, 0)
+shape = SubResource("Foot0")
+
+[node name="ForestTree5" type="StaticBody2D" parent="Fixtures"]
+position = Vector2(130, 289)
+z_index = 0
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/ForestTree5"]
+texture = ExtResource("Res1")
+offset = Vector2(0, -38)
+
+[node name="Footprint" type="CollisionShape2D" parent="Fixtures/ForestTree5"]
+position = Vector2(0, 0)
+shape = SubResource("Foot0")
+
+[node name="ForestTree6" type="StaticBody2D" parent="Fixtures"]
+position = Vector2(264, 100)
+z_index = 0
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/ForestTree6"]
+texture = ExtResource("Res2")
+offset = Vector2(0, -38)
+
+[node name="Footprint" type="CollisionShape2D" parent="Fixtures/ForestTree6"]
+position = Vector2(0, 0)
+shape = SubResource("Foot0")
+
+[node name="ForestTree7" type="StaticBody2D" parent="Fixtures"]
+position = Vector2(401, 101)
+z_index = 0
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/ForestTree7"]
+texture = ExtResource("Res1")
+offset = Vector2(0, -38)
+
+[node name="Footprint" type="CollisionShape2D" parent="Fixtures/ForestTree7"]
+position = Vector2(0, 0)
+shape = SubResource("Foot0")
+
+[node name="ForestTree8" type="StaticBody2D" parent="Fixtures"]
+position = Vector2(177, 241)
+z_index = 0
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/ForestTree8"]
+texture = ExtResource("Res3")
+offset = Vector2(0, -38)
+
+[node name="Footprint" type="CollisionShape2D" parent="Fixtures/ForestTree8"]
+position = Vector2(0, 0)
+shape = SubResource("Foot0")
+
+[node name="ForestTree9" type="StaticBody2D" parent="Fixtures"]
+position = Vector2(454, 217)
+z_index = 0
+
+[node name="Sprite" type="Sprite2D" parent="Fixtures/ForestTree9"]
+texture = ExtResource("Res2")
+offset = Vector2(0, -38)
+
+[node name="Footprint" type="CollisionShape2D" parent="Fixtures/ForestTree9"]
+position = Vector2(0, 0)
+shape = SubResource("Foot0")
+
+[node name="arrival" type="Marker2D" parent="Arrivals"]
+position = Vector2(322, 259)
+
+[node name="Leave" type="StaticBody2D" parent="Points"]
+position = Vector2(322, 302)
+script = ExtResource("Res4")
+interaction_id = &"leave"
+caption = "回归岚村"
+reach = 32.0
+breathing = false
+
+[node name="Sprite" type="Sprite2D" parent="Points/Leave"]
+offset = Vector2(0, -13)
+
+[node name="Trail" type="StaticBody2D" parent="Points"]
+position = Vector2(367, 153)
+script = ExtResource("Res4")
+interaction_id = &"trail"
+caption = "检查白漆标杆"
+reach = 31.0
+breathing = false
+
+[node name="Sprite" type="Sprite2D" parent="Points/Trail"]
+offset = Vector2(0, -13)
+texture = ExtResource("Res5")
+
+[node name="Footprint" type="CollisionShape2D" parent="Points/Trail"]
+position = Vector2(0, 0)
+shape = SubResource("Foot1")

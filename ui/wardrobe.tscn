@@ -1,0 +1,202 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/wardrobe.gd" id="Script"]
+
+[ext_resource type="Texture2D" path="res://art/interface/ink.png" id="Ink"]
+[ext_resource type="Texture2D" path="res://art/interface/paper.png" id="Paper"]
+[ext_resource type="Texture2D" path="res://art/interface/button.png" id="Button"]
+
+[ext_resource type="FontFile" path="res://art/interface/fonts/NotoSerifSC.ttf" id="Literary"]
+
+[sub_resource type="StyleBoxTexture" id="Surface"]
+texture = ExtResource("Ink")
+texture_margin_left = 24.0
+texture_margin_top = 24.0
+texture_margin_right = 24.0
+texture_margin_bottom = 24.0
+
+[sub_resource type="StyleBoxTexture" id="Paper"]
+texture = ExtResource("Paper")
+texture_margin_left = 22.0
+texture_margin_top = 22.0
+texture_margin_right = 22.0
+texture_margin_bottom = 22.0
+
+[sub_resource type="Gradient" id="Dye"]
+offsets = PackedFloat32Array(0, 0.37, 0.77, 1)
+colors = PackedColorArray(0.25, 0.46, 0.34, 0.94, 0.15, 0.31, 0.255, 0.95, 0.053, 0.13, 0.112, 0.94, 0.04, 0.09, 0.078, 0.95)
+
+[sub_resource type="GradientTexture2D" id="DyeTexture"]
+gradient = SubResource("Dye")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.50, 0.43)
+fill_to = Vector2(0.99, 0.93)
+
+[sub_resource type="StyleBoxTexture" id="Primary"]
+texture = ExtResource("Button")
+texture_margin_left = 11.0
+texture_margin_top = 11.0
+texture_margin_right = 11.0
+texture_margin_bottom = 11.0
+content_margin_top = 3.0
+content_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxFlat" id="TabSelected"]
+bg_color = Color(0.19, 0.31, 0.25, 1)
+border_width_bottom = 2
+border_color = Color(0.68, 0.81, 0.68, 1)
+content_margin_left = 4.0
+content_margin_right = 4.0
+
+[node name="Wardrobe" type="Panel"]
+visible = false
+offset_left = 41.0
+offset_top = 31.0
+offset_right = 599.0
+offset_bottom = 326.0
+theme_override_styles/panel = SubResource("Surface")
+script = ExtResource("Script")
+
+[node name="Heading" type="Label" parent="."]
+offset_left = 19.0
+offset_top = 11.0
+offset_right = 241.0
+offset_bottom = 37.0
+theme_override_fonts/font = ExtResource("Literary")
+theme_override_font_sizes/font_size = 16
+text = "换装"
+
+[node name="Display" type="Control" parent="."]
+offset_left = 18.0
+offset_top = 47.0
+offset_right = 237.0
+offset_bottom = 239.0
+mouse_filter = 2
+
+[node name="Dye" type="TextureRect" parent="Display"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture_filter = 2
+texture = SubResource("DyeTexture")
+expand_mode = 1
+
+[node name="Ground" type="Polygon2D" parent="Display"]
+position = Vector2(110, 168)
+color = Color(0.037, 0.085, 0.071, 0.74)
+polygon = PackedVector2Array(-66, 0, -43, -10, 38, -10, 67, -1, 50, 7, -48, 8)
+
+[node name="Preview" type="TextureRect" parent="Display"]
+offset_left = 26.0
+offset_top = 1.0
+offset_right = 193.0
+offset_bottom = 190.0
+mouse_filter = 2
+texture_filter = 1
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Sword" type="Button" parent="."]
+offset_left = 18.0
+offset_top = 247.0
+offset_right = 126.0
+offset_bottom = 277.0
+mouse_default_cursor_shape = 2
+toggle_mode = true
+theme_override_font_sizes/font_size = 10
+theme_override_styles/pressed = SubResource("TabSelected")
+theme_override_colors/font_pressed_color = Color(0.92, 0.95, 0.84, 1)
+text = "剑士装"
+
+[node name="River" type="Button" parent="."]
+offset_left = 129.0
+offset_top = 247.0
+offset_right = 237.0
+offset_bottom = 277.0
+mouse_default_cursor_shape = 2
+toggle_mode = true
+theme_override_font_sizes/font_size = 10
+theme_override_styles/pressed = SubResource("TabSelected")
+theme_override_colors/font_pressed_color = Color(0.92, 0.95, 0.84, 1)
+text = "巡路服"
+
+[node name="Paper" type="Panel" parent="."]
+offset_left = 247.0
+offset_top = 43.0
+offset_right = 544.0
+offset_bottom = 282.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Paper")
+
+[node name="Outfit" type="Label" parent="."]
+offset_left = 258.0
+offset_top = 62.0
+offset_right = 535.0
+offset_bottom = 101.0
+theme_override_fonts/font = ExtResource("Literary")
+theme_override_font_sizes/font_size = 29
+text = "剑士装"
+
+[node name="Style" type="Label" parent="."]
+offset_left = 260.0
+offset_top = 107.0
+offset_right = 535.0
+offset_bottom = 127.0
+theme_override_colors/font_color = Color(0.27, 0.42, 0.38, 1)
+theme_override_font_sizes/font_size = 13
+
+[node name="Description" type="RichTextLabel" parent="."]
+offset_left = 260.0
+offset_top = 144.0
+offset_right = 534.0
+offset_bottom = 228.0
+mouse_filter = 2
+bbcode_enabled = true
+scroll_active = false
+theme_override_font_sizes/normal_font_size = 12
+theme_override_colors/default_color = Color(0.15, 0.27, 0.25, 1)
+theme_override_constants/line_separation = 7
+
+[node name="Worn" type="Label" parent="."]
+offset_left = 259.0
+offset_top = 45.0
+offset_right = 521.0
+offset_bottom = 62.0
+theme_override_font_sizes/font_size = 10
+
+[node name="Equip" type="Button" parent="."]
+offset_left = 261.0
+offset_top = 233.0
+offset_right = 529.0
+offset_bottom = 270.0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.066, 0.16, 0.11, 1)
+theme_override_colors/font_hover_color = Color(0.066, 0.16, 0.11, 1)
+theme_override_colors/font_pressed_color = Color(0.066, 0.16, 0.11, 1)
+theme_override_colors/font_focus_color = Color(0.066, 0.16, 0.11, 1)
+theme_override_styles/normal = SubResource("Primary")
+theme_override_styles/hover = SubResource("Primary")
+theme_override_styles/pressed = SubResource("Primary")
+theme_override_font_sizes/font_size = 14
+text = "换上巡路服"
+
+[node name="Bag" type="Button" parent="."]
+offset_left = 377.0
+offset_top = 10.0
+offset_right = 454.0
+offset_bottom = 34.0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 11
+text = "I  行囊"
+
+[node name="Close" type="Button" parent="."]
+offset_left = 459.0
+offset_top = 10.0
+offset_right = 538.0
+offset_bottom = 34.0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 11
+text = "Esc  关闭"

@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://world/guiran/opening_snow.gdshader" id="SnowShader"]
+
+[sub_resource type="ShaderMaterial" id="Snow"]
+shader = ExtResource("SnowShader")
+
+[node name="WinterWeather" type="Node2D"]
+
+[node name="NightAmbient" type="CanvasModulate" parent="."]
+color = Color(0.91, 0.92, 1, 1)
+
+[node name="Snowfall" type="CanvasLayer" parent="."]
+layer = 1
+
+[node name="Air" type="ColorRect" parent="Snowfall"]
+material = SubResource("Snow")
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2

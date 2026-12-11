@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/guiran/winter_walker.gd" id="Walk"]
+[ext_resource type="Texture2D" path="res://art/guiran/opening/lantern.png" id="Lantern"]
+[ext_resource type="Texture2D" path="res://world/guiran/window_glow.tres" id="Glow"]
+
+[sub_resource type="CircleShape2D" id="Footprint"]
+radius = 5.0
+
+[sub_resource type="Gradient" id="ShadowRamp"]
+colors = PackedColorArray(0.03, 0.05, 0.09, 0.54, 0.03, 0.05, 0.09, 0)
+
+[sub_resource type="GradientTexture2D" id="Shadow"]
+gradient = SubResource("ShadowRamp")
+width = 29
+height = 11
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.98, 0.5)
+
+[node name="Villager" type="StaticBody2D"]
+script = ExtResource("Walk")
+
+[node name="Footprint" type="CollisionShape2D" parent="."]
+position = Vector2(0, -3)
+shape = SubResource("Footprint")
+
+[node name="ContactShadow" type="Sprite2D" parent="."]
+z_index = -1
+texture = SubResource("Shadow")
+texture_filter = 2
+
+[node name="Sprite" type="Sprite2D" parent="."]
+position = Vector2(0, -27)
+scale = Vector2(0.4, 0.4)
+hframes = 11
+vframes = 3
+
+[node name="Lantern" type="Sprite2D" parent="."]
+scale = Vector2(0.66, 0.66)
+texture = ExtResource("Lantern")
+offset = Vector2(0, 8)
+
+[node name="Glow" type="PointLight2D" parent="Lantern"]
+position = Vector2(0, 9)
+texture = ExtResource("Glow")
+color = Color(1, 0.73, 0.48, 1)
+energy = 0.31
+texture_scale = 1.23

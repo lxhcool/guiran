@@ -1,0 +1,280 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://art/guiran/opening/art_preview/home_quiet_wood.png" id="Home"]
+[ext_resource type="Texture2D" path="res://art/guiran/opening/basket.png" id="Basket"]
+[ext_resource type="Texture2D" path="res://art/guiran/opening/lantern.png" id="Lantern"]
+[ext_resource type="Script" path="res://world/field_point.gd" id="Point"]
+[ext_resource type="Shader" path="res://world/guiran/opening_snow.gdshader" id="Snow"]
+[ext_resource type="Texture2D" path="res://art/guiran/opening/brother_tucked_in.png" id="BrotherSleeping"]
+[ext_resource type="Texture2D" path="res://art/guiran/opening/sister_tucked_in.png" id="SisterSleeping"]
+[ext_resource type="Texture2D" path="res://art/guiran/opening/wardrobe_open.png" id="WardrobeOpen"]
+[ext_resource type="PackedScene" path="res://world/guiran/hearth_flame.tscn" id="HearthFlame"]
+
+[sub_resource type="Gradient" id="Hearth"]
+offsets = PackedFloat32Array(0, 0.46, 1)
+colors = PackedColorArray(1, 0.57, 0.25, 0.40, 1, 0.47, 0.20, 0.14, 1, 0.49, 0.18, 0)
+
+[sub_resource type="GradientTexture2D" id="HearthTexture"]
+gradient = SubResource("Hearth")
+width = 173
+height = 135
+fill = 1
+fill_from = Vector2(0.5, 0.48)
+fill_to = Vector2(0.98, 0.5)
+
+[sub_resource type="Gradient" id="WindowFalloff"]
+offsets = PackedFloat32Array(0, 0.38, 0.72, 1)
+colors = PackedColorArray(1, 1, 1, 0.82, 1, 1, 1, 0.46, 1, 1, 1, 0.18, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="WindowLightTexture"]
+gradient = SubResource("WindowFalloff")
+width = 267
+height = 160
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.99, 0.5)
+
+[sub_resource type="ShaderMaterial" id="Window"]
+shader = ExtResource("Snow")
+shader_parameter/window_only = true
+
+[node name="HomeBeforeDawn" type="Node2D"]
+y_sort_enabled = true
+
+[node name="PredawnAmbient" type="CanvasModulate" parent="."]
+color = Color(0.91, 0.91, 0.96, 1)
+
+[node name="Ground" type="Sprite2D" parent="."]
+z_index = -12
+texture_filter = 1
+texture = ExtResource("Home")
+centered = false
+scale = Vector2(0.5, 0.5)
+
+[node name="HomeProps" type="Node2D" parent="."]
+z_index = -11
+texture_filter = 1
+
+[node name="Lantern" type="Sprite2D" parent="HomeProps"]
+position = Vector2(111, 263)
+scale = Vector2(0.71, 0.71)
+offset = Vector2(0, 8)
+texture = ExtResource("Lantern")
+
+[node name="SecondLamp" type="Sprite2D" parent="HomeProps"]
+position = Vector2(124, 267)
+scale = Vector2(0.71, 0.71)
+offset = Vector2(0, 8)
+texture = ExtResource("Lantern")
+
+[node name="Basket" type="Sprite2D" parent="HomeProps"]
+position = Vector2(399, 145)
+scale = Vector2(0.95, 0.95)
+texture = ExtResource("Basket")
+
+[node name="BrotherSleeping" type="Sprite2D" parent="."]
+visible = false
+z_index = -11
+texture_filter = 2
+position = Vector2(33, 107.5)
+texture = ExtResource("BrotherSleeping")
+centered = false
+scale = Vector2(0.5, 0.5)
+
+[node name="SisterSleeping" type="Sprite2D" parent="."]
+visible = false
+z_index = -11
+texture_filter = 2
+position = Vector2(529, 136.5)
+texture = ExtResource("SisterSleeping")
+centered = false
+scale = Vector2(0.5, 0.5)
+
+[node name="WardrobeOpen" type="Sprite2D" parent="."]
+visible = false
+z_index = -11
+texture_filter = 1
+position = Vector2(300, 48)
+texture = ExtResource("WardrobeOpen")
+centered = false
+scale = Vector2(0.5, 0.5)
+
+[node name="WindowSnow" type="ColorRect" parent="."]
+z_index = -10
+material = SubResource("Window")
+offset_left = 138.0
+offset_top = 18.0
+offset_right = 269.0
+offset_bottom = 95.0
+mouse_filter = 2
+
+[node name="WindowLight" type="PointLight2D" parent="."]
+position = Vector2(201, 152)
+color = Color(0.58, 0.73, 1, 1)
+energy = 0.24
+texture = SubResource("WindowLightTexture")
+
+[node name="Firelight" type="PointLight2D" parent="."]
+position = Vector2(506, 117)
+color = Color(1, 0.79, 0.59, 1)
+energy = 0.50
+texture = SubResource("HearthTexture")
+texture_scale = 1.25
+
+[node name="HearthFlame" parent="." instance=ExtResource("HearthFlame")]
+position = Vector2(505, 103)
+
+[node name="DoorLight" type="PointLight2D" parent="."]
+position = Vector2(320, 366)
+color = Color(0.46, 0.63, 1, 1)
+energy = 0.0
+texture = SubResource("HearthTexture")
+
+[node name="Walls" type="StaticBody2D" parent="."]
+
+[node name="Back" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(0, 0, 640, 0, 640, 137, 0, 137)
+
+[node name="Left" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(0, 120, 24, 120, 22, 210, 17, 360, 0, 360)
+
+[node name="Right" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(610, 121, 640, 121, 640, 360, 620, 360)
+
+[node name="FrontLeft" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(0, 340, 276, 340, 276, 367, 0, 367)
+
+[node name="FrontRight" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(363, 340, 640, 340, 640, 367, 363, 367)
+
+[node name="Threshold" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(250, 354, 386, 354, 386, 368, 250, 368)
+
+[node name="Bed" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(24, 130, 110, 130, 104, 241, 99, 261, 79, 261, 77, 294, 22, 294, 22, 244)
+
+[node name="Wardrobe" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(307, 123, 407, 123, 407, 150, 307, 150)
+
+[node name="Washstand" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(170, 126, 247, 126, 247, 154, 170, 154)
+
+[node name="DiningTable" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(284, 177, 357, 177, 357, 254, 284, 254)
+
+[node name="NorthStool" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(307, 166, 333, 166, 333, 177, 307, 177)
+
+[node name="WestStool" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(252, 194, 278, 194, 278, 232, 252, 232)
+
+[node name="EastStool" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(363, 194, 389, 194, 389, 232, 363, 232)
+
+[node name="SouthStool" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(307, 248, 333, 248, 333, 284, 307, 284)
+
+[node name="StoneHearth" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(450, 119, 545, 119, 545, 144, 450, 144)
+
+[node name="SisterBed" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(520, 149, 612, 149, 621, 288, 520, 295)
+
+[node name="Coffer" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(530, 256, 579, 256, 579, 299, 530, 299)
+
+[node name="SewingStool" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(584, 274, 621, 274, 622, 322, 581, 322)
+
+[node name="Boots" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(433, 320, 450, 322, 451, 331, 432, 333, 430, 328)
+
+[node name="Arrivals" type="Node2D" parent="."]
+
+[node name="wake" type="Marker2D" parent="Arrivals"]
+position = Vector2(124, 158)
+
+[node name="arrival" type="Marker2D" parent="Arrivals"]
+position = Vector2(320, 312)
+
+[node name="Points" type="Node2D" parent="."]
+
+[node name="Wardrobe" type="StaticBody2D" parent="Points"]
+position = Vector2(359, 155)
+script = ExtResource("Point")
+interaction_id = &"wardrobe"
+caption = "衣柜"
+reach = 29.0
+
+[node name="Sprite" type="Sprite2D" parent="Points/Wardrobe"]
+position = Vector2(0, -18)
+
+[node name="Washstand" type="StaticBody2D" parent="Points"]
+position = Vector2(208, 160)
+script = ExtResource("Point")
+interaction_id = &"washstand"
+caption = "洗漱架"
+reach = 27.0
+
+[node name="Sprite" type="Sprite2D" parent="Points/Washstand"]
+position = Vector2(0, -22)
+
+[node name="Quilt" type="StaticBody2D" parent="Points"]
+position = Vector2(112, 213)
+script = ExtResource("Point")
+interaction_id = &"old_quilt"
+caption = "蓝被子"
+reach = 25.0
+
+[node name="Sprite" type="Sprite2D" parent="Points/Quilt"]
+position = Vector2(-15, -18)
+
+[node name="Window" type="StaticBody2D" parent="Points"]
+position = Vector2(200, 145)
+script = ExtResource("Point")
+interaction_id = &"frosted_window"
+caption = "窗台"
+reach = 28.0
+
+[node name="Sprite" type="Sprite2D" parent="Points/Window"]
+position = Vector2(0, -26)
+
+[node name="Sewing" type="StaticBody2D" parent="Points"]
+position = Vector2(576, 313)
+script = ExtResource("Point")
+interaction_id = &"mending_stool"
+caption = "针线凳"
+reach = 28.0
+
+[node name="Sprite" type="Sprite2D" parent="Points/Sewing"]
+position = Vector2(14, -12)
+
+[node name="Boots" type="StaticBody2D" parent="Points"]
+position = Vector2(426, 324)
+script = ExtResource("Point")
+interaction_id = &"snow_boots"
+caption = "雪靴"
+reach = 24.0
+
+[node name="Sprite" type="Sprite2D" parent="Points/Boots"]
+position = Vector2(15, -10)
+
+[node name="PickUpLanterns" type="StaticBody2D" parent="Points"]
+position = Vector2(135, 281)
+script = ExtResource("Point")
+interaction_id = &"pick_up_lanterns"
+caption = "拿灯笼"
+reach = 29.0
+
+[node name="Sprite" type="Sprite2D" parent="Points/PickUpLanterns"]
+position = Vector2(2, -28)
+
+[node name="Leave" type="StaticBody2D" parent="Points"]
+position = Vector2(320, 344)
+script = ExtResource("Point")
+interaction_id = &"leave"
+caption = "拨开门闩"
+reach = 24.0
+
+[node name="Sprite" type="Sprite2D" parent="Points/Leave"]
+position = Vector2(61, -8)

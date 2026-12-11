@@ -1,4 +1,0 @@
-0: dirt_base -> art/environments/guiran_town_pixel_v2/tilesets/ground/variants/env_guiran_tile_ground_dirt_base_v1.png
-1: dirt_stone_cap -> art/environments/guiran_town_pixel_v2/tilesets/ground/variants/env_guiran_tile_ground_dirt_stone_cap_v1.png
-2: dirt_end_cap -> art/environments/guiran_town_pixel_v2/tilesets/ground/variants/env_guiran_tile_ground_dirt_end_cap_v1.png
-3: dirt_lane -> art/environments/guiran_town_pixel_v2/tilesets/ground/variants/env_guiran_tile_ground_dirt_lane_v1.png

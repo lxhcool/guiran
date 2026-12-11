@@ -1,0 +1,131 @@
+[gd_scene format=3]
+
+[ext_resource type="FontFile" path="res://art/interface/fonts/NotoSansSC.ttf" id="Sans"]
+[ext_resource type="FontFile" path="res://art/interface/fonts/NotoSerifSC.ttf" id="Serif"]
+
+[ext_resource type="PackedScene" path="res://ui/opening_hint.tscn" id="Choice"]
+
+[sub_resource type="Gradient" id="Shade"]
+offsets = PackedFloat32Array(0, 0.54, 0.82, 1)
+colors = PackedColorArray(0.061, 0.048, 0.054, 0.94, 0.061, 0.048, 0.054, 0.84, 0.061, 0.048, 0.054, 0.38, 0.061, 0.048, 0.054, 0)
+
+[sub_resource type="GradientTexture2D" id="Wash"]
+gradient = SubResource("Shade")
+width = 1024
+height = 256
+fill = 1
+fill_from = Vector2(0.47, 0.57)
+fill_to = Vector2(0.98, 0.57)
+
+[sub_resource type="StyleBoxEmpty" id="Empty"]
+
+[sub_resource type="StyleBoxEmpty" id="WaitPadding"]
+content_margin_left = 31.0
+content_margin_top = 4.0
+content_margin_right = 5.0
+content_margin_bottom = 4.0
+
+[node name="OpeningDialogue" type="Button"]
+visible = false
+offset_right = 522.0
+offset_bottom = 115.0
+mouse_default_cursor_shape = 2
+action_mode = 0
+theme_override_styles/normal = SubResource("Empty")
+theme_override_styles/hover = SubResource("Empty")
+theme_override_styles/pressed = SubResource("Empty")
+theme_override_styles/focus = SubResource("Empty")
+
+[node name="Wash" type="TextureRect" parent="."]
+anchor_bottom = 1.0
+offset_left = -44.0
+offset_top = -10.0
+offset_right = 561.0
+offset_bottom = 13.0
+mouse_filter = 2
+texture_filter = 2
+texture = SubResource("Wash")
+expand_mode = 1
+
+[node name="Portrait" type="TextureRect" parent="."]
+offset_left = 7.0
+offset_right = 99.0
+offset_bottom = 112.0
+mouse_filter = 2
+texture_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Text" type="Control" parent="."]
+offset_left = 115.0
+offset_top = 11.0
+offset_right = 490.0
+offset_bottom = 104.0
+mouse_filter = 2
+
+[node name="Speaker" type="Label" parent="Text"]
+offset_right = 382.0
+offset_bottom = 20.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("Serif")
+theme_override_colors/font_color = Color(0.92, 0.75, 0.52, 1)
+theme_override_font_sizes/font_size = 14
+
+[node name="Words" type="Label" parent="Text"]
+offset_top = 24.0
+offset_right = 382.0
+offset_bottom = 83.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("Sans")
+theme_override_colors/font_color = Color(0.97, 0.94, 0.88, 1)
+theme_override_colors/font_shadow_color = Color(0.08, 0.039, 0.031, 0.82)
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/line_spacing = 2
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 3
+
+[node name="Next" type="Label" parent="Text"]
+offset_left = 278.0
+offset_top = 87.0
+offset_right = 382.0
+offset_bottom = 104.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("Sans")
+theme_override_colors/font_color = Color(0.91, 0.78, 0.60, 1)
+theme_override_font_sizes/font_size = 11
+horizontal_alignment = 2
+text = "继续  ›"
+
+[node name="DepartureChoices" type="Control" parent="."]
+visible = false
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 285.0
+offset_top = -32.0
+offset_right = 515.0
+offset_bottom = -6.0
+mouse_filter = 2
+
+[node name="Wait" parent="DepartureChoices" instance=ExtResource("Choice")]
+visible = true
+offset_right = 91.0
+offset_bottom = 25.0
+theme_override_styles/normal = SubResource("WaitPadding")
+theme_override_styles/hover = SubResource("WaitPadding")
+theme_override_styles/pressed = SubResource("WaitPadding")
+text = "再等等"
+
+[node name="Keycap" parent="DepartureChoices/Wait" index="0"]
+offset_right = 24.0
+
+[node name="Key" parent="DepartureChoices/Wait/Keycap" index="0"]
+text = "Esc"
+
+[node name="Go" parent="DepartureChoices" instance=ExtResource("Choice")]
+visible = true
+offset_left = 107.0
+offset_right = 209.0
+offset_bottom = 25.0
+text = "准备好了"
+
+[editable path="DepartureChoices/Wait"]

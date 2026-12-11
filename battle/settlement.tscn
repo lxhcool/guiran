@@ -1,0 +1,215 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://battle/settlement.gd" id="Script"]
+
+[ext_resource type="Texture2D" path="res://art/interface/stage_result.png" id="Wash"]
+[ext_resource type="Texture2D" path="res://art/interface/button.png" id="Primary"]
+
+[ext_resource type="FontFile" path="res://art/interface/fonts/NotoSerifSC.ttf" id="Literary"]
+
+[sub_resource type="StyleBoxTexture" id="ContinueBase"]
+texture = ExtResource("Primary")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+content_margin_top = 3.0
+content_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxFlat" id="Reward"]
+bg_color = Color(0.11, 0.18, 0.14, 0.92)
+border_width_bottom = 1
+border_color = Color(0.32, 0.45, 0.33, 1)
+corner_radius_top_left = 5
+
+[node name="Result" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("Script")
+
+[node name="Wash" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture_filter = 2
+texture = ExtResource("Wash")
+expand_mode = 1
+
+[node name="Column" type="Control" parent="."]
+offset_left = 252.0
+offset_top = 47.0
+offset_right = 609.0
+offset_bottom = 327.0
+mouse_filter = 2
+
+[node name="Place" type="Label" parent="Column"]
+offset_left = 1.0
+offset_top = 0.0
+offset_right = 355.0
+offset_bottom = 18.0
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.74, 0.84, 0.73, 1)
+
+[node name="Title" type="Label" parent="Column"]
+offset_top = 19.0
+offset_right = 355.0
+offset_bottom = 73.0
+theme_override_fonts/font = ExtResource("Literary")
+theme_override_font_sizes/font_size = 39
+theme_override_colors/font_color = Color(1, 0.933, 0.771, 1)
+
+[node name="Divider" type="ColorRect" parent="Column"]
+offset_left = 1.0
+offset_top = 80.0
+offset_right = 355.0
+offset_bottom = 81.0
+mouse_filter = 2
+color = Color(0.68, 0.61, 0.42, 0.78)
+
+[node name="Aftermath" type="Label" parent="Column"]
+offset_left = 1.0
+offset_top = 87.0
+offset_right = 356.0
+offset_bottom = 109.0
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.82, 0.88, 0.77, 1)
+
+[node name="Rewards" type="Control" parent="Column"]
+offset_top = 114.0
+offset_right = 356.0
+offset_bottom = 171.0
+mouse_filter = 2
+
+[node name="Experience" type="Panel" parent="Column/Rewards"]
+offset_right = 173.0
+offset_bottom = 57.0
+theme_override_styles/panel = SubResource("Reward")
+mouse_filter = 2
+
+[node name="Seed" type="Polygon2D" parent="Column/Rewards/Experience"]
+position = Vector2(25, 30)
+polygon = PackedVector2Array(-11, 6, -12, -4, -4, -14, 11, -14, 12, -5, 7, 4, -3, 9, -11, 14, -14, 12)
+color = Color(0.62, 0.84, 0.58, 1)
+
+[node name="Vein" type="Polygon2D" parent="Column/Rewards/Experience"]
+position = Vector2(25, 30)
+polygon = PackedVector2Array(-12, 10, -8, 4, 4, -7, 5, -5, -7, 7)
+color = Color(0.16, 0.39, 0.25, 1)
+
+[node name="Kind" type="Label" parent="Column/Rewards/Experience"]
+offset_left = 49.0
+offset_top = 5.0
+offset_right = 163.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.77, 0.88, 0.73, 1)
+text = "战斗经验"
+
+[node name="Amount" type="Label" parent="Column/Rewards/Experience"]
+offset_left = 48.0
+offset_top = 21.0
+offset_right = 164.0
+offset_bottom = 53.0
+theme_override_font_sizes/font_size = 25
+
+[node name="Coins" type="Panel" parent="Column/Rewards"]
+offset_left = 182.0
+offset_right = 356.0
+offset_bottom = 57.0
+theme_override_styles/panel = SubResource("Reward")
+mouse_filter = 2
+
+[node name="Coin" type="Polygon2D" parent="Column/Rewards/Coins"]
+position = Vector2(26, 29)
+polygon = PackedVector2Array(-8, -12, 7, -12, 12, -7, 12, 8, 7, 12, -8, 12, -13, 8, -13, -7)
+color = Color(0.93, 0.68, 0.42, 1)
+
+[node name="Rim" type="Polygon2D" parent="Column/Rewards/Coins"]
+position = Vector2(26, 29)
+polygon = PackedVector2Array(-8, -8, 7, -8, 9, -5, 9, 6, 5, 9, -7, 9, -9, 6, -9, -5)
+color = Color(0.67, 0.44, 0.27, 1)
+
+[node name="Hole" type="Polygon2D" parent="Column/Rewards/Coins"]
+position = Vector2(26, 29)
+polygon = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+color = Color(0.11, 0.18, 0.14, 1)
+
+[node name="Kind" type="Label" parent="Column/Rewards/Coins"]
+offset_left = 50.0
+offset_top = 5.0
+offset_right = 162.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.93, 0.80, 0.59, 1)
+text = "铜币"
+
+[node name="Amount" type="Label" parent="Column/Rewards/Coins"]
+offset_left = 49.0
+offset_top = 21.0
+offset_right = 163.0
+offset_bottom = 53.0
+theme_override_font_sizes/font_size = 25
+
+[node name="Drop" type="Panel" parent="Column"]
+offset_top = 180.0
+offset_right = 356.0
+offset_bottom = 225.0
+theme_override_styles/panel = SubResource("Reward")
+mouse_filter = 2
+
+[node name="Blade" type="Polygon2D" parent="Column/Drop"]
+position = Vector2(26, 22)
+polygon = PackedVector2Array(-8, 4, 10, -11, 12, -11, 10, -5, -4, 9)
+color = Color(0.64, 0.89, 0.87, 1)
+
+[node name="Hilt" type="Polygon2D" parent="Column/Drop"]
+position = Vector2(26, 22)
+polygon = PackedVector2Array(-12, 0, -9, -2, 1, 11, -2, 13, -5, 9, -10, 13, -13, 10, -8, 6)
+color = Color(0.83, 0.63, 0.40, 1)
+
+[node name="Name" type="Label" parent="Column/Drop"]
+offset_left = 48.0
+offset_top = 8.0
+offset_right = 192.0
+offset_bottom = 36.0
+theme_override_colors/font_color = Color(0.78, 0.94, 0.89, 1)
+theme_override_font_sizes/font_size = 17
+text = "潮纹剑"
+
+[node name="Kind" type="Label" parent="Column/Drop"]
+offset_left = 202.0
+offset_top = 8.0
+offset_right = 338.0
+offset_bottom = 37.0
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.72, 0.86, 0.80, 1)
+horizontal_alignment = 2
+text = "新武器 · 行囊可装备"
+
+[node name="Vitals" type="Label" parent="Column"]
+offset_left = 1.0
+offset_top = 244.0
+offset_right = 186.0
+offset_bottom = 274.0
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.74, 0.84, 0.72, 1)
+
+[node name="Continue" type="Button" parent="Column"]
+offset_left = 206.0
+offset_top = 239.0
+offset_right = 356.0
+offset_bottom = 275.0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("ContinueBase")
+theme_override_styles/hover = SubResource("ContinueBase")
+theme_override_styles/pressed = SubResource("ContinueBase")
+theme_override_colors/font_color = Color(0.08, 0.18, 0.13, 1)
+theme_override_colors/font_hover_color = Color(0.08, 0.18, 0.13, 1)
+theme_override_colors/font_pressed_color = Color(0.08, 0.18, 0.13, 1)
+theme_override_colors/font_focus_color = Color(0.08, 0.18, 0.13, 1)
+theme_override_font_sizes/font_size = 13
+text = "继续探索    ↵"

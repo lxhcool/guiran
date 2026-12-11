@@ -1,0 +1,1135 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/field_point.gd" id="ChapterPoint"]
+[ext_resource type="Texture2D" path="res://art/chapter/sluice_terrain.png" id="Chapter_sluice_terrain"]
+[ext_resource type="Texture2D" path="res://art/chapter/sluice_gate.png" id="Chapter_sluice_gate"]
+[ext_resource type="Texture2D" path="res://art/chapter/crab.png" id="Chapter_crab"]
+[ext_resource type="Texture2D" path="res://art/chapter/winch.png" id="Chapter_winch"]
+[ext_resource type="Texture2D" path="res://art/village/willow.png" id="Chapter_willow"]
+[ext_resource type="Texture2D" path="res://art/village/oak.png" id="Chapter_oak"]
+[ext_resource type="Texture2D" path="res://art/village/amber.png" id="Chapter_amber"]
+[ext_resource type="Texture2D" path="res://art/village/rock.png" id="Chapter_rock"]
+[ext_resource type="Texture2D" path="res://art/village/bush.png" id="Chapter_bush"]
+[ext_resource type="Texture2D" path="res://art/village/flowers.png" id="Chapter_flowers"]
+[ext_resource type="Texture2D" path="res://art/village/sign.png" id="Chapter_sign"]
+[ext_resource type="Texture2D" path="res://art/village/lantern.png" id="Chapter_lantern"]
+[ext_resource type="Texture2D" path="res://art/village/bridge.png" id="Chapter_bridge"]
+[ext_resource type="Texture2D" path="res://art/village/railing.png" id="Chapter_railing"]
+[ext_resource type="Texture2D" path="res://art/woodland/broken_wall.png" id="Chapter_broken_wall"]
+[ext_resource type="Script" path="res://world/woodlouse.gd" id="Encounter"]
+
+[sub_resource type="RectangleShape2D" id="ChapterFoot"]
+size = Vector2(15, 10)
+
+[sub_resource type="CircleShape2D" id="BossCircle"]
+radius = 25.0
+
+[node name="Sluice" type="Node2D"]
+y_sort_enabled = true
+
+[node name="Terrace" type="Sprite2D" parent="."]
+centered = false
+z_index = -12
+texture = ExtResource("Chapter_sluice_terrain")
+
+[node name="Bridge" type="Sprite2D" parent="."]
+centered = false
+z_index = -10
+position = Vector2(322, 266)
+scale = Vector2(1.15, 1)
+texture = ExtResource("Chapter_bridge")
+
+[node name="Rail0" type="StaticBody2D" parent="."]
+position = Vector2(323, 279)
+
+[node name="Sprite" type="Sprite2D" parent="Rail0"]
+centered = false
+position = Vector2(0, -11)
+scale = Vector2(1.14, 1)
+texture = ExtResource("Chapter_railing")
+
+[node name="Lip" type="CollisionPolygon2D" parent="Rail0"]
+polygon = PackedVector2Array(4, -1, 140, -1, 140, 2, 4, 2)
+
+[node name="Rail1" type="StaticBody2D" parent="."]
+position = Vector2(323, 305)
+
+[node name="Sprite" type="Sprite2D" parent="Rail1"]
+centered = false
+position = Vector2(0, -11)
+scale = Vector2(1.14, 1)
+texture = ExtResource("Chapter_railing")
+
+[node name="Lip" type="CollisionPolygon2D" parent="Rail1"]
+polygon = PackedVector2Array(4, -1, 140, -1, 140, 2, 4, 2)
+
+[node name="Rest" type="StaticBody2D" parent="."]
+position = Vector2(132, 319)
+script = ExtResource("ChapterPoint")
+interaction_id = &"rest"
+caption = "休整"
+reach = 32.0
+breathing = false
+
+[node name="Sprite" type="Sprite2D" parent="Rest"]
+centered = false
+position = Vector2(-10, -45)
+texture = ExtResource("Chapter_lantern")
+
+[node name="Collision" type="CollisionShape2D" parent="Rest"]
+position = Vector2(0, -3)
+shape = SubResource("ChapterFoot")
+
+[node name="Sluice_wall" type="StaticBody2D" parent="."]
+position = Vector2(540, 219)
+script = ExtResource("ChapterPoint")
+interaction_id = &"sluice_wall"
+caption = "读记事牌"
+reach = 32.0
+breathing = false
+
+[node name="Sprite" type="Sprite2D" parent="Sluice_wall"]
+centered = false
+position = Vector2(-11, -34)
+texture = ExtResource("Chapter_sign")
+
+[node name="Collision" type="CollisionShape2D" parent="Sluice_wall"]
+position = Vector2(0, -3)
+shape = SubResource("ChapterFoot")
+
+[node name="DamBuilding" type="Node2D" parent="."]
+position = Vector2(430, 199)
+
+[node name="Sprite" type="Sprite2D" parent="DamBuilding"]
+centered = false
+position = Vector2(-62, -119)
+scale = Vector2(1.14, 1.14)
+z_index = 0
+texture = ExtResource("Chapter_sluice_gate")
+
+[node name="LowerWinch" type="StaticBody2D" parent="."]
+position = Vector2(485, 211)
+
+[node name="Sprite" type="Sprite2D" parent="LowerWinch"]
+centered = false
+position = Vector2(-13, -36)
+scale = Vector2(0.92, 0.92)
+z_index = 0
+texture = ExtResource("Chapter_winch")
+
+[node name="Collision" type="CollisionShape2D" parent="LowerWinch"]
+position = Vector2(0, -4)
+shape = SubResource("ChapterFoot")
+
+[node name="Tree0" type="StaticBody2D" parent="."]
+position = Vector2(27, 243)
+
+[node name="Sprite" type="Sprite2D" parent="Tree0"]
+centered = false
+position = Vector2(-57, -109)
+scale = Vector2(1.35, 1.35)
+z_index = 0
+texture = ExtResource("Chapter_oak")
+
+[node name="Collision" type="CollisionShape2D" parent="Tree0"]
+position = Vector2(0, -4)
+shape = SubResource("ChapterFoot")
+
+[node name="Tree1" type="StaticBody2D" parent="."]
+position = Vector2(88, 236)
+
+[node name="Sprite" type="Sprite2D" parent="Tree1"]
+centered = false
+position = Vector2(-33, -89)
+scale = Vector2(1.06, 1.06)
+z_index = 0
+texture = ExtResource("Chapter_willow")
+
+[node name="Collision" type="CollisionShape2D" parent="Tree1"]
+position = Vector2(0, -4)
+shape = SubResource("ChapterFoot")
+
+[node name="Tree2" type="StaticBody2D" parent="."]
+position = Vector2(157, 215)
+
+[node name="Sprite" type="Sprite2D" parent="Tree2"]
+centered = false
+position = Vector2(-52, -101)
+scale = Vector2(1.25, 1.25)
+z_index = 0
+texture = ExtResource("Chapter_oak")
+
+[node name="Collision" type="CollisionShape2D" parent="Tree2"]
+position = Vector2(0, -4)
+shape = SubResource("ChapterFoot")
+
+[node name="Tree3" type="StaticBody2D" parent="."]
+position = Vector2(240, 219)
+
+[node name="Sprite" type="Sprite2D" parent="Tree3"]
+centered = false
+position = Vector2(-40, -82)
+scale = Vector2(1.07, 1.07)
+z_index = 0
+texture = ExtResource("Chapter_amber")
+
+[node name="Collision" type="CollisionShape2D" parent="Tree3"]
+position = Vector2(0, -4)
+shape = SubResource("ChapterFoot")
+
+[node name="Tree4" type="StaticBody2D" parent="."]
+position = Vector2(296, 231)
+
+[node name="Sprite" type="Sprite2D" parent="Tree4"]
+centered = false
+position = Vector2(-32, -87)
+scale = Vector2(1.03, 1.03)
+z_index = 0
+texture = ExtResource("Chapter_willow")
+
+[node name="Collision" type="CollisionShape2D" parent="Tree4"]
+position = Vector2(0, -4)
+shape = SubResource("ChapterFoot")
+
+[node name="Tree5" type="StaticBody2D" parent="."]
+position = Vector2(61, 440)
+
+[node name="Sprite" type="Sprite2D" parent="Tree5"]
+centered = false
+position = Vector2(-69, -134)
+scale = Vector2(1.65, 1.65)
+z_index = 0
+texture = ExtResource("Chapter_oak")
+
+[node name="Collision" type="CollisionShape2D" parent="Tree5"]
+position = Vector2(0, -4)
+shape = SubResource("ChapterFoot")
+
+[node name="Tree6" type="StaticBody2D" parent="."]
+position = Vector2(113, 394)
+
+[node name="Sprite" type="Sprite2D" parent="Tree6"]
+centered = false
+position = Vector2(-38, -79)
+scale = Vector2(1.02, 1.02)
+z_index = 0
+texture = ExtResource("Chapter_amber")
+
+[node name="Collision" type="CollisionShape2D" parent="Tree6"]
+position = Vector2(0, -4)
+shape = SubResource("ChapterFoot")
+
+[node name="Tree7" type="StaticBody2D" parent="."]
+position = Vector2(223, 412)
+
+[node name="Sprite" type="Sprite2D" parent="Tree7"]
+centered = false
+position = Vector2(-51, -99)
+scale = Vector2(1.22, 1.22)
+z_index = 0
+texture = ExtResource("Chapter_oak")
+
+[node name="Collision" type="CollisionShape2D" parent="Tree7"]
+position = Vector2(0, -4)
+shape = SubResource("ChapterFoot")
+
+[node name="Tree8" type="StaticBody2D" parent="."]
+position = Vector2(291, 392)
+
+[node name="Sprite" type="Sprite2D" parent="Tree8"]
+centered = false
+position = Vector2(-35, -92)
+scale = Vector2(1.1, 1.1)
+z_index = 0
+texture = ExtResource("Chapter_willow")
+
+[node name="Collision" type="CollisionShape2D" parent="Tree8"]
+position = Vector2(0, -4)
+shape = SubResource("ChapterFoot")
+
+[node name="Tree9" type="StaticBody2D" parent="."]
+position = Vector2(487, 79)
+
+[node name="Sprite" type="Sprite2D" parent="Tree9"]
+centered = false
+position = Vector2(-45, -119)
+scale = Vector2(1.42, 1.42)
+z_index = 0
+texture = ExtResource("Chapter_willow")
+
+[node name="Collision" type="CollisionShape2D" parent="Tree9"]
+position = Vector2(0, -4)
+shape = SubResource("ChapterFoot")
+
+[node name="Tree10" type="StaticBody2D" parent="."]
+position = Vector2(588, 116)
+
+[node name="Sprite" type="Sprite2D" parent="Tree10"]
+centered = false
+position = Vector2(-55, -107)
+scale = Vector2(1.32, 1.32)
+z_index = 0
+texture = ExtResource("Chapter_oak")
+
+[node name="Collision" type="CollisionShape2D" parent="Tree10"]
+position = Vector2(0, -4)
+shape = SubResource("ChapterFoot")
+
+[node name="Tree11" type="StaticBody2D" parent="."]
+position = Vector2(669, 125)
+
+[node name="Sprite" type="Sprite2D" parent="Tree11"]
+centered = false
+position = Vector2(-41, -85)
+scale = Vector2(1.11, 1.11)
+z_index = 0
+texture = ExtResource("Chapter_amber")
+
+[node name="Collision" type="CollisionShape2D" parent="Tree11"]
+position = Vector2(0, -4)
+shape = SubResource("ChapterFoot")
+
+[node name="Tree12" type="StaticBody2D" parent="."]
+position = Vector2(734, 183)
+
+[node name="Sprite" type="Sprite2D" parent="Tree12"]
+centered = false
+position = Vector2(-52, -101)
+scale = Vector2(1.25, 1.25)
+z_index = 0
+texture = ExtResource("Chapter_oak")
+
+[node name="Collision" type="CollisionShape2D" parent="Tree12"]
+position = Vector2(0, -4)
+shape = SubResource("ChapterFoot")
+
+[node name="Tree13" type="StaticBody2D" parent="."]
+position = Vector2(754, 247)
+
+[node name="Sprite" type="Sprite2D" parent="Tree13"]
+centered = false
+position = Vector2(-35, -92)
+scale = Vector2(1.1, 1.1)
+z_index = 0
+texture = ExtResource("Chapter_willow")
+
+[node name="Collision" type="CollisionShape2D" parent="Tree13"]
+position = Vector2(0, -4)
+shape = SubResource("ChapterFoot")
+
+[node name="Tree14" type="StaticBody2D" parent="."]
+position = Vector2(746, 347)
+
+[node name="Sprite" type="Sprite2D" parent="Tree14"]
+centered = false
+position = Vector2(-44, -92)
+scale = Vector2(1.2, 1.2)
+z_index = 0
+texture = ExtResource("Chapter_amber")
+
+[node name="Collision" type="CollisionShape2D" parent="Tree14"]
+position = Vector2(0, -4)
+shape = SubResource("ChapterFoot")
+
+[node name="Tree15" type="StaticBody2D" parent="."]
+position = Vector2(638, 418)
+
+[node name="Sprite" type="Sprite2D" parent="Tree15"]
+centered = false
+position = Vector2(-52, -100)
+scale = Vector2(1.24, 1.24)
+z_index = 0
+texture = ExtResource("Chapter_oak")
+
+[node name="Collision" type="CollisionShape2D" parent="Tree15"]
+position = Vector2(0, -4)
+shape = SubResource("ChapterFoot")
+
+[node name="Tree16" type="StaticBody2D" parent="."]
+position = Vector2(544, 415)
+
+[node name="Sprite" type="Sprite2D" parent="Tree16"]
+centered = false
+position = Vector2(-37, -98)
+scale = Vector2(1.17, 1.17)
+z_index = 0
+texture = ExtResource("Chapter_willow")
+
+[node name="Collision" type="CollisionShape2D" parent="Tree16"]
+position = Vector2(0, -4)
+shape = SubResource("ChapterFoot")
+
+[node name="Tree17" type="StaticBody2D" parent="."]
+position = Vector2(490, 451)
+
+[node name="Sprite" type="Sprite2D" parent="Tree17"]
+centered = false
+position = Vector2(-49, -94)
+scale = Vector2(1.16, 1.16)
+z_index = 0
+texture = ExtResource("Chapter_oak")
+
+[node name="Collision" type="CollisionShape2D" parent="Tree17"]
+position = Vector2(0, -4)
+shape = SubResource("ChapterFoot")
+
+[node name="MossWall0" type="Node2D" parent="."]
+position = Vector2(254, 248)
+
+[node name="Sprite" type="Sprite2D" parent="MossWall0"]
+centered = false
+position = Vector2(-31, -25)
+scale = Vector2(0.86, 0.86)
+z_index = 0
+texture = ExtResource("Chapter_broken_wall")
+
+[node name="MossWall1" type="Node2D" parent="."]
+position = Vector2(297, 252)
+
+[node name="Sprite" type="Sprite2D" parent="MossWall1"]
+centered = false
+position = Vector2(-31, -25)
+scale = Vector2(0.86, 0.86)
+z_index = 0
+texture = ExtResource("Chapter_broken_wall")
+
+[node name="MossWall2" type="Node2D" parent="."]
+position = Vector2(534, 160)
+
+[node name="Sprite" type="Sprite2D" parent="MossWall2"]
+centered = false
+position = Vector2(-31, -25)
+scale = Vector2(0.86, 0.86)
+z_index = 0
+texture = ExtResource("Chapter_broken_wall")
+
+[node name="MossWall3" type="Node2D" parent="."]
+position = Vector2(595, 153)
+
+[node name="Sprite" type="Sprite2D" parent="MossWall3"]
+centered = false
+position = Vector2(-31, -25)
+scale = Vector2(0.86, 0.86)
+z_index = 0
+texture = ExtResource("Chapter_broken_wall")
+
+[node name="MossWall4" type="Node2D" parent="."]
+position = Vector2(641, 174)
+
+[node name="Sprite" type="Sprite2D" parent="MossWall4"]
+centered = false
+position = Vector2(-31, -25)
+scale = Vector2(0.86, 0.86)
+z_index = 0
+texture = ExtResource("Chapter_broken_wall")
+
+[node name="MossWall5" type="Node2D" parent="."]
+position = Vector2(705, 201)
+
+[node name="Sprite" type="Sprite2D" parent="MossWall5"]
+centered = false
+position = Vector2(-31, -25)
+scale = Vector2(0.86, 0.86)
+z_index = 0
+texture = ExtResource("Chapter_broken_wall")
+
+[node name="MossWall6" type="Node2D" parent="."]
+position = Vector2(715, 241)
+
+[node name="Sprite" type="Sprite2D" parent="MossWall6"]
+centered = false
+position = Vector2(-31, -25)
+scale = Vector2(0.86, 0.86)
+z_index = 0
+texture = ExtResource("Chapter_broken_wall")
+
+[node name="MossWall7" type="Node2D" parent="."]
+position = Vector2(719, 291)
+
+[node name="Sprite" type="Sprite2D" parent="MossWall7"]
+centered = false
+position = Vector2(-31, -25)
+scale = Vector2(0.86, 0.86)
+z_index = 0
+texture = ExtResource("Chapter_broken_wall")
+
+[node name="MossWall8" type="Node2D" parent="."]
+position = Vector2(699, 318)
+
+[node name="Sprite" type="Sprite2D" parent="MossWall8"]
+centered = false
+position = Vector2(-31, -25)
+scale = Vector2(0.86, 0.86)
+z_index = 0
+texture = ExtResource("Chapter_broken_wall")
+
+[node name="MossWall9" type="Node2D" parent="."]
+position = Vector2(640, 351)
+
+[node name="Sprite" type="Sprite2D" parent="MossWall9"]
+centered = false
+position = Vector2(-31, -25)
+scale = Vector2(0.86, 0.86)
+z_index = 0
+texture = ExtResource("Chapter_broken_wall")
+
+[node name="MossWall10" type="Node2D" parent="."]
+position = Vector2(591, 369)
+
+[node name="Sprite" type="Sprite2D" parent="MossWall10"]
+centered = false
+position = Vector2(-31, -25)
+scale = Vector2(0.86, 0.86)
+z_index = 0
+texture = ExtResource("Chapter_broken_wall")
+
+[node name="MossWall11" type="Node2D" parent="."]
+position = Vector2(471, 352)
+
+[node name="Sprite" type="Sprite2D" parent="MossWall11"]
+centered = false
+position = Vector2(-31, -25)
+scale = Vector2(0.86, 0.86)
+z_index = 0
+texture = ExtResource("Chapter_broken_wall")
+
+[node name="Lantern0" type="StaticBody2D" parent="."]
+position = Vector2(72, 319)
+
+[node name="Sprite" type="Sprite2D" parent="Lantern0"]
+centered = false
+position = Vector2(-8, -34)
+scale = Vector2(0.75, 0.75)
+z_index = 0
+texture = ExtResource("Chapter_lantern")
+
+[node name="Collision" type="CollisionShape2D" parent="Lantern0"]
+position = Vector2(0, -4)
+shape = SubResource("ChapterFoot")
+
+[node name="Lantern1" type="StaticBody2D" parent="."]
+position = Vector2(154, 342)
+
+[node name="Sprite" type="Sprite2D" parent="Lantern1"]
+centered = false
+position = Vector2(-8, -34)
+scale = Vector2(0.75, 0.75)
+z_index = 0
+texture = ExtResource("Chapter_lantern")
+
+[node name="Collision" type="CollisionShape2D" parent="Lantern1"]
+position = Vector2(0, -4)
+shape = SubResource("ChapterFoot")
+
+[node name="Lantern2" type="StaticBody2D" parent="."]
+position = Vector2(307, 302)
+
+[node name="Sprite" type="Sprite2D" parent="Lantern2"]
+centered = false
+position = Vector2(-8, -34)
+scale = Vector2(0.75, 0.75)
+z_index = 0
+texture = ExtResource("Chapter_lantern")
+
+[node name="Collision" type="CollisionShape2D" parent="Lantern2"]
+position = Vector2(0, -4)
+shape = SubResource("ChapterFoot")
+
+[node name="Lantern3" type="StaticBody2D" parent="."]
+position = Vector2(494, 313)
+
+[node name="Sprite" type="Sprite2D" parent="Lantern3"]
+centered = false
+position = Vector2(-8, -34)
+scale = Vector2(0.75, 0.75)
+z_index = 0
+texture = ExtResource("Chapter_lantern")
+
+[node name="Collision" type="CollisionShape2D" parent="Lantern3"]
+position = Vector2(0, -4)
+shape = SubResource("ChapterFoot")
+
+[node name="Lantern4" type="StaticBody2D" parent="."]
+position = Vector2(464, 259)
+
+[node name="Sprite" type="Sprite2D" parent="Lantern4"]
+centered = false
+position = Vector2(-8, -34)
+scale = Vector2(0.75, 0.75)
+z_index = 0
+texture = ExtResource("Chapter_lantern")
+
+[node name="Collision" type="CollisionShape2D" parent="Lantern4"]
+position = Vector2(0, -4)
+shape = SubResource("ChapterFoot")
+
+[node name="Lantern5" type="StaticBody2D" parent="."]
+position = Vector2(637, 331)
+
+[node name="Sprite" type="Sprite2D" parent="Lantern5"]
+centered = false
+position = Vector2(-8, -34)
+scale = Vector2(0.75, 0.75)
+z_index = 0
+texture = ExtResource("Chapter_lantern")
+
+[node name="Collision" type="CollisionShape2D" parent="Lantern5"]
+position = Vector2(0, -4)
+shape = SubResource("ChapterFoot")
+
+[node name="Bankside0" type="Node2D" parent="."]
+position = Vector2(665, 227)
+
+[node name="Sprite" type="Sprite2D" parent="Bankside0"]
+centered = false
+position = Vector2(-13, -14)
+scale = Vector2(0.9061676202058702, 0.9061676202058702)
+z_index = 0
+texture = ExtResource("Chapter_flowers")
+
+[node name="Bankside1" type="Node2D" parent="."]
+position = Vector2(99, 340)
+
+[node name="Sprite" type="Sprite2D" parent="Bankside1"]
+centered = false
+position = Vector2(-12, -13)
+scale = Vector2(0.8224117561713329, 0.8224117561713329)
+z_index = 0
+texture = ExtResource("Chapter_flowers")
+
+[node name="Bankside3" type="Node2D" parent="."]
+position = Vector2(199, 174)
+
+[node name="Sprite" type="Sprite2D" parent="Bankside3"]
+centered = false
+position = Vector2(-11, -13)
+scale = Vector2(0.8134448771413254, 0.8134448771413254)
+z_index = 0
+texture = ExtResource("Chapter_flowers")
+
+[node name="Bankside5" type="Node2D" parent="."]
+position = Vector2(311, 389)
+
+[node name="Sprite" type="Sprite2D" parent="Bankside5"]
+centered = false
+position = Vector2(-22, -25)
+scale = Vector2(0.9453141526147033, 0.9453141526147033)
+z_index = 0
+texture = ExtResource("Chapter_rock")
+
+[node name="Bankside6" type="Node2D" parent="."]
+position = Vector2(168, 408)
+
+[node name="Sprite" type="Sprite2D" parent="Bankside6"]
+centered = false
+position = Vector2(-8, -9)
+scale = Vector2(0.5587036722259415, 0.5587036722259415)
+z_index = 0
+texture = ExtResource("Chapter_flowers")
+
+[node name="Bankside7" type="Node2D" parent="."]
+position = Vector2(99, 372)
+
+[node name="Sprite" type="Sprite2D" parent="Bankside7"]
+centered = false
+position = Vector2(-11, -15)
+scale = Vector2(0.5620989350090931, 0.5620989350090931)
+z_index = 0
+texture = ExtResource("Chapter_bush")
+
+[node name="Bankside8" type="Node2D" parent="."]
+position = Vector2(293, 181)
+
+[node name="Sprite" type="Sprite2D" parent="Bankside8"]
+centered = false
+position = Vector2(-20, -23)
+scale = Vector2(0.8798767311059281, 0.8798767311059281)
+z_index = 0
+texture = ExtResource("Chapter_rock")
+
+[node name="Bankside11" type="Node2D" parent="."]
+position = Vector2(155, 339)
+
+[node name="Sprite" type="Sprite2D" parent="Bankside11"]
+centered = false
+position = Vector2(-13, -17)
+scale = Vector2(0.6699294128240623, 0.6699294128240623)
+z_index = 0
+texture = ExtResource("Chapter_bush")
+
+[node name="Bankside13" type="Node2D" parent="."]
+position = Vector2(536, 174)
+
+[node name="Sprite" type="Sprite2D" parent="Bankside13"]
+centered = false
+position = Vector2(-18, -23)
+scale = Vector2(0.9013791642029456, 0.9013791642029456)
+z_index = 0
+texture = ExtResource("Chapter_bush")
+
+[node name="Bankside15" type="Node2D" parent="."]
+position = Vector2(594, 411)
+
+[node name="Sprite" type="Sprite2D" parent="Bankside15"]
+centered = false
+position = Vector2(-16, -22)
+scale = Vector2(0.8460729913724988, 0.8460729913724988)
+z_index = 0
+texture = ExtResource("Chapter_bush")
+
+[node name="Bankside16" type="Node2D" parent="."]
+position = Vector2(77, 195)
+
+[node name="Sprite" type="Sprite2D" parent="Bankside16"]
+centered = false
+position = Vector2(-8, -9)
+scale = Vector2(0.5639946399620189, 0.5639946399620189)
+z_index = 0
+texture = ExtResource("Chapter_flowers")
+
+[node name="Bankside18" type="Node2D" parent="."]
+position = Vector2(120, 327)
+
+[node name="Sprite" type="Sprite2D" parent="Bankside18"]
+centered = false
+position = Vector2(-11, -15)
+scale = Vector2(0.5746217155894258, 0.5746217155894258)
+z_index = 0
+texture = ExtResource("Chapter_bush")
+
+[node name="Bankside19" type="Node2D" parent="."]
+position = Vector2(596, 446)
+
+[node name="Sprite" type="Sprite2D" parent="Bankside19"]
+centered = false
+position = Vector2(-17, -23)
+scale = Vector2(0.8865025988113355, 0.8865025988113355)
+z_index = 0
+texture = ExtResource("Chapter_bush")
+
+[node name="Bankside22" type="Node2D" parent="."]
+position = Vector2(233, 370)
+
+[node name="Sprite" type="Sprite2D" parent="Bankside22"]
+centered = false
+position = Vector2(-8, -9)
+scale = Vector2(0.5905634171874958, 0.5905634171874958)
+z_index = 0
+texture = ExtResource("Chapter_flowers")
+
+[node name="Bankside23" type="Node2D" parent="."]
+position = Vector2(195, 448)
+
+[node name="Sprite" type="Sprite2D" parent="Bankside23"]
+centered = false
+position = Vector2(-21, -24)
+scale = Vector2(0.9339780235066681, 0.9339780235066681)
+z_index = 0
+texture = ExtResource("Chapter_rock")
+
+[node name="Bankside24" type="Node2D" parent="."]
+position = Vector2(134, 107)
+
+[node name="Sprite" type="Sprite2D" parent="Bankside24"]
+centered = false
+position = Vector2(-22, -25)
+scale = Vector2(0.9553167410344146, 0.9553167410344146)
+z_index = 0
+texture = ExtResource("Chapter_rock")
+
+[node name="Bankside26" type="Node2D" parent="."]
+position = Vector2(714, 356)
+
+[node name="Sprite" type="Sprite2D" parent="Bankside26"]
+centered = false
+position = Vector2(-11, -14)
+scale = Vector2(0.5495598885250652, 0.5495598885250652)
+z_index = 0
+texture = ExtResource("Chapter_bush")
+
+[node name="Bankside27" type="Node2D" parent="."]
+position = Vector2(242, 91)
+
+[node name="Sprite" type="Sprite2D" parent="Bankside27"]
+centered = false
+position = Vector2(-18, -24)
+scale = Vector2(0.9244482710958077, 0.9244482710958077)
+z_index = 0
+texture = ExtResource("Chapter_bush")
+
+[node name="Bankside28" type="Node2D" parent="."]
+position = Vector2(196, 91)
+
+[node name="Sprite" type="Sprite2D" parent="Bankside28"]
+centered = false
+position = Vector2(-12, -14)
+scale = Vector2(0.889444302457292, 0.889444302457292)
+z_index = 0
+texture = ExtResource("Chapter_flowers")
+
+[node name="Bankside29" type="Node2D" parent="."]
+position = Vector2(203, 137)
+
+[node name="Sprite" type="Sprite2D" parent="Bankside29"]
+centered = false
+position = Vector2(-9, -10)
+scale = Vector2(0.650121554295476, 0.650121554295476)
+z_index = 0
+texture = ExtResource("Chapter_flowers")
+
+[node name="Bankside32" type="Node2D" parent="."]
+position = Vector2(540, 361)
+
+[node name="Sprite" type="Sprite2D" parent="Bankside32"]
+centered = false
+position = Vector2(-12, -14)
+scale = Vector2(0.877107129336061, 0.877107129336061)
+z_index = 0
+texture = ExtResource("Chapter_flowers")
+
+[node name="Bankside34" type="Node2D" parent="."]
+position = Vector2(147, 399)
+
+[node name="Sprite" type="Sprite2D" parent="Bankside34"]
+centered = false
+position = Vector2(-21, -23)
+scale = Vector2(0.8992584797685584, 0.8992584797685584)
+z_index = 0
+texture = ExtResource("Chapter_rock")
+
+[node name="Bankside35" type="Node2D" parent="."]
+position = Vector2(543, 438)
+
+[node name="Sprite" type="Sprite2D" parent="Bankside35"]
+centered = false
+position = Vector2(-14, -15)
+scale = Vector2(0.591654916736829, 0.591654916736829)
+z_index = 0
+texture = ExtResource("Chapter_rock")
+
+[node name="Bankside36" type="Node2D" parent="."]
+position = Vector2(486, 155)
+
+[node name="Sprite" type="Sprite2D" parent="Bankside36"]
+centered = false
+position = Vector2(-17, -19)
+scale = Vector2(0.730605810163796, 0.730605810163796)
+z_index = 0
+texture = ExtResource("Chapter_rock")
+
+[node name="Bankside37" type="Node2D" parent="."]
+position = Vector2(517, 209)
+
+[node name="Sprite" type="Sprite2D" parent="Bankside37"]
+centered = false
+position = Vector2(-17, -23)
+scale = Vector2(0.8903931042569787, 0.8903931042569787)
+z_index = 0
+texture = ExtResource("Chapter_bush")
+
+[node name="Bankside40" type="Node2D" parent="."]
+position = Vector2(672, 180)
+
+[node name="Sprite" type="Sprite2D" parent="Bankside40"]
+centered = false
+position = Vector2(-18, -24)
+scale = Vector2(0.9390768921817985, 0.9390768921817985)
+z_index = 0
+texture = ExtResource("Chapter_bush")
+
+[node name="Bankside41" type="Node2D" parent="."]
+position = Vector2(504, 239)
+
+[node name="Sprite" type="Sprite2D" parent="Bankside41"]
+centered = false
+position = Vector2(-9, -10)
+scale = Vector2(0.6508754728285517, 0.6508754728285517)
+z_index = 0
+texture = ExtResource("Chapter_flowers")
+
+[node name="Bankside42" type="Node2D" parent="."]
+position = Vector2(75, 419)
+
+[node name="Sprite" type="Sprite2D" parent="Bankside42"]
+centered = false
+position = Vector2(-10, -14)
+scale = Vector2(0.530834507188843, 0.530834507188843)
+z_index = 0
+texture = ExtResource("Chapter_bush")
+
+[node name="Bankside44" type="Node2D" parent="."]
+position = Vector2(629, 211)
+
+[node name="Sprite" type="Sprite2D" parent="Bankside44"]
+centered = false
+position = Vector2(-13, -15)
+scale = Vector2(0.9224960241165181, 0.9224960241165181)
+z_index = 0
+texture = ExtResource("Chapter_flowers")
+
+[node name="Bankside46" type="Node2D" parent="."]
+position = Vector2(295, 182)
+
+[node name="Sprite" type="Sprite2D" parent="Bankside46"]
+centered = false
+position = Vector2(-11, -13)
+scale = Vector2(0.8110721426179268, 0.8110721426179268)
+z_index = 0
+texture = ExtResource("Chapter_flowers")
+
+[node name="Bankside47" type="Node2D" parent="."]
+position = Vector2(79, 397)
+
+[node name="Sprite" type="Sprite2D" parent="Bankside47"]
+centered = false
+position = Vector2(-12, -14)
+scale = Vector2(0.8534289721587287, 0.8534289721587287)
+z_index = 0
+texture = ExtResource("Chapter_flowers")
+
+[node name="Bankside48" type="Node2D" parent="."]
+position = Vector2(71, 171)
+
+[node name="Sprite" type="Sprite2D" parent="Bankside48"]
+centered = false
+position = Vector2(-14, -16)
+scale = Vector2(0.6268605622771599, 0.6268605622771599)
+z_index = 0
+texture = ExtResource("Chapter_rock")
+
+[node name="Bankside49" type="Node2D" parent="."]
+position = Vector2(700, 132)
+
+[node name="Sprite" type="Sprite2D" parent="Bankside49"]
+centered = false
+position = Vector2(-8, -9)
+scale = Vector2(0.5886573193335914, 0.5886573193335914)
+z_index = 0
+texture = ExtResource("Chapter_flowers")
+
+[node name="Bankside52" type="Node2D" parent="."]
+position = Vector2(574, 239)
+
+[node name="Sprite" type="Sprite2D" parent="Bankside52"]
+centered = false
+position = Vector2(-14, -19)
+scale = Vector2(0.7170040972047081, 0.7170040972047081)
+z_index = 0
+texture = ExtResource("Chapter_bush")
+
+[node name="Bankside53" type="Node2D" parent="."]
+position = Vector2(684, 156)
+
+[node name="Sprite" type="Sprite2D" parent="Bankside53"]
+centered = false
+position = Vector2(-11, -14)
+scale = Vector2(0.5555318688981974, 0.5555318688981974)
+z_index = 0
+texture = ExtResource("Chapter_bush")
+
+[node name="Bankside55" type="Node2D" parent="."]
+position = Vector2(260, 204)
+
+[node name="Sprite" type="Sprite2D" parent="Bankside55"]
+centered = false
+position = Vector2(-11, -13)
+scale = Vector2(0.80066051914102, 0.80066051914102)
+z_index = 0
+texture = ExtResource("Chapter_flowers")
+
+[node name="Bankside58" type="Node2D" parent="."]
+position = Vector2(310, 169)
+
+[node name="Sprite" type="Sprite2D" parent="Bankside58"]
+centered = false
+position = Vector2(-22, -25)
+scale = Vector2(0.957930117887637, 0.957930117887637)
+z_index = 0
+texture = ExtResource("Chapter_rock")
+
+[node name="Bankside59" type="Node2D" parent="."]
+position = Vector2(293, 437)
+
+[node name="Sprite" type="Sprite2D" parent="Bankside59"]
+centered = false
+position = Vector2(-16, -21)
+scale = Vector2(0.7985753542868821, 0.7985753542868821)
+z_index = 0
+texture = ExtResource("Chapter_bush")
+
+[node name="Bankside61" type="Node2D" parent="."]
+position = Vector2(179, 320)
+
+[node name="Sprite" type="Sprite2D" parent="Bankside61"]
+centered = false
+position = Vector2(-12, -16)
+scale = Vector2(0.6271110710814438, 0.6271110710814438)
+z_index = 0
+texture = ExtResource("Chapter_bush")
+
+[node name="Bankside62" type="Node2D" parent="."]
+position = Vector2(728, 380)
+
+[node name="Sprite" type="Sprite2D" parent="Bankside62"]
+centered = false
+position = Vector2(-13, -15)
+scale = Vector2(0.5669137725724581, 0.5669137725724581)
+z_index = 0
+texture = ExtResource("Chapter_rock")
+
+[node name="Bankside63" type="Node2D" parent="."]
+position = Vector2(306, 173)
+
+[node name="Sprite" type="Sprite2D" parent="Bankside63"]
+centered = false
+position = Vector2(-14, -19)
+scale = Vector2(0.7237003187334423, 0.7237003187334423)
+z_index = 0
+texture = ExtResource("Chapter_bush")
+
+[node name="Bankside65" type="Node2D" parent="."]
+position = Vector2(681, 102)
+
+[node name="Sprite" type="Sprite2D" parent="Bankside65"]
+centered = false
+position = Vector2(-17, -23)
+scale = Vector2(0.8663360660394038, 0.8663360660394038)
+z_index = 0
+texture = ExtResource("Chapter_bush")
+
+[node name="Bankside68" type="Node2D" parent="."]
+position = Vector2(639, 375)
+
+[node name="Sprite" type="Sprite2D" parent="Bankside68"]
+centered = false
+position = Vector2(-15, -20)
+scale = Vector2(0.7577201841135175, 0.7577201841135175)
+z_index = 0
+texture = ExtResource("Chapter_bush")
+
+[node name="Bankside72" type="Node2D" parent="."]
+position = Vector2(504, 163)
+
+[node name="Sprite" type="Sprite2D" parent="Bankside72"]
+centered = false
+position = Vector2(-10, -11)
+scale = Vector2(0.7077050065552389, 0.7077050065552389)
+z_index = 0
+texture = ExtResource("Chapter_flowers")
+
+[node name="Bankside73" type="Node2D" parent="."]
+position = Vector2(153, 236)
+
+[node name="Sprite" type="Sprite2D" parent="Bankside73"]
+centered = false
+position = Vector2(-22, -25)
+scale = Vector2(0.9567698960070499, 0.9567698960070499)
+z_index = 0
+texture = ExtResource("Chapter_rock")
+
+[node name="Bankside74" type="Node2D" parent="."]
+position = Vector2(154, 115)
+
+[node name="Sprite" type="Sprite2D" parent="Bankside74"]
+centered = false
+position = Vector2(-12, -14)
+scale = Vector2(0.5405078696895879, 0.5405078696895879)
+z_index = 0
+texture = ExtResource("Chapter_rock")
+
+[node name="Bankside76" type="Node2D" parent="."]
+position = Vector2(685, 126)
+
+[node name="Sprite" type="Sprite2D" parent="Bankside76"]
+centered = false
+position = Vector2(-14, -15)
+scale = Vector2(0.5937908936270079, 0.5937908936270079)
+z_index = 0
+texture = ExtResource("Chapter_rock")
+
+[node name="Bankside77" type="Node2D" parent="."]
+position = Vector2(630, 203)
+
+[node name="Sprite" type="Sprite2D" parent="Bankside77"]
+centered = false
+position = Vector2(-13, -18)
+scale = Vector2(0.6766679542940567, 0.6766679542940567)
+z_index = 0
+texture = ExtResource("Chapter_bush")
+
+[node name="Bankside78" type="Node2D" parent="."]
+position = Vector2(205, 106)
+
+[node name="Sprite" type="Sprite2D" parent="Bankside78"]
+centered = false
+position = Vector2(-10, -12)
+scale = Vector2(0.7469648205368331, 0.7469648205368331)
+z_index = 0
+texture = ExtResource("Chapter_flowers")
+
+[node name="Bankside80" type="Node2D" parent="."]
+position = Vector2(556, 408)
+
+[node name="Sprite" type="Sprite2D" parent="Bankside80"]
+centered = false
+position = Vector2(-12, -14)
+scale = Vector2(0.87535283419084, 0.87535283419084)
+z_index = 0
+texture = ExtResource("Chapter_flowers")
+
+[node name="Bankside81" type="Node2D" parent="."]
+position = Vector2(557, 377)
+
+[node name="Sprite" type="Sprite2D" parent="Bankside81"]
+centered = false
+position = Vector2(-21, -24)
+scale = Vector2(0.9174308779103943, 0.9174308779103943)
+z_index = 0
+texture = ExtResource("Chapter_rock")
+
+[node name="Borders" type="StaticBody2D" parent="."]
+
+[node name="WaterAbove" type="CollisionPolygon2D" parent="Borders"]
+polygon = PackedVector2Array(334, -8, 335, -4, 336, 0, 337, 4, 338, 8, 339, 12, 339, 16, 340, 20, 341, 24, 342, 28, 343, 32, 344, 36, 344, 40, 345, 44, 346, 48, 346, 52, 347, 56, 348, 60, 348, 64, 349, 68, 349, 72, 350, 76, 350, 80, 351, 84, 351, 88, 351, 92, 351, 96, 352, 100, 352, 104, 352, 108, 352, 112, 352, 116, 352, 120, 352, 124, 352, 128, 352, 132, 351, 136, 351, 140, 351, 144, 350, 148, 350, 152, 350, 156, 349, 160, 348, 164, 348, 168, 347, 172, 347, 176, 346, 180, 345, 184, 345, 188, 344, 192, 343, 196, 342, 200, 341, 204, 341, 208, 340, 212, 339, 216, 338, 220, 337, 224, 336, 228, 335, 232, 335, 236, 334, 240, 333, 244, 332, 248, 331, 252, 330, 256, 329, 260, 329, 264, 328, 268, 327, 272, 326, 276, 326, 280, 433, 280, 433, 276, 434, 272, 435, 268, 436, 264, 436, 260, 437, 256, 438, 252, 439, 248, 440, 244, 441, 240, 442, 236, 442, 232, 443, 228, 444, 224, 445, 220, 446, 216, 447, 212, 448, 208, 448, 204, 449, 200, 450, 196, 451, 192, 452, 188, 452, 184, 453, 180, 454, 176, 454, 172, 455, 168, 455, 164, 456, 160, 457, 156, 457, 152, 457, 148, 458, 144, 458, 140, 458, 136, 459, 132, 459, 128, 459, 124, 459, 120, 459, 116, 459, 112, 459, 108, 459, 104, 459, 100, 458, 96, 458, 92, 458, 88, 458, 84, 457, 80, 457, 76, 456, 72, 456, 68, 455, 64, 455, 60, 454, 56, 453, 52, 453, 48, 452, 44, 451, 40, 451, 36, 450, 32, 449, 28, 448, 24, 447, 20, 446, 16, 446, 12, 445, 8, 444, 4, 443, 0, 442, -4, 441, -8)
+
+[node name="WaterBelow" type="CollisionPolygon2D" parent="Borders"]
+polygon = PackedVector2Array(322, 304, 322, 308, 322, 312, 321, 316, 321, 320, 321, 324, 320, 328, 320, 332, 320, 336, 320, 340, 320, 344, 320, 348, 320, 352, 320, 356, 320, 360, 321, 364, 321, 368, 321, 372, 322, 376, 322, 380, 322, 384, 323, 388, 323, 392, 324, 396, 324, 400, 325, 404, 326, 408, 326, 412, 327, 416, 328, 420, 329, 424, 329, 428, 330, 432, 331, 436, 332, 440, 333, 444, 334, 448, 335, 452, 335, 456, 336, 460, 337, 464, 338, 468, 339, 472, 340, 476, 341, 480, 341, 484, 342, 488, 449, 488, 448, 484, 448, 480, 447, 476, 446, 472, 445, 468, 444, 464, 443, 460, 442, 456, 442, 452, 441, 448, 440, 444, 439, 440, 438, 436, 437, 432, 436, 428, 436, 424, 435, 420, 434, 416, 433, 412, 433, 408, 432, 404, 431, 400, 431, 396, 430, 392, 430, 388, 429, 384, 429, 380, 429, 376, 428, 372, 428, 368, 428, 364, 427, 360, 427, 356, 427, 352, 427, 348, 427, 344, 427, 340, 427, 336, 427, 332, 427, 328, 428, 324, 428, 320, 428, 316, 429, 312, 429, 308, 429, 304)
+
+[node name="North" type="CollisionPolygon2D" parent="Borders"]
+polygon = PackedVector2Array(0, 0, 768, 0, 768, 124, 572, 132, 464, 159, 286, 166, 0, 190)
+
+[node name="South" type="CollisionPolygon2D" parent="Borders"]
+polygon = PackedVector2Array(0, 408, 251, 405, 462, 405, 768, 391, 768, 483, 0, 483)
+
+[node name="East" type="CollisionPolygon2D" parent="Borders"]
+polygon = PackedVector2Array(721, 120, 768, 120, 768, 480, 721, 480)
+
+[node name="West" type="CollisionPolygon2D" parent="Borders"]
+polygon = PackedVector2Array(0, 0, 30, 0, 30, 480, 0, 480)
+
+[node name="Exit" type="Area2D" parent="."]
+collision_layer = 0
+position = Vector2(30, 287)
+
+[node name="Boundary" type="CollisionPolygon2D" parent="Exit"]
+polygon = PackedVector2Array(-4, -23, 9, -23, 9, 26, -4, 26)
+
+[node name="SluiceCrab" type="Area2D" parent="." groups=["encounter"]]
+position = Vector2(557, 287)
+collision_layer = 0
+script = ExtResource("Encounter")
+enemy_name = "泥壳蟹"
+enemy_health = 72
+enemy_damage = 8
+guardian = true
+patrol_span = Vector2(7, 2)
+pace = 0.56
+
+[node name="Sprite" type="Sprite2D" parent="SluiceCrab"]
+position = Vector2(0, -18)
+texture = ExtResource("Chapter_crab")
+hframes = 2
+
+[node name="Touch" type="CollisionShape2D" parent="SluiceCrab"]
+position = Vector2(0, -8)
+shape = SubResource("BossCircle")

@@ -1,0 +1,63 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://battle/command_tile.gd" id="Tile"]
+[ext_resource type="Texture2D" path="res://art/interface/tile.png" id="Surface"]
+
+[sub_resource type="StyleBoxEmpty" id="Empty"]
+
+[node name="CommandTile" type="Button"]
+custom_minimum_size = Vector2(70, 59)
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("Empty")
+theme_override_styles/hover = SubResource("Empty")
+theme_override_styles/pressed = SubResource("Empty")
+theme_override_styles/focus = SubResource("Empty")
+theme_override_styles/disabled = SubResource("Empty")
+script = ExtResource("Tile")
+
+[node name="Surface" type="TextureRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture_filter = 2
+texture = ExtResource("Surface")
+expand_mode = 1
+
+[node name="Key" type="Label" parent="."]
+offset_left = 9.0
+offset_top = 5.0
+offset_right = 26.0
+offset_bottom = 17.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 9
+
+[node name="Portrait" type="TextureRect" parent="."]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -27.0
+offset_right = -7.0
+offset_top = 5.0
+offset_bottom = 25.0
+mouse_filter = 2
+texture_filter = 1
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Caption" type="Label" parent="."]
+offset_left = 9.0
+offset_top = 22.0
+anchor_right = 1.0
+offset_right = -7.0
+offset_bottom = 41.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 12
+text_overrun_behavior = 3
+
+[node name="Cost" type="Label" parent="."]
+offset_left = 9.0
+offset_top = 41.0
+anchor_right = 1.0
+offset_right = -7.0
+offset_bottom = 54.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 9

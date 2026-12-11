@@ -1,0 +1,67 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://world/guiran/opening_home.tscn" id="Home"]
+[ext_resource type="Texture2D" path="res://art/guiran/opening/art_preview/home_quiet_wood.png" id="Room"]
+[ext_resource type="Texture2D" path="res://art/guiran/opening/art_preview/brother_standing.png" id="Brother"]
+[ext_resource type="Texture2D" path="res://art/guiran/opening/art_preview/sister_standing.png" id="Sister"]
+[ext_resource type="Script" path="res://world/guiran/opening_art_preview.gd" id="Preview"]
+
+[sub_resource type="Gradient" id="ContactShade"]
+offsets = PackedFloat32Array(0, 0.45, 0.72, 1)
+colors = PackedColorArray(0.10, 0.058, 0.062, 0.62, 0.10, 0.058, 0.062, 0.42, 0.10, 0.058, 0.062, 0.14, 0.10, 0.058, 0.062, 0)
+
+[sub_resource type="GradientTexture2D" id="ContactTexture"]
+gradient = SubResource("ContactShade")
+width = 28
+height = 14
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.99, 0.5)
+
+[node name="OpeningArtPreview" type="Node2D"]
+texture_filter = 1
+script = ExtResource("Preview")
+
+[node name="Home" parent="." instance=ExtResource("Home")]
+
+[node name="Ground" parent="Home" index="1"]
+texture = ExtResource("Room")
+
+[node name="HomeProps" parent="Home" index="2"]
+visible = false
+
+[node name="Brother" type="Node2D" parent="."]
+position = Vector2(406, 254)
+
+[node name="ContactShadow" type="Sprite2D" parent="Brother"]
+z_index = -1
+position = Vector2(0, -1)
+scale = Vector2(1.16, 0.73)
+texture_filter = 2
+texture = SubResource("ContactTexture")
+
+[node name="Sprite" type="Sprite2D" parent="Brother"]
+position = Vector2(0, -33)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("Brother")
+hframes = 8
+frame = 2
+
+[node name="Sister" type="Node2D" parent="."]
+position = Vector2(445, 254)
+
+[node name="ContactShadow" type="Sprite2D" parent="Sister"]
+z_index = -1
+position = Vector2(0, -1)
+scale = Vector2(1.02, 0.67)
+texture_filter = 2
+texture = SubResource("ContactTexture")
+
+[node name="Sprite" type="Sprite2D" parent="Sister"]
+position = Vector2(0, -33)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("Sister")
+hframes = 8
+frame = 2
+
+[editable path="Home"]

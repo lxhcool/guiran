@@ -1,0 +1,140 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://world/river_hamlet.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://actors/swordsman.tscn" id="2"]
+[ext_resource type="Script" path="res://world/expedition.gd" id="3"]
+[ext_resource type="PackedScene" path="res://ui/field_panel.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://ui/interaction_prompt.tscn" id="Hint"]
+[ext_resource type="Theme" path="res://ui/river_theme.tres" id="5"]
+
+[ext_resource type="FontFile" path="res://art/interface/fonts/NotoSerifSC.ttf" id="Literary"]
+
+[sub_resource type="Gradient" id="HudWash"]
+colors = PackedColorArray(0.026, 0.052, 0.04, 0.92, 0.028, 0.052, 0.039, 0.0)
+
+[sub_resource type="GradientTexture2D" id="HudWashTexture"]
+gradient = SubResource("HudWash")
+fill_from = Vector2(0.2, 0)
+fill_to = Vector2(0.2, 1)
+
+[node name="Main" type="Node2D"]
+texture_filter = 1
+y_sort_enabled = true
+script = ExtResource("3")
+
+[node name="Village" parent="." instance=ExtResource("1")]
+
+[node name="Swordsman" parent="." instance=ExtResource("2")]
+position = Vector2(293, 279)
+
+[node name="Camera" type="Camera2D" parent="Swordsman"]
+position_smoothing_enabled = true
+position_smoothing_speed = 7.5
+limit_left = 0
+limit_top = 0
+limit_right = 896
+limit_bottom = 608
+limit_smoothed = true
+
+[node name="Interface" type="CanvasLayer" parent="."]
+
+[node name="TopWash" type="TextureRect" parent="Interface"]
+anchor_right = 1.0
+offset_bottom = 97.0
+mouse_filter = 2
+texture_filter = 2
+texture = SubResource("HudWashTexture")
+expand_mode = 1
+
+[node name="Location" type="Control" parent="Interface"]
+offset_left = 16.0
+offset_top = 14.0
+offset_right = 325.0
+offset_bottom = 56.0
+theme = ExtResource("5")
+mouse_filter = 2
+
+[node name="Chapter" type="Label" parent="Interface/Location"]
+offset_right = 320.0
+offset_bottom = 14.0
+theme_override_colors/font_color = Color(0.85, 0.87, 0.75, 1)
+theme_override_font_sizes/font_size = 10
+text = "第一幕 · 裁缝铺的第一份委托"
+
+[node name="Title" type="Label" parent="Interface/Location"]
+offset_top = 15.0
+offset_right = 308.0
+offset_bottom = 40.0
+theme_override_fonts/font = ExtResource("Literary")
+theme_override_font_sizes/font_size = 20
+text = "渡口村"
+
+[node name="Objective" type="Label" parent="Interface"]
+offset_left = 17.0
+offset_top = 56.0
+offset_right = 361.0
+offset_bottom = 73.0
+theme = ExtResource("5")
+theme_override_colors/font_color = Color(0.99, 0.89, 0.69, 1)
+theme_override_colors/font_outline_color = Color(0.086, 0.13, 0.09, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 11
+
+[node name="Status" type="Label" parent="Interface"]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -212.0
+offset_right = -17.0
+offset_top = 46.0
+offset_bottom = 66.0
+theme = ExtResource("5")
+theme_override_colors/font_color = Color(0.94, 0.95, 0.83, 1)
+theme_override_colors/font_outline_color = Color(0.052, 0.088, 0.062, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 11
+horizontal_alignment = 2
+
+[node name="Outfit" type="Button" parent="Interface"]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -197.0
+offset_right = -79.0
+offset_top = 15.0
+offset_bottom = 42.0
+mouse_default_cursor_shape = 2
+focus_mode = 0
+theme = ExtResource("5")
+theme_override_font_sizes/font_size = 11
+text = "C  换装 · 剑士装"
+tooltip_text = "查看和更换当前服装"
+
+[node name="Inventory" type="Button" parent="Interface"]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -75.0
+offset_right = -17.0
+offset_top = 15.0
+offset_bottom = 42.0
+mouse_default_cursor_shape = 2
+focus_mode = 0
+theme = ExtResource("5")
+theme_override_font_sizes/font_size = 11
+text = "I  行囊"
+tooltip_text = "查看装备和物资"
+
+[node name="Prompt" parent="Interface" instance=ExtResource("Hint")]
+theme = ExtResource("5")
+
+[node name="FieldPanel" parent="Interface" instance=ExtResource("4")]
+
+[node name="Transition" type="CanvasLayer" parent="."]
+layer = 20
+
+[node name="Curtain" type="ColorRect" parent="Transition"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.052, 0.072, 0.052, 0)

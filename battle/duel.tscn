@@ -1,0 +1,340 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://battle/duel.gd" id="Duel"]
+[ext_resource type="Texture2D" path="res://art/battle/forest_arena.png" id="Ground"]
+[ext_resource type="Texture2D" path="res://art/battle/swordsman.png" id="Hero"]
+[ext_resource type="Texture2D" path="res://art/battle/mossback.png" id="Foe"]
+[ext_resource type="Script" path="res://battle/choreography.gd" id="Motion"]
+[ext_resource type="PackedScene" path="res://battle/timeline.tscn" id="Timeline"]
+[ext_resource type="PackedScene" path="res://battle/settlement.tscn" id="Settlement"]
+[ext_resource type="Theme" path="res://ui/river_theme.tres" id="Theme"]
+
+[sub_resource type="StyleBoxFlat" id="HPFill"]
+bg_color = Color(0.596, 0.69, 0.45, 1)
+
+[sub_resource type="StyleBoxFlat" id="TPFill"]
+bg_color = Color(0.45, 0.71, 0.74, 1)
+
+[sub_resource type="StyleBoxFlat" id="EnemyFill"]
+bg_color = Color(0.81, 0.52, 0.37, 1)
+
+[sub_resource type="Gradient" id="Atmosphere"]
+offsets = PackedFloat32Array(0, 0.23, 0.35, 0.54, 0.71, 0.87, 1)
+colors = PackedColorArray(0.042, 0.075, 0.057, 0.88, 0.055, 0.097, 0.069, 0.49, 0.039, 0.067, 0.048, 0, 0.02, 0.04, 0.024, 0, 0.024, 0.055, 0.036, 0.79, 0.031, 0.057, 0.043, 0.97, 0.023, 0.042, 0.032, 1)
+
+[sub_resource type="GradientTexture2D" id="Shade"]
+gradient = SubResource("Atmosphere")
+fill_from = Vector2(0.5, 0)
+fill_to = Vector2(0.5, 1)
+
+[sub_resource type="StyleBoxFlat" id="EnemyBadge"]
+bg_color = Color(0.057, 0.098, 0.077, 0.72)
+border_width_right = 2
+border_color = Color(0.60, 0.68, 0.56, 0.73)
+
+[sub_resource type="StyleBoxFlat" id="EnemySelected"]
+bg_color = Color(0.116, 0.17, 0.14, 0.96)
+border_width_right = 2
+border_color = Color(0.97, 0.76, 0.49, 1)
+
+[node name="Duel" type="CanvasLayer"]
+layer = 10
+script = ExtResource("Duel")
+
+[node name="Stage" type="Control" parent="."]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("Theme")
+
+[node name="Background" type="TextureRect" parent="Stage"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("Ground")
+expand_mode = 1
+
+[node name="GroundShade" type="TextureRect" parent="Stage"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture_filter = 2
+texture = SubResource("Shade")
+expand_mode = 1
+
+[node name="PlayerShadow" type="Polygon2D" parent="Stage"]
+position = Vector2(158, 247)
+color = Color(0.08, 0.105, 0.063, 0.54)
+polygon = PackedVector2Array(-27, -1, -21, -6, 16, -6, 27, -1, 17, 5, -16, 5)
+
+[node name="EnemyShadow" type="Polygon2D" parent="Stage"]
+position = Vector2(450, 235)
+color = Color(0.08, 0.105, 0.063, 0.54)
+polygon = PackedVector2Array(-54, -1, -43, -8, 39, -8, 57, 0, 37, 9, -38, 9)
+
+[node name="PlayerActor" type="Sprite2D" parent="Stage"]
+position = Vector2(158, 246)
+scale = Vector2(2.0, 2.0)
+centered = false
+offset = Vector2(-47, -73)
+texture = ExtResource("Hero")
+hframes = 6
+vframes = 4
+
+[node name="EnemyActor" type="Sprite2D" parent="Stage"]
+position = Vector2(450, 234)
+scale = Vector2(2.0, 2.0)
+centered = false
+offset = Vector2(-54, -78)
+texture = ExtResource("Foe")
+hframes = 6
+vframes = 2
+
+[node name="ImpactFX" type="Node2D" parent="Stage"]
+
+[node name="TargetCursor" type="Polygon2D" parent="Stage"]
+visible = false
+z_index = 3
+color = Color(1, 0.83, 0.48, 1)
+polygon = PackedVector2Array(-7, -7, 0, -4, 7, -7, 0, 2)
+
+[node name="Choreography" type="Node" parent="Stage"]
+script = ExtResource("Motion")
+
+[node name="Sound" type="AudioStreamPlayer" parent="Stage/Choreography"]
+volume_db = -9.0
+
+[node name="SoundLayer" type="AudioStreamPlayer" parent="Stage/Choreography"]
+volume_db = -9.0
+
+[node name="TimelineCard" type="Control" parent="Stage"]
+mouse_filter = 2
+offset_left = 15.0
+offset_top = 12.0
+offset_right = 405.0
+offset_bottom = 80.0
+
+
+[node name="Timeline" parent="Stage/TimelineCard" instance=ExtResource("Timeline")]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 389.0
+offset_bottom = 66.0
+mouse_filter = 2
+
+[node name="Log" type="Label" parent="Stage"]
+offset_left = 18.0
+offset_top = 81.0
+offset_right = 409.0
+offset_bottom = 102.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.97, 0.925, 0.81, 1)
+theme_override_colors/font_outline_color = Color(0.045, 0.079, 0.061, 0.90)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 11
+text_overrun_behavior = 3
+
+[node name="EnemyCard" type="Panel" parent="Stage"]
+offset_left = 438.0
+offset_top = 13.0
+offset_right = 624.0
+offset_bottom = 62.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("EnemyBadge")
+metadata/selected = SubResource("EnemySelected")
+
+
+[node name="Name" type="Label" parent="Stage/EnemyCard"]
+offset_left = 10.0
+offset_top = 3.0
+offset_right = 143.0
+offset_bottom = 22.0
+theme_override_font_sizes/font_size = 11
+
+[node name="Shield" type="Label" parent="Stage/EnemyCard"]
+offset_left = 128.0
+offset_top = 3.0
+offset_right = 176.0
+offset_bottom = 22.0
+horizontal_alignment = 2
+theme_override_font_sizes/font_size = 10
+
+[node name="HP" type="ProgressBar" parent="Stage/EnemyCard"]
+offset_left = 10.0
+offset_top = 24.0
+offset_right = 176.0
+offset_bottom = 28.0
+theme_override_styles/fill = SubResource("EnemyFill")
+show_percentage = false
+
+[node name="Weaknesses" type="Label" parent="Stage/EnemyCard"]
+offset_left = 10.0
+offset_top = 30.0
+offset_right = 172.0
+offset_bottom = 46.0
+theme_override_font_sizes/font_size = 9
+theme_override_colors/font_color = Color(0.77, 0.82, 0.71, 1)
+
+[node name="PlayerStatus" type="Control" parent="Stage"]
+offset_left = 16.0
+offset_top = 248.0
+offset_right = 239.0
+offset_bottom = 347.0
+mouse_filter = 2
+
+[node name="PortraitBase" type="Polygon2D" parent="Stage/PlayerStatus"]
+position = Vector2(1, 5)
+polygon = PackedVector2Array(0, 7, 8, 0, 44, 0, 44, 44, 0, 44)
+color = Color(0.176, 0.254, 0.20, 0.92)
+
+[node name="Portrait" type="TextureRect" parent="Stage/PlayerStatus"]
+offset_left = 2.0
+offset_top = 5.0
+offset_right = 44.0
+offset_bottom = 49.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="Stage/PlayerStatus"]
+offset_left = 54.0
+offset_top = 2.0
+offset_right = 214.0
+offset_bottom = 22.0
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.99, 0.94, 0.82, 1)
+
+[node name="HP" type="ProgressBar" parent="Stage/PlayerStatus"]
+offset_left = 54.0
+offset_top = 44.0
+offset_right = 205.0
+offset_bottom = 48.0
+theme_override_styles/fill = SubResource("HPFill")
+max_value = 40.0
+show_percentage = false
+
+[node name="TP" type="ProgressBar" parent="Stage/PlayerStatus"]
+offset_left = 54.0
+offset_top = 63.0
+offset_right = 205.0
+offset_bottom = 66.0
+theme_override_styles/fill = SubResource("TPFill")
+max_value = 12.0
+show_percentage = false
+
+[node name="HPText" type="Label" parent="Stage/PlayerStatus"]
+offset_left = 54.0
+offset_top = 30.0
+offset_right = 204.0
+offset_bottom = 43.0
+theme_override_colors/font_color = Color(0.81, 0.91, 0.73, 1)
+theme_override_font_sizes/font_size = 10
+
+[node name="TPText" type="Label" parent="Stage/PlayerStatus"]
+offset_left = 54.0
+offset_top = 48.0
+offset_right = 204.0
+offset_bottom = 62.0
+theme_override_colors/font_color = Color(0.75, 0.9, 0.87, 1)
+theme_override_font_sizes/font_size = 10
+
+[node name="Focus" type="RichTextLabel" parent="Stage/PlayerStatus"]
+offset_left = 3.0
+offset_top = 76.0
+offset_right = 120.0
+offset_bottom = 97.0
+mouse_filter = 2
+bbcode_enabled = true
+scroll_active = false
+theme_override_font_sizes/normal_font_size = 12
+
+[node name="Less" type="Button" parent="Stage/PlayerStatus"]
+offset_left = 132.0
+offset_top = 75.0
+offset_right = 168.0
+offset_bottom = 97.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+tooltip_text = "减少一级增幅 · Q"
+theme_override_font_sizes/font_size = 10
+text = "Q −"
+
+[node name="More" type="Button" parent="Stage/PlayerStatus"]
+offset_left = 170.0
+offset_top = 75.0
+offset_right = 205.0
+offset_bottom = 97.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+tooltip_text = "增加一级增幅 · E"
+theme_override_font_sizes/font_size = 10
+text = "E +"
+
+[node name="Readout" type="Control" parent="Stage"]
+offset_left = 250.0
+offset_top = 242.0
+offset_right = 624.0
+offset_bottom = 289.0
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Stage/Readout"]
+offset_left = 1.0
+offset_top = 0.0
+offset_right = 244.0
+offset_bottom = 17.0
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.99, 0.94, 0.82, 1)
+
+[node name="Detail" type="Label" parent="Stage/Readout"]
+offset_left = 2.0
+offset_top = 21.0
+offset_right = 373.0
+offset_bottom = 46.0
+theme_override_font_sizes/font_size = 11
+autowrap_mode = 3
+max_lines_visible = 2
+theme_override_colors/font_color = Color(0.85, 0.90, 0.84, 1)
+
+[node name="Menu" type="Control" parent="Stage"]
+offset_left = 250.0
+offset_top = 240.0
+offset_right = 624.0
+offset_bottom = 345.0
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Stage/Menu"]
+offset_left = 232.0
+offset_top = 1.0
+offset_right = 374.0
+offset_bottom = 18.0
+horizontal_alignment = 2
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.79, 0.83, 0.72, 1)
+
+[node name="Rows" type="HBoxContainer" parent="Stage/Menu"]
+offset_left = 0.0
+offset_top = 47.0
+offset_right = 374.0
+offset_bottom = 106.0
+theme_override_constants/separation = 6
+
+[node name="Numbers" type="Control" parent="Stage"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="Damage" type="Label" parent="Stage/Numbers"]
+visible = false
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_outline_color = Color(0.105, 0.115, 0.069, 1)
+theme_override_constants/outline_size = 5
+
+[node name="Result" parent="Stage" instance=ExtResource("Settlement")]
